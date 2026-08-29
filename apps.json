@@ -2,7 +2,7 @@
   "games": [
     {
       "name": "Tile Match",
-      "full": "Tile Match \u2014 Zen Paths",
+      "full": "Tile Match - Zen Paths",
       "sub": "tilematch",
       "tagline": "Join two tiles that carry the same face. The line may bend twice, and nothing hurries you.",
       "color": "#22738f",
@@ -11,7 +11,7 @@
     },
     {
       "name": "Sudoku Zen",
-      "full": "Sudoku Zen \u2014 Calm Numbers",
+      "full": "Sudoku Zen - Calm Numbers",
       "sub": "sudokuzen",
       "tagline": "Five grades from Gentle to Master, a daily puzzle shared by everyone, and no clock.",
       "color": "#2f7d5f",
@@ -20,7 +20,7 @@
     },
     {
       "name": "Crossword Daily",
-      "full": "Crossword Daily \u2014 One a Day",
+      "full": "Crossword Daily - One a Day",
       "sub": "crossworddaily",
       "tagline": "One hand-checked crossword every morning, with the whole archive behind it.",
       "color": "#2457c4",
@@ -29,7 +29,7 @@
     },
     {
       "name": "Word Trail",
-      "full": "Word Trail \u2014 Word Puzzles",
+      "full": "Word Trail - Word Puzzles",
       "sub": "wordtrail",
       "tagline": "Trace a trail through the letters and find every word the board is hiding.",
       "color": "#b5701f",
@@ -38,7 +38,7 @@
     },
     {
       "name": "Trivia Quest",
-      "full": "Trivia Quest \u2014 Quiz Daily",
+      "full": "Trivia Quest - Quiz Daily",
       "sub": "triviaquest",
       "tagline": "Six categories, thousands of questions, and an explanation with every answer.",
       "color": "#5b4bd6",
@@ -47,7 +47,7 @@
     },
     {
       "name": "Jigsaw Grove",
-      "full": "Jigsaw Grove \u2014 Puzzle Calm",
+      "full": "Jigsaw Grove - Puzzle Calm",
       "sub": "jigsawgrove",
       "tagline": "Pick a picture, pick how many pieces, and take as long as you like.",
       "color": "#a3506a",
