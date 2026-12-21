@@ -92,9 +92,10 @@ def mark(app, size=84, radius=22):
             f'{GLYPHS[app["glyph"]]}</svg>')
 
 
-def head(title, desc):
+def head(title, desc, extra=""):
+    """`extra` goes into <head>: pages below the root set <base href="/"> so the shared links work."""
     return (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n'
-            f'<meta name="viewport" content="width=device-width, initial-scale=1.0">\n'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1.0">\n{extra}'
             f'<title>{title}</title>\n<meta name="description" content="{desc}">\n'
             f'{FONTS}\n<style>{STYLE}</style>\n'
             f'<script>document.documentElement.classList.add("js")</script>\n</head>\n')
@@ -317,20 +318,26 @@ def page_legal(kind):
         title, h1 = "Privacy — SMART DADDY", "Privacy Policy"
         body = f"""
 <div class="card"><p style="margin:0;"><strong>The short version.</strong> This website sets no
-cookies and contains no analytics. Our apps collect no personal information, show no advertising,
-and contain no third-party tracking.</p></div>
+cookies and contains no analytics. Our apps show no advertising and contain no third-party tracking.
+All but one collect no personal information. The exception is Family Guard, which exists to share
+your location with people you choose; it has
+<a href="familyguard/privacy" style="color:{BLUE};font-weight:700;">its own privacy policy</a>.</p></div>
 <h2 style="font-size:24px;margin:34px 0 10px;">This website</h2>
 <p>smart-daddy.com is a set of static pages hosted on GitHub Pages. We set no cookies and run no
 analytics. GitHub records standard server logs, including IP addresses, as described in their own
 privacy statement. Web fonts are served by Google Fonts.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Our apps</h2>
-<p>Each app has its own privacy policy, all saying the same thing: no accounts, no personal data,
-no advertising, no third-party tracking. Progress stays on your device, or in your own iCloud
-account if you turn sync on.</p>
+<p>Each app has its own privacy policy. For every app except Family Guard they say the same thing:
+no accounts, no personal data, no advertising, no third-party tracking. Progress stays on your
+device, or in your own iCloud account if you turn sync on.</p>
+<p>Family Guard keeps your name and location on our servers so that the people you share with can
+see them. What it keeps, and for how long, is in the
+<a href="familyguard/privacy" style="color:{BLUE};font-weight:700;">Family Guard privacy policy</a>.</p>
 <p>Read them at each app's own site, linked in the footer below.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Purchases</h2>
-<p>Purchases are handled entirely by Apple. We never see your payment details, and we hold no
-purchase records of our own.</p>
+<p>Purchases are handled entirely by Apple. We never see your payment details. Family Guard keeps
+a record of which subscription belongs to whom, so that Plus covers your groups; no other app
+keeps purchase records of its own.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Children</h2>
 <p>Our apps are safe for children: nothing to sign up for, no chat, no user-generated content, no
 advertising, and no external links inside gameplay.</p>
@@ -347,7 +354,7 @@ warranty that it is complete or error-free.</p>
 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" style="color:{BLUE};font-weight:700;">Licensed
 Application End User License Agreement</a>. Each app's terms are linked from its own site.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Subscriptions</h2>
-<p>Every paid app offers a monthly plan, a yearly plan and a one-off lifetime purchase.
+<p>Paid apps offer a monthly plan and a yearly plan, and most also a one-off lifetime purchase.
 Subscriptions renew automatically unless cancelled at least 24 hours before the period ends, and
 are managed in <strong>Settings &rarr; your name &rarr; Subscriptions</strong>. Refunds are handled
 by Apple at <a href="https://reportaproblem.apple.com" style="color:{BLUE};font-weight:700;">reportaproblem.apple.com</a>.</p>
@@ -358,8 +365,114 @@ by Apple at <a href="https://reportaproblem.apple.com" style="color:{BLUE};font-
     return head(title, f"{h1} for SMART DADDY.") + header(f"{kind}.html") + f"""
 <section><div style="max-width:760px;margin:0 auto;padding:72px 24px;"><div class="reveal">
 <h1 style="font-size:40px;margin-bottom:6px;">{h1}</h1>
-<p style="font-size:14px;color:#8A93A6;">Last updated 29 August 2026</p>
+<p style="font-size:14px;color:#8A93A6;">Last updated 21 December 2026</p>
 {body}
+</div></div></section>
+""" + footer()
+
+
+# ---------------------------------------------------------------- Family Guard
+
+FG_APP_ID = "7H4C752A95.com.familyaura.carer"
+FG_STORE = "https://apps.apple.com/app/id6450408337"
+FG_BLUE = "#2E6BE6"
+
+
+def aasa():
+    """Lets iOS open invite links in the app. Served from /.well-known/."""
+    return json.dumps({"applinks": {"details": [{
+        "appIDs": [FG_APP_ID],
+        "components": [{"/": "/familyguard/join", "comment": "Family Guard invite links"}],
+    }]}}, indent=2) + "\n"
+
+
+def page_fg_join():
+    """Where an invite link lands when Family Guard isn't installed, or iOS didn't open it.
+    The token is in the fragment (#...), which browsers never send to any server."""
+    return head("You're invited — Family Guard",
+                "Someone wants to share locations with you on Family Guard.",
+                '<base href="/">\n<meta name="robots" content="noindex">\n'
+                f'<meta name="apple-itunes-app" content="app-id=6450408337">\n') + header("") + f"""
+<section><div style="max-width:560px;margin:0 auto;padding:64px 24px 72px;text-align:center;">
+<div class="card" style="padding:36px 28px;">
+<div style="width:84px;height:84px;margin:0 auto 18px;border-radius:22px;background:linear-gradient(135deg,#3366FA,#0DBBAD);display:flex;align-items:center;justify-content:center;">
+<svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21 3 3 10.5l7.5 3L13.5 21Z"/></svg></div>
+<h1 id="title" style="font-size:32px;margin-bottom:10px;">You're invited</h1>
+<p id="lead" style="font-size:17px;margin:0 0 26px;">Someone wants to share locations with you on
+<strong>Family Guard</strong>. You see each other on one map. No account, no password.</p>
+<div id="actions">
+<a id="open" href="#" style="display:block;background:{FG_BLUE};color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;margin-bottom:12px;">Open in Family Guard</a>
+<a href="{FG_STORE}" style="display:block;border:1px solid {LINE};background:#fff;color:{INK};font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;">Get Family Guard</a>
+<p style="font-size:14px;margin:22px 0 0;">New to Family Guard? Get it from the App Store, then come back
+to this page and tap <strong>Open in Family Guard</strong>. The invite works for 24 hours.</p>
+</div>
+<p style="font-size:13px;color:#8A93A6;margin:22px 0 0;">For iPhone and iPad with iOS 26 or later.
+Nothing is shared until you say yes in the app.</p>
+</div></div></section>
+<script>
+(function () {{
+  var token = location.hash.slice(1);
+  if (!/^[A-Za-z0-9_-]{{22}}$/.test(token)) {{
+    document.getElementById('title').textContent = 'This link is incomplete';
+    document.getElementById('lead').textContent = 'Ask the person who sent it for a new invite link, and open it straight from their message.';
+    document.getElementById('open').style.display = 'none';
+    return;
+  }}
+  document.getElementById('open').href = 'familyguard://join#' + token;
+}})();
+</script>
+""" + footer()
+
+
+def page_fg_privacy():
+    sec = lambda t: f'<h2 style="font-size:24px;margin:34px 0 10px;">{t}</h2>'
+    return head("Privacy — Family Guard", "What Family Guard keeps, why, and for how long.",
+                '<base href="/">\n') + header("privacy.html") + f"""
+<section><div style="max-width:760px;margin:0 auto;padding:72px 24px;"><div class="reveal">
+<h1 style="font-size:40px;margin-bottom:6px;">Family Guard Privacy Policy</h1>
+<p style="font-size:14px;color:#8A93A6;">Last updated 21 December 2026</p>
+
+<div class="card"><p style="margin:0;"><strong>The short version.</strong> Family Guard shares your
+location only with the people in the groups you join or start, and only while you share with them.
+There is no account, no advertising, no analytics and no tracking. We never sell or share your data.
+You can delete everything from the app at any time.</p></div>
+
+{sec("What we keep")}
+<p><strong>Your name</strong>, as you typed it, so people in your groups know who you are.</p>
+<p><strong>Your location</strong>: one pin per group, with its accuracy and time. Each new pin replaces
+the last one; we keep no history of where you have been.</p>
+<p><strong>Your groups</strong>: who is in each one, who started it, and whether you are sharing.</p>
+<p><strong>A random identifier</strong> that Apple's sign-in service gives your phone instead of an
+account, and your phone's push tokens, so a ping can reach it.</p>
+<p><strong>Plus</strong>: which App Store subscription belongs to you and until when it runs, so it
+covers your groups. Apple handles payment; we never see your card or Apple Account.</p>
+<p>We keep nothing else: no contacts, no photos, no messages, no advertising identifier.</p>
+
+{sec("Who sees it")}
+<p>Only the people in a group see your name and pin in that group. Nobody else, including other
+groups you are in, sees them. A ping asks your phone for a fresh location; it is not shown to you,
+it does not say who asked, and it is not recorded.</p>
+<p>Your data is stored by Google Firebase (Cloud Firestore, in the United States) on our behalf, and
+pings travel through Apple's push service. Neither may use it for anything else. We sell nothing
+to anyone.</p>
+
+{sec("How long we keep it")}
+<p>Your pin is deleted the moment you stop sharing with a group, leave it, or are removed from it.
+Invite links expire after 24 hours. When a subscription ends, pins in groups that are paused are
+deleted. <strong>Delete My Data</strong>, under Me in the app, takes you out of every group and
+erases your name, pins, groups, devices and subscription record from our servers straight away.</p>
+
+{sec("Your choices")}
+<p>You choose who to share with, and can stop sharing with any group, at any time, in the app. iOS
+lets you turn off location access for Family Guard in Settings; then your pin is no longer updated.</p>
+
+{sec("Children")}
+<p>Family Guard is for families, but it is not directed at children under 13. A parent or guardian
+should install it on a child's phone and decide who the child shares with.</p>
+
+{sec("Contact")}
+<p>SMART DADDY (SMC-PRIVATE) LIMITED ·
+<a href="mailto:support@smart-daddy.com" style="color:{BLUE};font-weight:700;">support@smart-daddy.com</a></p>
 </div></div></section>
 """ + footer()
 
@@ -369,7 +482,11 @@ def main():
     pages = {"index.html": page_index(), "apps.html": page_apps(),
              "about.html": page_about(), "contact.html": page_contact(),
              "privacy.html": page_legal("privacy"), "terms.html": page_legal("terms")}
+    pages.update({"familyguard/join.html": page_fg_join(),
+                  "familyguard/privacy.html": page_fg_privacy(),
+                  ".well-known/apple-app-site-association": aasa()})
     for name, html in pages.items():
+        os.makedirs(os.path.dirname(os.path.join(here, name)), exist_ok=True)
         with open(os.path.join(here, name), "w", encoding="utf-8") as f:
             f.write(html)
         print(f"wrote {name} ({len(html):,} bytes)")

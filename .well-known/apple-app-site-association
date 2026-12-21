@@ -1,0 +1,17 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "7H4C752A95.com.familyaura.carer"
+        ],
+        "components": [
+          {
+            "/": "/familyguard/join",
+            "comment": "Family Guard invite links"
+          }
+        ]
+      }
+    ]
+  }
+}
