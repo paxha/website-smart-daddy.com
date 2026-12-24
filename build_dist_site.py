@@ -386,6 +386,20 @@ def aasa():
     }]}}, indent=2) + "\n"
 
 
+FG_ANDROID_PACKAGE = "com.smart_daddy.familyguard"
+# Google Play signs the app with this key; Play Console > App integrity shows it.
+FG_ANDROID_CERT = "13:84:25:0D:3A:0E:D8:27:11:0F:2E:2C:00:63:65:B3:8C:BC:CF:44:B8:20:E2:97:B4:68:75:19:E3:AD:BB:2A"
+
+
+def assetlinks():
+    """Lets Android open invite links in the app. Served from /.well-known/."""
+    return json.dumps([{
+        "relation": ["delegate_permission/common.handle_all_urls"],
+        "target": {"namespace": "android_app", "package_name": FG_ANDROID_PACKAGE,
+                   "sha256_cert_fingerprints": [FG_ANDROID_CERT]},
+    }], indent=2) + "\n"
+
+
 def page_fg_join():
     """Where an invite link lands when Family Guard isn't installed, or iOS didn't open it.
     The token is in the fragment (#...), which browsers never send to any server."""
@@ -484,7 +498,8 @@ def main():
              "privacy.html": page_legal("privacy"), "terms.html": page_legal("terms")}
     pages.update({"familyguard/join.html": page_fg_join(),
                   "familyguard/privacy.html": page_fg_privacy(),
-                  ".well-known/apple-app-site-association": aasa()})
+                  ".well-known/apple-app-site-association": aasa(),
+                  ".well-known/assetlinks.json": assetlinks()})
     for name, html in pages.items():
         os.makedirs(os.path.dirname(os.path.join(here, name)), exist_ok=True)
         with open(os.path.join(here, name), "w", encoding="utf-8") as f:
