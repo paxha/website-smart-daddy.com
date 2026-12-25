@@ -1,8 +1,8 @@
 {
-  "versionCode": 110,
-  "versionName": "4.0 (110)",
-  "url": "https://github.com/paxha/website-smart-daddy.com/releases/download/familyguard-android-110/FamilyGuard-110.apk",
-  "sha256": "8b336bfa98a75104c10bdcef3e9d64a39f033062ce6975d6f16040798d0ee931",
+  "versionCode": 111,
+  "versionName": "4.0 (111)",
+  "url": "https://github.com/paxha/website-smart-daddy.com/releases/download/familyguard-android-111/FamilyGuard-111.apk",
+  "sha256": "3883ad5dc4b53917de6aad4b81d8f3ccbaac46875542e1bdb63e525c5fd0fccb",
   "minVersionCode": 1,
   "notes": "Faster, clearer map and people list."
 }
