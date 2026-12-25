@@ -72,11 +72,11 @@
 <strong>Family Guard</strong>. You see each other on one map. No account, no password.</p>
 <div id="actions">
 <a id="open" href="#" style="display:block;background:#2E6BE6;color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;margin-bottom:12px;">Open in Family Guard</a>
-<a href="https://apps.apple.com/app/id6450408337" style="display:block;border:1px solid #EFE8DC;background:#fff;color:#16233F;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;">Get Family Guard</a>
-<p style="font-size:14px;margin:22px 0 0;">New to Family Guard? Get it from the App Store, then come back
+<a id="get" href="https://apps.apple.com/app/id6450408337" style="display:block;border:1px solid #EFE8DC;background:#fff;color:#16233F;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;">Get Family Guard</a>
+<p id="how" style="font-size:14px;margin:22px 0 0;">New to Family Guard? Get it from the App Store, then come back
 to this page and tap <strong>Open in Family Guard</strong>. The invite works for 24 hours.</p>
 </div>
-<p style="font-size:13px;color:#8A93A6;margin:22px 0 0;">For iPhone and iPad with iOS 26 or later.
+<p id="fine" style="font-size:13px;color:#8A93A6;margin:22px 0 0;">For iPhone and iPad with iOS 26 or later.
 Nothing is shared until you say yes in the app.</p>
 </div></div></section>
 <script>
@@ -89,6 +89,20 @@ Nothing is shared until you say yes in the app.</p>
     return;
   }
   document.getElementById('open').href = 'familyguard://join#' + token;
+  if (!/Android/i.test(navigator.userAgent)) return;
+  // Android: the app comes from here, not a store. Downloading copies the invite,
+  // and Family Guard picks it up the first time it opens.
+  var get = document.getElementById('get');
+  get.textContent = 'Download for Android';
+  get.href = 'https://smart-daddy.com/familyguard/android/';
+  document.getElementById('how').innerHTML = 'New to Family Guard? Download it, open the file to install it, '
+    + 'then open <strong>Family Guard</strong>: it finds this invite by itself. The invite works for 24 hours.';
+  document.getElementById('fine').textContent = 'For Android 10 or later. Nothing is shared until you say yes in the app.';
+  fetch('https://smart-daddy.com/familyguard/android/latest.json', {cache: 'no-store'}).then(function (r) { return r.json(); })
+    .then(function (latest) { get.href = latest.url; }).catch(function () {});
+  get.addEventListener('click', function () {
+    if (navigator.clipboard) navigator.clipboard.writeText('https://smart-daddy.com/familyguard/join#' + token).catch(function () {});
+  });
 })();
 </script>
 <footer style="background:#fff;border-top:1px solid #EFE8DC;margin-top:20px;">

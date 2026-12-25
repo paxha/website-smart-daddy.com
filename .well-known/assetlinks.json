@@ -7,7 +7,8 @@
       "namespace": "android_app",
       "package_name": "com.smart_daddy.familyguard",
       "sha256_cert_fingerprints": [
-        "13:84:25:0D:3A:0E:D8:27:11:0F:2E:2C:00:63:65:B3:8C:BC:CF:44:B8:20:E2:97:B4:68:75:19:E3:AD:BB:2A"
+        "13:84:25:0D:3A:0E:D8:27:11:0F:2E:2C:00:63:65:B3:8C:BC:CF:44:B8:20:E2:97:B4:68:75:19:E3:AD:BB:2A",
+        "7A:A5:4C:8D:23:DE:FF:33:13:0E:F8:11:F5:03:5F:A2:25:ED:1B:FE:26:3E:9B:11:6D:D5:85:F3:20:E5:3C:06"
       ]
     }
   }

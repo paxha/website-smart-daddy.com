@@ -391,12 +391,48 @@ FG_ANDROID_PACKAGE = "com.smart_daddy.familyguard"
 FG_ANDROID_CERT = "13:84:25:0D:3A:0E:D8:27:11:0F:2E:2C:00:63:65:B3:8C:BC:CF:44:B8:20:E2:97:B4:68:75:19:E3:AD:BB:2A"
 
 
+FG_ANDROID_MANIFEST = "https://smart-daddy.com/familyguard/android/latest.json"
+
+
+def page_fg_android():
+    """Where the Android app is downloaded from, now that it isn't on Google Play."""
+    return head("Family Guard for Android", "Download Family Guard for Android.",
+                '<base href="/">\n') + header("") + f"""
+<section><div style="max-width:560px;margin:0 auto;padding:64px 24px 72px;text-align:center;">
+<div class="card" style="padding:36px 28px;">
+<div style="width:84px;height:84px;margin:0 auto 18px;border-radius:22px;background:linear-gradient(135deg,#3366FA,#0DBBAD);display:flex;align-items:center;justify-content:center;">
+<svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21 3 3 10.5l7.5 3L13.5 21Z"/></svg></div>
+<h1 style="font-size:32px;margin-bottom:10px;">Family Guard for Android</h1>
+<p style="font-size:17px;margin:0 0 26px;">See your family and friends on one map. No account, no password.</p>
+<a id="get" href="#" style="display:block;background:{FG_BLUE};color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;">Download</a>
+<p id="version" style="font-size:14px;margin:14px 0 0;"></p>
+<p style="font-size:14px;margin:22px 0 0;text-align:left;">1. Tap <strong>Download</strong>.<br>
+2. Open the downloaded file. If Android asks, allow your browser to install apps.<br>
+3. Tap <strong>Install</strong>. Family Guard keeps itself up to date from then on.</p>
+<p style="font-size:13px;color:#8A93A6;margin:22px 0 0;">For Android 10 or later. On iPhone,
+<a href="{FG_STORE}" style="color:{FG_BLUE};font-weight:700;">get it from the App Store</a>.</p>
+</div></div></section>
+<script>
+fetch('{FG_ANDROID_MANIFEST}', {{cache: 'no-store'}}).then(function (r) {{ return r.json(); }}).then(function (latest) {{
+  document.getElementById('get').href = latest.url;
+  document.getElementById('version').textContent = 'Version ' + latest.versionName;
+}}).catch(function () {{
+  document.getElementById('version').textContent = 'The download is being prepared. Please try again soon.';
+}});
+</script>
+""" + footer()
+
+
+# Our own upload key signs the APKs downloaded from smart-daddy.com.
+FG_ANDROID_DIRECT_CERT = "7A:A5:4C:8D:23:DE:FF:33:13:0E:F8:11:F5:03:5F:A2:25:ED:1B:FE:26:3E:9B:11:6D:D5:85:F3:20:E5:3C:06"
+
+
 def assetlinks():
     """Lets Android open invite links in the app. Served from /.well-known/."""
     return json.dumps([{
         "relation": ["delegate_permission/common.handle_all_urls"],
         "target": {"namespace": "android_app", "package_name": FG_ANDROID_PACKAGE,
-                   "sha256_cert_fingerprints": [FG_ANDROID_CERT]},
+                   "sha256_cert_fingerprints": [FG_ANDROID_CERT, FG_ANDROID_DIRECT_CERT]},
     }], indent=2) + "\n"
 
 
@@ -416,11 +452,11 @@ def page_fg_join():
 <strong>Family Guard</strong>. You see each other on one map. No account, no password.</p>
 <div id="actions">
 <a id="open" href="#" style="display:block;background:{FG_BLUE};color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;margin-bottom:12px;">Open in Family Guard</a>
-<a href="{FG_STORE}" style="display:block;border:1px solid {LINE};background:#fff;color:{INK};font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;">Get Family Guard</a>
-<p style="font-size:14px;margin:22px 0 0;">New to Family Guard? Get it from the App Store, then come back
+<a id="get" href="{FG_STORE}" style="display:block;border:1px solid {LINE};background:#fff;color:{INK};font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;">Get Family Guard</a>
+<p id="how" style="font-size:14px;margin:22px 0 0;">New to Family Guard? Get it from the App Store, then come back
 to this page and tap <strong>Open in Family Guard</strong>. The invite works for 24 hours.</p>
 </div>
-<p style="font-size:13px;color:#8A93A6;margin:22px 0 0;">For iPhone and iPad with iOS 26 or later.
+<p id="fine" style="font-size:13px;color:#8A93A6;margin:22px 0 0;">For iPhone and iPad with iOS 26 or later.
 Nothing is shared until you say yes in the app.</p>
 </div></div></section>
 <script>
@@ -433,6 +469,20 @@ Nothing is shared until you say yes in the app.</p>
     return;
   }}
   document.getElementById('open').href = 'familyguard://join#' + token;
+  if (!/Android/i.test(navigator.userAgent)) return;
+  // Android: the app comes from here, not a store. Downloading copies the invite,
+  // and Family Guard picks it up the first time it opens.
+  var get = document.getElementById('get');
+  get.textContent = 'Download for Android';
+  get.href = '{FG_ANDROID_MANIFEST.rsplit("/", 1)[0]}/';
+  document.getElementById('how').innerHTML = 'New to Family Guard? Download it, open the file to install it, '
+    + 'then open <strong>Family Guard</strong>: it finds this invite by itself. The invite works for 24 hours.';
+  document.getElementById('fine').textContent = 'For Android 10 or later. Nothing is shared until you say yes in the app.';
+  fetch('{FG_ANDROID_MANIFEST}', {{cache: 'no-store'}}).then(function (r) {{ return r.json(); }})
+    .then(function (latest) {{ get.href = latest.url; }}).catch(function () {{}});
+  get.addEventListener('click', function () {{
+    if (navigator.clipboard) navigator.clipboard.writeText('https://smart-daddy.com/familyguard/join#' + token).catch(function () {{}});
+  }});
 }})();
 </script>
 """ + footer()
@@ -497,6 +547,7 @@ def main():
              "about.html": page_about(), "contact.html": page_contact(),
              "privacy.html": page_legal("privacy"), "terms.html": page_legal("terms")}
     pages.update({"familyguard/join.html": page_fg_join(),
+                  "familyguard/android/index.html": page_fg_android(),
                   "familyguard/privacy.html": page_fg_privacy(),
                   ".well-known/apple-app-site-association": aasa(),
                   ".well-known/assetlinks.json": assetlinks()})
