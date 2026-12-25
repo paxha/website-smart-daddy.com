@@ -469,7 +469,21 @@ Nothing is shared until you say yes in the app.</p>
     return;
   }}
   document.getElementById('open').href = 'familyguard://join#' + token;
-  if (!/Android/i.test(navigator.userAgent)) return;
+  var ua = navigator.userAgent;
+  var isApple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  if (isApple) {{
+    // With the app installed, iOS opens it straight from the link and this page never
+    // shows. So this page means no app yet: off to the App Store. Once it is installed,
+    // scanning the code or tapping the link again opens the invite in the app.
+    document.getElementById('how').innerHTML = 'Taking you to the App Store. Once Family Guard is installed, '
+      + '<strong>scan the code or tap the link again</strong> and you join straight away. The invite works for 24 hours.';
+    if (!sessionStorage.getItem('fg-store-' + token)) {{
+      sessionStorage.setItem('fg-store-' + token, '1');
+      setTimeout(function () {{ location.href = 'https://apps.apple.com/app/id6450408337'; }}, 900);
+    }}
+    return;
+  }}
+  if (!/Android/i.test(ua)) return;
   // Android: the app comes from here, not a store. Downloading copies the invite,
   // and Family Guard picks it up the first time it opens.
   var get = document.getElementById('get');
