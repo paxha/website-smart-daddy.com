@@ -533,19 +533,19 @@ def page_fg_home():
         ("Live, with Plus", "Follow someone on the map while they move, once they have agreed. Their phone shows it, "
                             "and they can stop it."),
         ("Phone check", "See what on someone's phone keeps their location from reaching you, such as location being "
-                        "turned off, or that the app was removed."),
+                        "turned off, or that the app was removed. You also see how full its battery was when it last sent its location."),
         ("Groups that stay apart", "Family, friends and work can each have a group. People in one don't see the others."),
         ("Directions", "Open the way to someone in your maps app."),
     ])
     honest = cards([
         ("Everyone agrees first", "Nobody is on your map until they open your invite, read what the group will see, and "
                                   "agree. Everyone in a group sees each other."),
-        ("Not for secret tracking", "FamilyGuard is an ordinary app with its own icon, not one that hides. Pings say who asked. While someone is followed live, their "
-                                    "phone shows it. Please don't put it on a phone without its owner knowing."),
+        ("Not for secret tracking", "FamilyGuard is an ordinary app with its own icon, not one that hides. Pings say who asked. While someone is followed live, or their "
+                                    "phone keeps sending its location in the background, the phone shows it. Please don't put it on a phone without its owner knowing."),
         ("Why it asks for location all the time", "To keep you on the map while the app is closed, it needs location "
             "access set to Always on iPhone, or Allow all the time on Android. You can say no; then your place updates only "
             "while the app is open. Your phone sends it mostly when you move, when someone asks, and every few seconds while "
-            "someone follows you live."),
+            "someone follows you live. In a group with Plus it may also keep sending it while someone has the app open."),
         ("You can always stop", "Hide from a group, stop Live, leave, or delete all your data in the app, whenever you like. "
                                 "Stopping Live ends only Live: to stop everything, turn off sharing with the group."),
         ("When a location is late", "A phone that is off, offline or saving battery may not answer. You then see its last "
@@ -589,7 +589,8 @@ optional Plus subscription.</p>
 {section("Free and Plus", "Plans", plans)}
 <section id="support" style="background:#fff;"><div style="max-width:760px;margin:0 auto;padding:72px 24px;">
 <h2 style="font-size:32px;margin-bottom:14px;">Help</h2>
-<p>Write to {fg_link("mailto:" + FG_MAIL, FG_MAIL)}. Tell us your phone and its system version, and what you see.</p>
+<p>Write to {fg_link("mailto:" + FG_MAIL, FG_MAIL)}. Tell us your phone and its system version, and what you see. If a location is late, it helps to
+share the Activity Log from the app's settings: it holds no coordinates or names, and stays on your phone unless you share it.</p>
 <h3 style="font-size:19px;margin:26px 0 6px;">Someone's place is old</h3>
 <p>Open them on the map. Under Phone you see what to turn on. On an iPhone, Location should be Always with Precise Location on; on
 Android, Allow all the time.</p>
@@ -620,8 +621,8 @@ def page_fg_privacy():
 <p style="font-size:14px;color:#6B7487;">Effective {FG_PRIVACY_DATE}. Some features, such as Live, need the newest version of the app.</p>
 
 <div class="card"><p style="margin:0;"><strong>The short version.</strong> FamilyGuard shows your
-location only to the people in the groups you join or start, and only while you share with them. In a group with Plus they
-can also follow you live, and your phone shows it when they do. There is no account, no advertising, no analytics and no
+location and your phone's battery level only to the people in the groups you join or start, and only while you share with them. In a
+group with Plus they can also follow you live, and your phone shows it when they do. There is no account, no advertising, no analytics and no
 tracking for ads. We never sell your data. You can delete it in the app at any time. Removing the app does not
 delete it: your groups keep seeing your last location.</p></div>
 <p style="font-size:15px;margin-top:22px;">{contents}</p>
@@ -630,7 +631,10 @@ delete it: your groups keep seeing your last location.</p></div>
 <p><strong>Your name</strong>, as you typed it, so people in your groups know who you are.</p>
 <p><strong>Your location</strong>: one pin per group, with its accuracy, its time and, if you stayed somewhere, since when.
 Each new pin replaces the last one; we keep no history of where you have been. Your phone sends it mostly when you move, also while the
-app is closed if you allowed that.</p>
+app is closed if you allowed that. In a group with Plus it can send it more often while someone has the app open: see
+{fg_link("familyguard/privacy#asking", "Pings and fresh locations")}.</p>
+<p><strong>Your phone's battery</strong>: how full it is and whether it is charging. It is sent only together with your location and
+stored only with your latest pin and live position, so each new one replaces it. We keep no history of it.</p>
 <p><strong>Your live location</strong>, only while someone follows you. See {fg_link("familyguard/privacy#live", "Live")}.</p>
 <p><strong>Your groups</strong>: who is in each one, who started it, when you joined, whether you are sharing, and when you agreed to
 Live.</p>
@@ -638,16 +642,21 @@ Live.</p>
 tokens, which let us reach them.</p>
 <p><strong>Your phone's setup</strong>: whether it is an iPhone or an Android phone, and a short list of what can keep your location from reaching
 your groups, with the time it was checked. The list can say that location is off, not allowed, allowed only while the app is open or only
-approximate; that notifications or Background App Refresh are off; that Low Power Mode, Battery Saver or battery optimization is on; that
-background use is restricted; or that Android may take permissions away. Each new check replaces the last one.</p>
+approximate; that notifications, Background App Refresh or Live Activities are off; that Low Power Mode, Battery Saver or battery optimization is on; that
+background use is restricted; that Google Play services are missing; or that Android may take permissions away. Each new check replaces the last one.</p>
 <p><strong>Plus</strong>: a record of your subscription from Apple or Google (its transaction number, plan and dates) and whom it
 covers. They handle the payment; we never see your card or your Apple or Google account.</p>
 <p><strong>Counters that prevent misuse</strong>: when you last asked for people's locations and how often your phone was asked today. The
 people you asked appear there as codes, not names.</p>
+<p><strong>Whether someone is looking</strong>: a time until which your phone may send its location more often, because someone in a group
+with Plus has the app open. It doesn't say who.</p>
+<p><strong>Not sent to us: the Activity Log.</strong> The app keeps a log on your phone of what it did, such as when it woke up, when it sent
+your location and why, and your battery level. It helps to find out why a location is late. It holds no coordinates, place names or names of
+people. It leaves your phone only if you share it yourself.</p>
 <p>The app doesn't collect your contacts, photos, messages or an advertising identifier.</p>
 
 {sec("who")}
-<p>The people in a group see your name and your pin in that group. People who aren't in a group with you don't. Before joining,
+<p>The people in a group see your name, your pin and, with it, your phone's battery level and whether it is charging. People who aren't in a group with you don't. Before joining,
 anyone who has a group's invite link can see the names of the people in it, and can then join, for as long as the link works. So send it
 only to people you trust.</p>
 <p>The people in a group also see your phone's setup, so they know why your location may be late, and whether FamilyGuard is still on your
@@ -660,7 +669,12 @@ a notification that says who asked. If the same person asks several times within
 are off for FamilyGuard, your phone still answers but you don't see who asked. We don't keep a list of pings.</p>
 <p><strong>Without a ping.</strong> While someone in your group has the app open, their app can ask your phone for a fresh location if yours
 is getting old. In a group with Plus, it asks again from time to time while it is open. This happens silently: you don't get a notification that says who opened the app.</p>
-<p>On Android, a small notification can show for a few seconds while your phone answers either of these.</p>
+<p><strong>While someone has the app open, in a group with Plus,</strong> your phone may keep sending its location by itself, several times a
+minute while you move. All your groups then see your pin move. It stops within a few minutes after nobody has the app open any more, or
+when you stay in one place and FamilyGuard isn't open on your phone. If it isn't open there, your phone shows it: on an iPhone with the location indicator of iOS, on Android with a quiet
+notification that your group is checking where you are. Neither says who is looking. An iPhone does this in the background only if location access is
+set to Always and you agreed to Live. To stop it, turn off sharing with the group.</p>
+<p>On Android, a small notification can also show for a few seconds while your phone answers a ping or a request.</p>
 
 {sec("live")}
 <p>In a group with Plus, someone can follow you live: they see you move on the map, with a new position every few seconds.</p>
@@ -674,18 +688,19 @@ notification if Live Activities are turned off, and iOS shows its own location s
 sharing goes on and the iOS sign stays. An Android phone always shows a notification with the name while it shares. If an iPhone may not start
 by itself, you get a request to tap first.</li>
 <li style="margin:9px 0;"><strong>You can stop at any time</strong>, on the Live Activity, in the Android notification or in the app. The same person
-then can't start Live with you again for 15 minutes. After that they can, without a new question. Choosing Not Now on a
+then can't start Live with you again for 15 minutes, unless you allow it earlier in the app. In that time they can ask you once, with a
+notification; Live starts again only if you allow it. After the 15 minutes they can start it without a new question. Choosing Not Now on a
 request to tap doesn't start this wait.</li>
 <li style="margin:9px 0;"><strong>Stopping Live ends only Live.</strong> The group keeps seeing your normal pin, and your phone still answers pings
-and requests for a fresh location. To stop all of it, turn off sharing with that group.</li>
+and requests for a fresh location, and may send it more often while someone has the app open. To stop all of it, turn off sharing with that group.</li>
 <li style="margin:9px 0;"><strong>You can take your agreement back</strong>: in the app's settings, turn off
 &ldquo;Let Plus groups follow me live&rdquo;. That ends Live in all your groups, and nobody can start it until you turn it on. Joining
 another group later includes agreeing to Live for that group.</li>
 <li style="margin:9px 0;"><strong>It ends by itself</strong> 15 minutes after the follower's app was last there, and after 8 hours at most. They can then start
 it again.</li>
 </ul>
-<p>While it lasts we store your newest live position, which each new one replaces, and a note of the session: who follows whom, in which
-group, when it started and ended, and what on your phone kept it from working. The position is deleted when Live is
+<p>While it lasts we store your newest live position with your battery level, which each new one replaces, and a note of the session: who follows whom, in which
+group, when it started and ended, whether you were asked to share again and allowed it, and what on your phone kept it from working. The position is deleted when Live is
 stopped. If it runs out by itself, nobody can see the position any more from that moment, and it is deleted at the next
 clean-up, normally within about half an hour. The note is normally deleted within about an hour of the end.</p>
 
@@ -708,19 +723,21 @@ address of a phone that looks for an update.
 <p>We don't sell your data or give it to advertisers.</p>
 
 {sec("how-long")}
-<p>Your pin is deleted when you stop sharing with a group, leave it, or are removed from it. Without internet, that happens once your phone
+<p>Your pin, and the battery level stored with it, is deleted when you stop sharing with a group, leave it, or are removed from it. Without internet, that happens once your phone
 is back online.</p>
 <p>Invite links work for 24 hours and are then deleted, normally within a day. When Plus ends, groups beyond the free plan are paused and the pins in them
 are deleted.</p>
-<p><strong>If you remove the app without deleting your data, the rest stays.</strong> The people in your groups keep seeing your last location and
-how old it is, together with your name and the note that the app was removed. No time limit deletes it. It goes when you are
+<p><strong>If you remove the app without deleting your data, the rest stays.</strong> The people in your groups keep seeing your last location, the
+battery level sent with it and how old they are, together with your name and the note that the app was removed. No time limit deletes it. It goes when you are
 taken out of the group, when the group ends, or when your data is deleted. The person who started a group can remove
 you from it. In a group of two, it also goes when the other person leaves.</p>
+<p>The Activity Log on your phone keeps the last 7 days at most, and less if it gets too big. You can clear it in the app at any time, and it goes
+when you remove the app. A copy that you shared stays with whoever you sent it to.</p>
 <p>Everything else is kept until you delete your data.</p>
 
 {sec("delete")}
 <p><strong>In the app:</strong> open the settings from your picture or initials on the map and choose <strong>Delete My Data</strong>. This takes you
-out of every group and deletes your name, pins, live positions, push tokens, phone setup, counters and sign-in identifier from our database
+out of every group and deletes your name, pins and live positions with their battery levels, push tokens, phone setup, counters and sign-in identifier from our database
 straight away. Do this before you remove the app. A subscription is separate: cancel it in the App Store or Google Play.</p>
 <p><strong>Without the app:</strong> write to {fg_link("mailto:" + FG_MAIL + "?subject=Delete%20my%20FamilyGuard%20data", FG_MAIL)} and ask us to delete your
 FamilyGuard data. As there is no account, tell us the name you used and the names of the people in your groups, so that we can find
@@ -732,8 +749,8 @@ a refunded purchase, so that a refund can't be used twice.</p>
 
 {sec("choices")}
 <p>You choose which groups to be in. You can stop sharing with any group, leave it, or turn Live off, at any time in the app. In your
-phone's settings you can turn off location access for FamilyGuard; then your pin is no longer updated, but the last one stays until you
-stop sharing or delete it.</p>
+phone's settings you can turn off location access for FamilyGuard; then your pin and battery level are no longer updated, but the last ones stay until you
+stop sharing or delete them.</p>
 <p>To ask what we keep about you, or to have it corrected or deleted, write to the address below.</p>
 
 {sec("children")}
