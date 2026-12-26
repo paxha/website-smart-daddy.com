@@ -6,8 +6,8 @@
 <base href="/">
 <meta name="robots" content="noindex">
 <meta name="apple-itunes-app" content="app-id=6450408337">
-<title>You're invited — Family Guard</title>
-<meta name="description" content="Someone wants to share locations with you on Family Guard.">
+<title>You're invited — Familyguard</title>
+<meta name="description" content="Someone wants to share locations with you on Familyguard.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
@@ -69,12 +69,12 @@
 <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21 3 3 10.5l7.5 3L13.5 21Z"/></svg></div>
 <h1 id="title" style="font-size:32px;margin-bottom:10px;">You're invited</h1>
 <p id="lead" style="font-size:17px;margin:0 0 26px;">Someone wants to share locations with you on
-<strong>Family Guard</strong>. You see each other on one map. No account, no password.</p>
+<strong>Familyguard</strong>. You see each other on one map. No account, no password.</p>
 <div id="actions">
-<a id="open" href="#" style="display:block;background:#2E6BE6;color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;margin-bottom:12px;">Open in Family Guard</a>
-<a id="get" href="https://apps.apple.com/app/id6450408337" style="display:block;border:1px solid #EFE8DC;background:#fff;color:#16233F;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;">Get Family Guard</a>
-<p id="how" style="font-size:14px;margin:22px 0 0;">New to Family Guard? Get it from the App Store, then come back
-to this page and tap <strong>Open in Family Guard</strong>. The invite works for 24 hours.</p>
+<a id="open" href="#" style="display:block;background:#2E6BE6;color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;margin-bottom:12px;">Open in Familyguard</a>
+<a id="get" href="https://apps.apple.com/app/id6450408337" style="display:block;border:1px solid #EFE8DC;background:#fff;color:#16233F;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;">Get Familyguard</a>
+<p id="how" style="font-size:14px;margin:22px 0 0;">New to Familyguard? Get it from the App Store, then come back
+to this page and tap <strong>Open in Familyguard</strong>. The invite works for 24 hours.</p>
 </div>
 <p id="fine" style="font-size:13px;color:#8A93A6;margin:22px 0 0;">For iPhone and iPad with iOS 26 or later.
 Nothing is shared until you say yes in the app.</p>
@@ -95,7 +95,7 @@ Nothing is shared until you say yes in the app.</p>
     // With the app installed, iOS opens it straight from the link and this page never
     // shows. So this page means no app yet: off to the App Store. Once it is installed,
     // scanning the code or tapping the link again opens the invite in the app.
-    document.getElementById('how').innerHTML = 'Taking you to the App Store. Once Family Guard is installed, '
+    document.getElementById('how').innerHTML = 'Taking you to the App Store. Once Familyguard is installed, '
       + '<strong>scan the code or tap the link again</strong> and you join straight away. The invite works for 24 hours.';
     if (!sessionStorage.getItem('fg-store-' + token)) {
       sessionStorage.setItem('fg-store-' + token, '1');
@@ -105,12 +105,12 @@ Nothing is shared until you say yes in the app.</p>
   }
   if (!/Android/i.test(ua)) return;
   // Android: the app comes from here, not a store. Downloading copies the invite,
-  // and Family Guard picks it up the first time it opens.
+  // and Familyguard picks it up the first time it opens.
   var get = document.getElementById('get');
   get.textContent = 'Download for Android';
   get.href = 'https://smart-daddy.com/familyguard/android/';
-  document.getElementById('how').innerHTML = 'New to Family Guard? Download it, open the file to install it, '
-    + 'then open <strong>Family Guard</strong>: it finds this invite by itself. The invite works for 24 hours.';
+  document.getElementById('how').innerHTML = 'New to Familyguard? Download it, open the file to install it, '
+    + 'then open <strong>Familyguard</strong>: it finds this invite by itself. The invite works for 24 hours.';
   document.getElementById('fine').textContent = 'For Android 10 or later. Nothing is shared until you say yes in the app.';
   fetch('https://smart-daddy.com/familyguard/android/latest.json', {cache: 'no-store'}).then(function (r) { return r.json(); })
     .then(function (latest) { get.href = latest.url; }).catch(function () {});
