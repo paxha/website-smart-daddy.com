@@ -8,7 +8,7 @@
         "components": [
           {
             "/": "/familyguard/join",
-            "comment": "Familyguard invite links"
+            "comment": "FamilyGuard invite links"
           }
         ]
       }

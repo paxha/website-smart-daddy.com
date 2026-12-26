@@ -319,7 +319,7 @@ def page_legal(kind):
         body = f"""
 <div class="card"><p style="margin:0;"><strong>The short version.</strong> This website sets no
 cookies and contains no analytics. Our apps show no advertising and contain no third-party tracking.
-All but one collect no personal information. The exception is Familyguard, which exists to share
+All but one collect no personal information. The exception is FamilyGuard, which exists to share
 your location with people you choose; it has
 <a href="familyguard/privacy" style="color:{BLUE};font-weight:700;">its own privacy policy</a>.</p></div>
 <h2 style="font-size:24px;margin:34px 0 10px;">This website</h2>
@@ -327,15 +327,15 @@ your location with people you choose; it has
 analytics. GitHub records standard server logs, including IP addresses, as described in their own
 privacy statement. Web fonts are served by Google Fonts.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Our apps</h2>
-<p>Each app has its own privacy policy. For every app except Familyguard they say the same thing:
+<p>Each app has its own privacy policy. For every app except FamilyGuard they say the same thing:
 no accounts, no personal data, no advertising, no third-party tracking. Progress stays on your
 device, or in your own iCloud account if you turn sync on.</p>
-<p>Familyguard keeps your name and location on our servers so that the people you share with can
+<p>FamilyGuard keeps your name and location on our servers so that the people you share with can
 see them. What it keeps, and for how long, is in the
-<a href="familyguard/privacy" style="color:{BLUE};font-weight:700;">Familyguard privacy policy</a>.</p>
+<a href="familyguard/privacy" style="color:{BLUE};font-weight:700;">FamilyGuard privacy policy</a>.</p>
 <p>Read them at each app's own site, linked in the footer below.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Purchases</h2>
-<p>Purchases are handled entirely by Apple. We never see your payment details. Familyguard keeps
+<p>Purchases are handled entirely by Apple. We never see your payment details. FamilyGuard keeps
 a record of which subscription belongs to whom, so that Plus covers your groups; no other app
 keeps purchase records of its own.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Children</h2>
@@ -371,7 +371,7 @@ by Apple at <a href="https://reportaproblem.apple.com" style="color:{BLUE};font-
 """ + footer()
 
 
-# ---------------------------------------------------------------- Familyguard
+# ---------------------------------------------------------------- FamilyGuard
 
 FG_APP_ID = "7H4C752A95.com.familyaura.carer"
 FG_STORE = "https://apps.apple.com/app/id6450408337"
@@ -384,7 +384,7 @@ def aasa():
     """Lets iOS open invite links in the app. Served from /.well-known/."""
     return json.dumps({"applinks": {"details": [{
         "appIDs": [FG_APP_ID],
-        "components": [{"/": "/familyguard/join", "comment": "Familyguard invite links"}],
+        "components": [{"/": "/familyguard/join", "comment": "FamilyGuard invite links"}],
     }]}}, indent=2) + "\n"
 
 
@@ -398,19 +398,19 @@ FG_ANDROID_MANIFEST = "https://smart-daddy.com/familyguard/android/latest.json"
 
 def page_fg_android():
     """Where the Android app is downloaded from, now that it isn't on Google Play."""
-    return head("Familyguard for Android", "Download Familyguard for Android.",
+    return head("FamilyGuard for Android", "Download FamilyGuard for Android.",
                 '<base href="/">\n') + header("") + f"""
 <section><div style="max-width:560px;margin:0 auto;padding:64px 24px 72px;text-align:center;">
 <div class="card" style="padding:36px 28px;">
 <div style="width:84px;height:84px;margin:0 auto 18px;border-radius:22px;background:linear-gradient(135deg,#3366FA,#0DBBAD);display:flex;align-items:center;justify-content:center;">
 <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21 3 3 10.5l7.5 3L13.5 21Z"/></svg></div>
-<h1 style="font-size:32px;margin-bottom:10px;">Familyguard for Android</h1>
+<h1 style="font-size:32px;margin-bottom:10px;">FamilyGuard for Android</h1>
 <p style="font-size:17px;margin:0 0 26px;">See your family and friends on one map. No account, no password.</p>
 <a id="get" href="#" style="display:block;background:{FG_BLUE};color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;">Download</a>
 <p id="version" style="font-size:14px;margin:14px 0 0;"></p>
 <p style="font-size:14px;margin:22px 0 0;text-align:left;">1. Tap <strong>Download</strong>.<br>
 2. Open the downloaded file. If Android asks, allow your browser to install apps.<br>
-3. Tap <strong>Install</strong>. Familyguard keeps itself up to date from then on.</p>
+3. Tap <strong>Install</strong>. FamilyGuard keeps itself up to date from then on.</p>
 <p style="font-size:13px;color:#8A93A6;margin:22px 0 0;">For Android 10 or later. On iPhone,
 <a href="{FG_STORE}" style="color:{FG_BLUE};font-weight:700;">get it from the App Store</a>.</p>
 </div></div></section>
@@ -439,10 +439,10 @@ def assetlinks():
 
 
 def page_fg_join():
-    """Where an invite link lands when Familyguard isn't installed, or iOS didn't open it.
+    """Where an invite link lands when FamilyGuard isn't installed, or iOS didn't open it.
     The token is in the fragment (#...), which browsers never send to any server."""
-    return head("You're invited — Familyguard",
-                "Someone wants to share locations with you on Familyguard.",
+    return head("You're invited — FamilyGuard",
+                "Someone wants to share locations with you on FamilyGuard.",
                 '<base href="/">\n<meta name="robots" content="noindex">\n'
                 f'<meta name="apple-itunes-app" content="app-id=6450408337">\n') + header("") + f"""
 <section><div style="max-width:560px;margin:0 auto;padding:64px 24px 72px;text-align:center;">
@@ -451,12 +451,12 @@ def page_fg_join():
 <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21 3 3 10.5l7.5 3L13.5 21Z"/></svg></div>
 <h1 id="title" style="font-size:32px;margin-bottom:10px;">You're invited</h1>
 <p id="lead" style="font-size:17px;margin:0 0 26px;">Someone wants to share locations with you on
-<strong>Familyguard</strong>. You see each other on one map. No account, no password.</p>
+<strong>FamilyGuard</strong>. You see each other on one map. No account, no password.</p>
 <div id="actions">
-<a id="open" href="#" style="display:block;background:{FG_BLUE};color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;margin-bottom:12px;">Open in Familyguard</a>
-<a id="get" href="{FG_STORE}" style="display:block;border:1px solid {LINE};background:#fff;color:{INK};font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;">Get Familyguard</a>
-<p id="how" style="font-size:14px;margin:22px 0 0;">New to Familyguard? Get it from the App Store, then come back
-to this page and tap <strong>Open in Familyguard</strong>. The invite works for 24 hours.</p>
+<a id="open" href="#" style="display:block;background:{FG_BLUE};color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;margin-bottom:12px;">Open in FamilyGuard</a>
+<a id="get" href="{FG_STORE}" style="display:block;border:1px solid {LINE};background:#fff;color:{INK};font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;">Get FamilyGuard</a>
+<p id="how" style="font-size:14px;margin:22px 0 0;">New to FamilyGuard? Get it from the App Store, then come back
+to this page and tap <strong>Open in FamilyGuard</strong>. The invite works for 24 hours.</p>
 </div>
 <p id="fine" style="font-size:13px;color:#8A93A6;margin:22px 0 0;">For iPhone and iPad with iOS 26 or later.
 Nothing is shared until you say yes in the app.</p>
@@ -477,7 +477,7 @@ Nothing is shared until you say yes in the app.</p>
     // With the app installed, iOS opens it straight from the link and this page never
     // shows. So this page means no app yet: off to the App Store. Once it is installed,
     // scanning the code or tapping the link again opens the invite in the app.
-    document.getElementById('how').innerHTML = 'Taking you to the App Store. Once Familyguard is installed, '
+    document.getElementById('how').innerHTML = 'Taking you to the App Store. Once FamilyGuard is installed, '
       + '<strong>scan the code or tap the link again</strong> and you join straight away. The invite works for 24 hours.';
     if (!sessionStorage.getItem('fg-store-' + token)) {{
       sessionStorage.setItem('fg-store-' + token, '1');
@@ -487,12 +487,12 @@ Nothing is shared until you say yes in the app.</p>
   }}
   if (!/Android/i.test(ua)) return;
   // Android: the app comes from here, not a store. Downloading copies the invite,
-  // and Familyguard picks it up the first time it opens.
+  // and FamilyGuard picks it up the first time it opens.
   var get = document.getElementById('get');
   get.textContent = 'Download for Android';
   get.href = '{FG_ANDROID_MANIFEST.rsplit("/", 1)[0]}/';
-  document.getElementById('how').innerHTML = 'New to Familyguard? Download it, open the file to install it, '
-    + 'then open <strong>Familyguard</strong>: it finds this invite by itself. The invite works for 24 hours.';
+  document.getElementById('how').innerHTML = 'New to FamilyGuard? Download it, open the file to install it, '
+    + 'then open <strong>FamilyGuard</strong>: it finds this invite by itself. The invite works for 24 hours.';
   document.getElementById('fine').textContent = 'For Android 10 or later. Nothing is shared until you say yes in the app.';
   fetch('{FG_ANDROID_MANIFEST}', {{cache: 'no-store'}}).then(function (r) {{ return r.json(); }})
     .then(function (latest) {{ get.href = latest.url; }}).catch(function () {{}});
@@ -540,7 +540,7 @@ def page_fg_home():
     honest = cards([
         ("Everyone agrees first", "Nobody is on your map until they open your invite, read what the group will see, and "
                                   "agree. Everyone in a group sees each other."),
-        ("Not for secret tracking", "Familyguard is an ordinary app with its own icon, not one that hides. Pings say who asked. While someone is followed live, their "
+        ("Not for secret tracking", "FamilyGuard is an ordinary app with its own icon, not one that hides. Pings say who asked. While someone is followed live, their "
                                     "phone shows it. Please don't put it on a phone without its owner knowing."),
         ("Why it asks for location all the time", "To keep you on the map while the app is closed, it needs location "
             "access set to Always on iPhone, or Allow all the time on Android. You can say no; then your place updates only "
@@ -549,7 +549,7 @@ def page_fg_home():
         ("You can always stop", "Hide from a group, stop Live, leave, or delete all your data in the app, whenever you like. "
                                 "Stopping Live ends only Live: to stop everything, turn off sharing with the group."),
         ("When a location is late", "A phone that is off, offline or saving battery may not answer. You then see its last "
-                                    "known place and how old it is. Don't rely on Familyguard in an emergency."),
+                                    "known place and how old it is. Don't rely on FamilyGuard in an emergency."),
     ])
     plans = f"""<div class="grid" style="max-width:900px;margin:0 auto;">
 {plan("Free", ["Join as many groups as you are invited to", "Invite one person with your own link", "One answered ping an hour",
@@ -559,14 +559,14 @@ def page_fg_home():
 </div><p style="text-align:center;max-width:60ch;margin:26px auto 0;">Plus is a monthly or yearly subscription, bought in the iPhone and iPad
 app. The price is shown there before you buy. It renews until you cancel it in your App Store settings. The people in your
 groups on Android are covered too, but Plus can't be bought in the Android app.</p>"""
-    return head("Familyguard: Live Family Map", "See your family and friends on one map. Everyone agrees first, "
+    return head("FamilyGuard: Live Family Map", "See your family and friends on one map. Everyone agrees first, "
                 "and there is no account or password. For iPhone, iPad and Android.",
                 '<base href="/">\n<link rel="canonical" href="https://smart-daddy.com/familyguard/">\n'
                 '<meta name="apple-itunes-app" content="app-id=6450408337">\n') + header("") + f"""
 <section><div style="max-width:1180px;margin:0 auto;padding:56px 24px 64px;display:flex;gap:44px;align-items:center;justify-content:center;flex-wrap:wrap;">
 <div style="flex:1 1 20rem;max-width:560px;">
-<img src="{img}/icon.webp" width="88" height="88" alt="Familyguard app icon" style="display:block;border-radius:20px;margin-bottom:20px;">
-<h1 style="font-size:42px;line-height:1.12;margin-bottom:14px;">Familyguard: Live Family Map</h1>
+<img src="{img}/icon.webp" width="88" height="88" alt="FamilyGuard app icon" style="display:block;border-radius:20px;margin-bottom:20px;">
+<h1 style="font-size:42px;line-height:1.12;margin-bottom:14px;">FamilyGuard: Live Family Map</h1>
 <p style="font-size:19px;margin:0 0 26px;">See your family and friends on one map. Type your name, send a link or show a
 QR code, and everyone who joins sees each other. No account, no password, no ads.</p>
 <div style="display:flex;gap:14px;flex-wrap:wrap;">
@@ -576,12 +576,12 @@ QR code, and everyone who joins sees each other. No account, no password, no ads
 <p style="font-size:14px;margin:18px 0 0;">For iPhone and iPad with iOS 26 or later, and Android 10 or later. Free, with an
 optional Plus subscription.</p>
 </div>
-<div style="flex:0 1 270px;">{shot("map", "The map in Familyguard with six people on it, and a list below that shows where each one is, how far away and how long ago")}</div>
+<div style="flex:0 1 270px;">{shot("map", "The map in FamilyGuard with six people on it, and a list below that shows where each one is, how far away and how long ago")}</div>
 </div></section>
 {section("What it does", "On the map", does, "background:#fff;")}
 {section("Sharing is by agreement", "Your location", honest)}
 <section style="background:#fff;"><div style="max-width:900px;margin:0 auto;padding:72px 24px;display:flex;gap:44px 60px;justify-content:center;flex-wrap:wrap;">
-<figure style="margin:0;flex:0 1 270px;">{shot("welcome", "The first screen of Familyguard: Your people, on one map. It asks only for your name")}
+<figure style="margin:0;flex:0 1 270px;">{shot("welcome", "The first screen of FamilyGuard: Your people, on one map. It asks only for your name")}
 <figcaption style="text-align:center;margin-top:16px;font-weight:700;">Start with your name</figcaption></figure>
 <figure style="margin:0;flex:0 1 270px;">{shot("invite", "The Add People screen with a QR code to scan and a Send Link button")}
 <figcaption style="text-align:center;margin-top:16px;font-weight:700;">Invite with a code or a link</figcaption></figure>
@@ -613,13 +613,13 @@ def page_fg_privacy():
     contents = " &nbsp;·&nbsp; ".join(fg_link(f"familyguard/privacy#{i}", t) for i, t in parts)
     sec = lambda i: f'<h2 id="{i}" style="font-size:24px;margin:34px 0 10px;scroll-margin-top:90px;">{names[i]}</h2>'
     # No "reveal" here: on a phone the page is too tall to ever be 12% in view.
-    return head("Privacy — Familyguard", "What Familyguard keeps, who sees it, and for how long.",
+    return head("Privacy — FamilyGuard", "What FamilyGuard keeps, who sees it, and for how long.",
                 '<base href="/">\n') + header("privacy.html") + f"""
 <section><div style="max-width:760px;margin:0 auto;padding:72px 24px;">
-<h1 style="font-size:40px;line-height:1.15;margin-bottom:6px;">Familyguard Privacy Policy</h1>
+<h1 style="font-size:40px;line-height:1.15;margin-bottom:6px;">FamilyGuard Privacy Policy</h1>
 <p style="font-size:14px;color:#6B7487;">Effective {FG_PRIVACY_DATE}. Some features, such as Live, need the newest version of the app.</p>
 
-<div class="card"><p style="margin:0;"><strong>The short version.</strong> Familyguard shows your
+<div class="card"><p style="margin:0;"><strong>The short version.</strong> FamilyGuard shows your
 location only to the people in the groups you join or start, and only while you share with them. In a group with Plus they
 can also follow you live, and your phone shows it when they do. There is no account, no advertising, no analytics and no
 tracking for ads. We never sell your data. You can delete it in the app at any time. Removing the app does not
@@ -650,14 +650,14 @@ people you asked appear there as codes, not names.</p>
 <p>The people in a group see your name and your pin in that group. People who aren't in a group with you don't. Before joining,
 anyone who has a group's invite link can see the names of the people in it, and can then join, for as long as the link works. So send it
 only to people you trust.</p>
-<p>The people in a group also see your phone's setup, so they know why your location may be late, and whether Familyguard is still on your
+<p>The people in a group also see your phone's setup, so they know why your location may be late, and whether FamilyGuard is still on your
 phone. When Apple or Google tells us that the app was removed, your groups see that until you install it again and it reaches
 us.</p>
 
 {sec("asking")}
 <p><strong>Pings.</strong> Someone in your group can ping you: your phone then sends a fresh location, even if the app is closed. You get
 a notification that says who asked. If the same person asks several times within 15 minutes, you are told once. If notifications
-are off for Familyguard, your phone still answers but you don't see who asked. We don't keep a list of pings.</p>
+are off for FamilyGuard, your phone still answers but you don't see who asked. We don't keep a list of pings.</p>
 <p><strong>Without a ping.</strong> While someone in your group has the app open, their app can ask your phone for a fresh location if yours
 is getting old. In a group with Plus, it asks again from time to time while it is open. This happens silently: you don't get a notification that says who opened the app.</p>
 <p>On Android, a small notification can show for a few seconds while your phone answers either of these.</p>
@@ -690,7 +690,7 @@ stopped. If it runs out by itself, nobody can see the position any more from tha
 clean-up, normally within about half an hour. The note is normally deleted within about an hour of the end.</p>
 
 {sec("services")}
-<p>These companies process data so that Familyguard can work, under their own terms and privacy policies:</p>
+<p>These companies process data so that FamilyGuard can work, under their own terms and privacy policies:</p>
 <ul style="color:{INK_SOFT};padding-left:22px;">
 <li style="margin:9px 0;"><strong>Google Firebase and Google Cloud</strong> store the data above on our behalf, in the United States, and run our
 server. {fg_link("https://firebase.google.com/support/privacy", "Firebase privacy")}</li>
@@ -722,8 +722,8 @@ you from it. In a group of two, it also goes when the other person leaves.</p>
 <p><strong>In the app:</strong> open the settings from your picture or initials on the map and choose <strong>Delete My Data</strong>. This takes you
 out of every group and deletes your name, pins, live positions, push tokens, phone setup, counters and sign-in identifier from our database
 straight away. Do this before you remove the app. A subscription is separate: cancel it in the App Store or Google Play.</p>
-<p><strong>Without the app:</strong> write to {fg_link("mailto:" + FG_MAIL + "?subject=Delete%20my%20Familyguard%20data", FG_MAIL)} and ask us to delete your
-Familyguard data. As there is no account, tell us the name you used and the names of the people in your groups, so that we can find
+<p><strong>Without the app:</strong> write to {fg_link("mailto:" + FG_MAIL + "?subject=Delete%20my%20FamilyGuard%20data", FG_MAIL)} and ask us to delete your
+FamilyGuard data. As there is no account, tell us the name you used and the names of the people in your groups, so that we can find
 you. We may ask a question to make sure that it is you. You can also ask the person who started the group to remove you, which deletes
 your pin there. Installing the app again may not bring your old entry back, so write to us if you can't find your groups in it.</p>
 <p><strong>What stays after deletion:</strong> a note with your random identifier, for about a day, so that nothing of yours is
@@ -732,19 +732,19 @@ a refunded purchase, so that a refund can't be used twice.</p>
 
 {sec("choices")}
 <p>You choose which groups to be in. You can stop sharing with any group, leave it, or turn Live off, at any time in the app. In your
-phone's settings you can turn off location access for Familyguard; then your pin is no longer updated, but the last one stays until you
+phone's settings you can turn off location access for FamilyGuard; then your pin is no longer updated, but the last one stays until you
 stop sharing or delete it.</p>
 <p>To ask what we keep about you, or to have it corrected or deleted, write to the address below.</p>
 
 {sec("children")}
-<p>Familyguard is for families, but it is not directed at children under 13. A parent or guardian
+<p>FamilyGuard is for families, but it is not directed at children under 13. A parent or guardian
 should install it on a child's phone and decide who the child shares with.</p>
 
 {sec("contact")}
 <p>SMART DADDY (SMC-PRIVATE) LIMITED ·
 {fg_link("mailto:" + FG_MAIL, FG_MAIL)}</p>
 <p>If this policy changes, the new version appears on this page with a new date.
-{fg_link("familyguard/", "About Familyguard")} · {fg_link("terms", "Terms of Use")}</p>
+{fg_link("familyguard/", "About FamilyGuard")} · {fg_link("terms", "Terms of Use")}</p>
 </div></section>
 """ + footer()
 
