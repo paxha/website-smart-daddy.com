@@ -377,7 +377,7 @@ FG_APP_ID = "7H4C752A95.com.familyaura.carer"
 FG_STORE = "https://apps.apple.com/app/id6450408337"
 FG_BLUE = "#2E6BE6"
 # When the policy as written here starts to apply: set it to the day it goes live.
-FG_PRIVACY_DATE = "26 December 2026"
+FG_PRIVACY_DATE = "27 December 2026"
 
 
 def aasa():
