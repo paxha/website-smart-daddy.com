@@ -508,7 +508,7 @@ def page_fg_privacy():
                 '<base href="/">\n') + header("privacy.html") + f"""
 <section><div style="max-width:760px;margin:0 auto;padding:72px 24px;"><div class="reveal">
 <h1 style="font-size:40px;margin-bottom:6px;">Family Guard Privacy Policy</h1>
-<p style="font-size:14px;color:#8A93A6;">Last updated 21 December 2026</p>
+<p style="font-size:14px;color:#8A93A6;">Last updated 26 December 2026</p>
 
 <div class="card"><p style="margin:0;"><strong>The short version.</strong> Family Guard shares your
 location only with the people in the groups you join or start, and only while you share with them.
@@ -520,18 +520,25 @@ You can delete everything from the app at any time.</p></div>
 <p><strong>Your location</strong>: one pin per group, with its accuracy and time. Each new pin replaces
 the last one; we keep no history of where you have been.</p>
 <p><strong>Your groups</strong>: who is in each one, who started it, and whether you are sharing.</p>
-<p><strong>A random identifier</strong> that Apple's sign-in service gives your phone instead of an
-account, and your phone's push tokens, so a ping can reach it.</p>
+<p><strong>A random identifier</strong> that our sign-in service (Firebase) gives your phone instead
+of an account, and your phone's push tokens, so a ping can reach it.</p>
+<p><strong>Your phone's setup</strong>: a short list of settings that keep your location from reaching
+your groups, such as location turned off, location allowed only while the app is open, Low Power Mode
+or Battery Saver, battery optimization, or notifications turned off, with the time it was checked.
+Each new check replaces the last one.</p>
 <p><strong>Plus</strong>: which App Store subscription belongs to you and until when it runs, so it
 covers your groups. Apple handles payment; we never see your card or Apple Account.</p>
 <p>We keep nothing else: no contacts, no photos, no messages, no advertising identifier.</p>
 
 {sec("Who sees it")}
 <p>Only the people in a group see your name and pin in that group. Nobody else, including other
-groups you are in, sees them. A ping asks your phone for a fresh location; it is not shown to you,
-it does not say who asked, and it is not recorded.</p>
+groups you are in, sees them. The people in a group also see your phone's setup, so they know why
+your location may be late, and whether Family Guard is still on your phone: if Apple or Google tell us
+the app was removed, your groups see that until you install it again. A ping asks your phone for a
+fresh location; it does not say who asked and it is not recorded. On Android, a small notification
+shows for a few seconds while your phone answers.</p>
 <p>Your data is stored by Google Firebase (Cloud Firestore, in the United States) on our behalf, and
-pings travel through Apple's push service. Neither may use it for anything else. We sell nothing
+pings travel through Apple's and Google's push services. None of them may use it for anything else. We sell nothing
 to anyone.</p>
 
 {sec("How long we keep it")}
@@ -541,8 +548,8 @@ deleted. <strong>Delete My Data</strong>, under Me in the app, takes you out of 
 erases your name, pins, groups, devices and subscription record from our servers straight away.</p>
 
 {sec("Your choices")}
-<p>You choose who to share with, and can stop sharing with any group, at any time, in the app. iOS
-lets you turn off location access for Family Guard in Settings; then your pin is no longer updated.</p>
+<p>You choose who to share with, and can stop sharing with any group, at any time, in the app. Your
+phone's settings let you turn off location access for Family Guard; then your pin is no longer updated.</p>
 
 {sec("Children")}
 <p>Family Guard is for families, but it is not directed at children under 13. A parent or guardian
