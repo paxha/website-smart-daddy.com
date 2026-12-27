@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <base href="/">
 <meta name="robots" content="noindex">
-<meta name="apple-itunes-app" content="app-id=6450408337">
 <title>You're invited — FamilyGuard</title>
 <meta name="description" content="Someone wants to share locations with you on FamilyGuard.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -73,36 +72,27 @@
 <div id="actions">
 <a id="open" href="#" style="display:block;background:#2E6BE6;color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;margin-bottom:12px;">Open in FamilyGuard</a>
 <a id="get" href="https://apps.apple.com/app/id6450408337" style="display:block;border:1px solid #EFE8DC;background:#fff;color:#16233F;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;">Get FamilyGuard</a>
-<p id="how" style="font-size:14px;margin:22px 0 0;">New to FamilyGuard? Get it from the App Store, then come back
-to this page and tap <strong>Open in FamilyGuard</strong>. The invite works for 24 hours.</p>
+<p id="how" style="font-size:14px;margin:22px 0 0;">Don't have FamilyGuard yet? Get it from the App Store, but don't open it there.
+<strong>Come back to this page</strong> and tap <strong>Open in FamilyGuard</strong>, or scan the code or tap the link again.
+The invite works for 24 hours.</p>
 </div>
 <p id="fine" style="font-size:13px;color:#8A93A6;margin:22px 0 0;">For iPhone and iPad with iOS 26 or later.
 Nothing is shared until you say yes in the app.</p>
 </div></div></section>
 <script>
 (function () {
+  // Another invite opened in this tab changes only the part after the #, which loads nothing.
+  addEventListener('hashchange', function () { location.reload(); });
   var token = location.hash.slice(1);
   if (!/^[A-Za-z0-9_-]{22}$/.test(token)) {
     document.getElementById('title').textContent = 'This link is incomplete';
     document.getElementById('lead').textContent = 'Ask the person who sent it for a new invite link, and open it straight from their message.';
     document.getElementById('open').style.display = 'none';
+    document.getElementById('how').style.display = 'none';
     return;
   }
   document.getElementById('open').href = 'familyguard://join#' + token;
   var ua = navigator.userAgent;
-  var isApple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-  if (isApple) {
-    // With the app installed, iOS opens it straight from the link and this page never
-    // shows. So this page means no app yet: off to the App Store. Once it is installed,
-    // scanning the code or tapping the link again opens the invite in the app.
-    document.getElementById('how').innerHTML = 'Taking you to the App Store. Once FamilyGuard is installed, '
-      + '<strong>scan the code or tap the link again</strong> and you join straight away. The invite works for 24 hours.';
-    if (!sessionStorage.getItem('fg-store-' + token)) {
-      sessionStorage.setItem('fg-store-' + token, '1');
-      setTimeout(function () { location.href = 'https://apps.apple.com/app/id6450408337'; }, 900);
-    }
-    return;
-  }
   if (!/Android/i.test(ua)) return;
   // Android: the app comes from here, not a store. Downloading copies the invite,
   // and FamilyGuard picks it up the first time it opens.
