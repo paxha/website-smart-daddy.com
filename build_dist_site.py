@@ -523,8 +523,8 @@ def page_fg_home():
     does = cards([
         ("One map", "See where each person is, how far away, and how long ago their phone last said so."),
         ("Ping", "Ask someone's phone where it is right now. They get a notification with your name."),
-        ("Live, with Plus", "Follow someone on the map while they move, once they have agreed. Their phone shows it, "
-                            "and they can stop it."),
+        ("Live, with Plus", "Follow someone on the map while they move, once they have agreed. Their phone shows it "
+                            "unless they turned notifications off, and they can stop it in the app."),
         ("Phone check", "See what on someone's phone keeps their location from reaching you, such as location being "
                         "turned off, or that the app was removed. If they agreed, you also see how full its battery was when it last sent its location."),
         ("Groups that stay apart", "Family, friends and work can each have a group. People in one don't see the others."),
@@ -534,7 +534,7 @@ def page_fg_home():
         ("Everyone agrees first", "Nobody is on your map until they open your invite, read what the group will see, and "
                                   "agree. Everyone in a group sees each other."),
         ("Not for secret tracking", "FamilyGuard is an ordinary app with its own icon, not one that hides. Pings say who asked. While someone is followed live, or their "
-                                    "phone keeps sending its location in the background, the phone shows it. Please don't put it on a phone without its owner knowing."),
+                                    "phone keeps sending its location in the background, the phone shows it. If its notifications are off, sharing goes on, and the app still shows who follows them. Please don't put it on a phone without its owner knowing."),
         ("Why it asks for location all the time", "To keep you on the map while the app is closed, it needs location "
             "access set to Always on iPhone, or Allow all the time on Android. You can say no; then your place updates only "
             "while the app is open. Your phone sends it mostly when you move, when someone asks, and every few seconds while "
@@ -615,7 +615,8 @@ def page_fg_privacy():
 
 <div class="card"><p style="margin:0;"><strong>The short version.</strong> FamilyGuard shows your
 location only to the people in the groups you join or start, and only while you share with them. If you agree, they also see your phone's
-battery level. In a group with Plus they can also follow you live, and your phone shows it when they do. There is no account, no advertising, no analytics and no
+battery level. In a group with Plus they can also follow you live, and your phone shows it when they do, unless you
+turned off its notifications: your location is shared then too. There is no account, no advertising, no analytics and no
 tracking for ads. We never sell your data. You can delete it in the app at any time. Removing the app does not
 delete it: your groups keep seeing your last location.</p></div>
 <p style="font-size:15px;margin-top:22px;">{contents}</p>
@@ -661,6 +662,8 @@ us.</p>
 <p><strong>Pings.</strong> Someone in your group can ping you: your phone then sends a fresh location, even if the app is closed. You get
 a notification that says who asked. If the same person asks several times within 15 minutes, you are told once. If notifications
 are off for FamilyGuard, your phone still answers but you don't see who asked. We don't keep a list of pings.</p>
+<p><strong>Turning off notifications doesn't stop sharing.</strong> Your groups keep seeing your pin, your phone keeps updating it, and pings and
+Live go on. To stop, turn off sharing with the group in the app.</p>
 <p><strong>Without a ping.</strong> While someone in your group has the app open, their app can ask your phone for a fresh location if yours
 is getting old. In a group with Plus, it asks again from time to time while it is open. An Android phone may then send its location every minute or two for
 about 10 minutes, and longer while it moves, with a quiet notification that your group is checking where you are. You don't get a notification that says who opened the app.</p>
@@ -670,7 +673,7 @@ by itself, several times a minute while you move. All your groups then see your 
 <ul style="color:{INK_SOFT};padding-left:22px;">
 <li style="margin:9px 0;"><strong>Your phone shows it</strong> if FamilyGuard isn't open there: an iPhone with the location indicator of iOS, an
 Android phone with the quiet notification. Neither says who is looking. An iPhone does this in the background only if location access is set to
-Always.</li>
+Always. An Android phone does it in the background only if FamilyGuard's notifications are on; without them it still answers when it is asked.</li>
 <li style="margin:9px 0;"><strong>It ends</strong> within a few minutes after nobody has the app open any more, or when you stay in one place and
 FamilyGuard isn't open on your phone. After 8 hours without a break it rests for 30 minutes.</li>
 <li style="margin:9px 0;"><strong>You can stop it at any time</strong>: turn off sharing with a group in the app, or leave the group.</li>
@@ -686,9 +689,13 @@ After that, Live can start without asking you each time.</li>
 normal pin.</li>
 <li style="margin:9px 0;"><strong>Your phone shows it.</strong> An iPhone shows a Live Activity with the name of the person, or a
 notification if Live Activities are turned off, and iOS shows its own location sign. If you swipe the Live Activity away,
-sharing goes on and the iOS sign stays. An Android phone always shows a notification with the name while it shares. If an iPhone may not start
-by itself, you get a request to tap first.</li>
-<li style="margin:9px 0;"><strong>You can stop at any time</strong> in the app. Tapping the Live Activity or the notification opens it. The same person
+sharing goes on and the iOS sign stays. An Android phone shows a silent notification with the name while it shares. If you swipe it away, sharing
+goes on too. If an iPhone may not start by itself, you get a request to tap first.</li>
+<li style="margin:9px 0;"><strong>If you turn off notifications, your location is still shared, also live.</strong> This is so for FamilyGuard's
+notifications and for Live Activities. With all of them off, your phone shows no sign from FamilyGuard that someone follows you, and you aren't told when it
+starts. You still see it in the app, with who follows you and Stop. The system shows it too: iOS with its location sign, and Android 13 or later
+by listing FamilyGuard under active apps.</li>
+<li style="margin:9px 0;"><strong>You can stop at any time</strong> in the app. Tapping the Live Activity or the notification, if your phone shows one, opens it. The same person
 then can't start Live with you again for 15 minutes, unless you allow it earlier in the app. In that time they can ask you once, with a
 notification; Live starts again only if you allow it. After the 15 minutes they can start it without a new question. Choosing Not Now on a
 request to tap doesn't start this wait.</li>
