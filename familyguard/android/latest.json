@@ -1,8 +1,8 @@
 {
-  "versionCode": 115,
-  "versionName": "4.0 (115)",
-  "url": "https://github.com/paxha/website-smart-daddy.com/releases/download/familyguard-android-115/FamilyGuard-115.apk",
-  "sha256": "adef9f10370f864e9c5d0f0f54180bf8b8a92a7a9b5aceb7995b651ab122daff",
+  "versionCode": 116,
+  "versionName": "4.0 (116)",
+  "url": "https://github.com/paxha/website-smart-daddy.com/releases/download/familyguard-android-116/FamilyGuard-116.apk",
+  "sha256": "6ac9aeb2112f113cb31688cd46ac3968f2402086b26cd0ac16fb9f2863933569",
   "minVersionCode": 1,
-  "notes": "Clearer signs for who is live and who can't be reached, steadier Live, battery level beside the place, and a smaller Live card on the map."
+  "notes": "Live now spreads out like a signal from the person's picture. A phone that lies still shows no notification when you close the app. Fixes a crash with Android's animations turned off."
 }
