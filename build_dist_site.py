@@ -672,8 +672,8 @@ by itself, several times a minute while you move. All your groups then see your 
 {fg_link("familyguard/privacy#choices", "Your choices")}.</p>
 <ul style="color:{INK_SOFT};padding-left:22px;">
 <li style="margin:9px 0;"><strong>Your phone shows it</strong> if FamilyGuard isn't open there: an iPhone with the location indicator of iOS, an
-Android phone with the quiet notification. Neither says who is looking. An iPhone does this in the background only if location access is set to
-Always. An Android phone does it in the background only if FamilyGuard's notifications are on; without them it still answers when it is asked.</li>
+Android phone with the quiet notification, unless you turned notifications off. Neither says who is looking. An iPhone does this in the background only if location access is set to
+Always.</li>
 <li style="margin:9px 0;"><strong>It ends</strong> within a few minutes after nobody has the app open any more, or when you stay in one place and
 FamilyGuard isn't open on your phone. After 8 hours without a break it rests for 30 minutes.</li>
 <li style="margin:9px 0;"><strong>You can stop it at any time</strong>: turn off sharing with a group in the app, or leave the group.</li>
