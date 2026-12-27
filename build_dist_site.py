@@ -719,8 +719,8 @@ Our payment partner handles the payment: we never see your card.</p>
 {h2("Renewing and cancelling", "cancel")}
 <p>Plus renews by itself every year or every month, at the price you agreed to, until you cancel. You can cancel at any time, and you
 keep Plus until the end of the time you have paid for. After that FamilyGuard goes on as the
-free app. Groups with more people than the free plan allows are paused, and nobody in them is on the map, until someone in the group
-has Plus again.</p>
+free app, which covers one person you invited. The groups you started beyond that are paused, and nobody in them is on the map, until
+someone in the group has Plus again.</p>
 {h2("Refunds", "refunds")}
 <p><strong style="color:{INK};">Bought for Android:</strong> if you ask within 14 days of buying Plus, you get all of your money back. You don't need
 to give a reason. Write to {fg_link("mailto:" + FG_MAIL + "?subject=FamilyGuard%20Plus%20refund", FG_MAIL)} with the email address on your receipt.
