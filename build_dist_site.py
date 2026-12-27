@@ -396,31 +396,94 @@ FG_ANDROID_CERT = "13:84:25:0D:3A:0E:D8:27:11:0F:2E:2C:00:63:65:B3:8C:BC:CF:44:B
 FG_ANDROID_MANIFEST = "https://smart-daddy.com/familyguard/android/latest.json"
 
 
+FG_STEPS_CSS = """<style>
+  .steps { list-style:none; margin:0; padding:0; display:grid; gap:14px; text-align:left; }
+  .steps li { display:flex; gap:16px; align-items:center; background:#F4F7FE; border-radius:18px; padding:16px; }
+  .steps .shot { flex:none; width:128px; background:#fff; border:1px solid #D9E2F5; border-radius:14px;
+    padding:12px; font-size:11px; line-height:1.35; color:#3D485E; }
+  .steps .row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .steps .key { display:inline-block; background:#2E6BE6; color:#fff; font-weight:700; border-radius:99px; padding:4px 12px; }
+  .steps .switch { flex:none; width:32px; height:19px; border-radius:99px; background:#2E6BE6; position:relative; }
+  .steps .switch::after { content:""; position:absolute; right:3px; top:3px; width:13px; height:13px; border-radius:50%; background:#fff; }
+  .steps b { display:block; font-family:Fredoka,sans-serif; font-weight:600; font-size:17px; color:#16233F; }
+  .steps .say { font-size:15px; line-height:1.45; color:#5A6376; }
+  .big { display:block; background:#2E6BE6; color:#fff; font-family:Fredoka,sans-serif; font-weight:600; font-size:20px;
+    padding:18px 20px; border-radius:18px; }
+  .big:focus-visible, .steps a:focus-visible { outline:3px solid #16233F; outline-offset:3px; }
+  [hidden] { display:none !important; }
+  @media (max-width:360px) { .steps li { flex-direction:column; align-items:flex-start; } }
+</style>
+"""
+
+
+def fg_install_steps():
+    """How to install the downloaded file, with small drawings of what Android shows. The words on them are
+    stock Android's; makers change them a little, so the text beside each one says what to look for."""
+    def step(shot, title, text):
+        return (f'<li><div class="shot" aria-hidden="true">{shot}</div>'
+                f'<div class="say"><b>{title}</b>{text}</div></li>')
+    return '<ol class="steps">' + "".join([
+        step('<div style="margin-bottom:9px;">FamilyGuard.apk<br>Download complete</div><span class="key">Open</span>',
+             "1. Open the file", "When the download ends, tap <strong>Open</strong>, or tap it in your notifications."),
+        step('<div class="row"><span>Allow from this source</span><span class="switch"></span></div>',
+             "2. Allow it once", "If your phone asks, tap <strong>Settings</strong>, turn this on, and go back."),
+        step('<div style="margin-bottom:9px;">Do you want to install this app?</div><span class="key">Install</span>',
+             "3. Install", "Tap <strong>Install</strong>, then open FamilyGuard."),
+    ]) + '</ol>'
+
+
 def page_fg_android():
-    """Where the Android app is downloaded from, now that it isn't on Google Play."""
+    """Where the Android app is downloaded from, now that it isn't on Google Play. A QR code can lead any
+    device here: Android gets the download, an iPhone the App Store, and a computer a code to scan."""
     return head("FamilyGuard for Android", "Download FamilyGuard for Android.",
-                '<base href="/">\n') + header("") + f"""
-<section><div style="max-width:560px;margin:0 auto;padding:64px 24px 72px;text-align:center;">
-<div class="card" style="padding:36px 28px;">
-<div style="width:84px;height:84px;margin:0 auto 18px;border-radius:22px;background:linear-gradient(135deg,#3366FA,#0DBBAD);display:flex;align-items:center;justify-content:center;">
-<svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21 3 3 10.5l7.5 3L13.5 21Z"/></svg></div>
-<h1 style="font-size:32px;margin-bottom:10px;">FamilyGuard for Android</h1>
-<p style="font-size:17px;margin:0 0 26px;">See your family and friends on one map. No account, no password.</p>
-<a id="get" href="#" style="display:block;background:{FG_BLUE};color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;">Download</a>
-<p id="version" style="font-size:14px;margin:14px 0 0;"></p>
-<p style="font-size:14px;margin:22px 0 0;text-align:left;">1. Tap <strong>Download</strong>.<br>
-2. Open the downloaded file. If Android asks, allow your browser to install apps.<br>
-3. Tap <strong>Install</strong>. FamilyGuard keeps itself up to date from then on.</p>
-<p style="font-size:13px;color:#8A93A6;margin:22px 0 0;">For Android 10 or later. On iPhone,
+                '<base href="/">\n' + FG_STEPS_CSS) + header("") + f"""
+<section><div style="max-width:560px;margin:0 auto;padding:36px 20px 64px;text-align:center;">
+<div class="card" style="padding:32px 22px;">
+<img src="familyguard/img/icon.webp" alt="" width="84" height="84" style="border-radius:22px;display:block;margin:0 auto 16px;">
+<h1 id="title" style="font-size:32px;line-height:1.2;margin-bottom:10px;">FamilyGuard for Android</h1>
+<p style="font-size:17px;margin:0 0 24px;">See your family and friends on one map. No account, no password.</p>
+<div id="apple" hidden>
+<a class="big" href="{FG_STORE}">Get it from the App Store</a>
+<p style="font-size:14px;margin:14px 0 0;">For iPhone and iPad with iOS 26 or later.</p>
+</div>
+<div id="scan" hidden>
+<img src="familyguard/img/android-qr.svg" alt="QR code that opens this page on a phone" width="200" height="200" style="display:block;margin:0 auto 12px;border:1px solid {LINE};border-radius:18px;">
+<p style="font-size:16px;margin:0 0 24px;"><strong style="color:{INK};">Scan this with your phone's camera</strong> to get FamilyGuard there.</p>
+</div>
+<div id="android">
+<a id="get" class="big" href="#">Download</a>
+<p id="version" role="status" style="font-size:14px;margin:12px 0 0;">For Android 10 or later. About 7 MB.</p>
+<h2 id="steps" style="font-size:21px;margin:30px 0 14px;scroll-margin-top:90px;">Then, three small steps</h2>
+{fg_install_steps()}
+<p style="font-size:14px;margin:18px 0 0;text-align:left;">The words can differ a little from phone to phone. Android asks this for every
+app that doesn't come from a store. After that, FamilyGuard tells you when there is an update.</p>
+</div>
+<p id="other" style="font-size:13px;color:#6B7488;margin:22px 0 0;">On iPhone,
 <a href="{FG_STORE}" style="color:{FG_BLUE};font-weight:700;">get it from the App Store</a>.</p>
 </div></div></section>
 <script>
-fetch('{FG_ANDROID_MANIFEST}', {{cache: 'no-store'}}).then(function (r) {{ return r.json(); }}).then(function (latest) {{
-  document.getElementById('get').href = latest.url;
-  document.getElementById('version').textContent = 'Version ' + latest.versionName;
-}}).catch(function () {{
-  document.getElementById('version').textContent = 'The download is being prepared. Please try again soon.';
-}});
+(function () {{
+  var at = function (id) {{ return document.getElementById(id); }}, get = at('get'), version = at('version');
+  // An iPad says that it is a Mac, but a Mac has no touch screen.
+  var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (apple) {{
+    at('title').textContent = 'FamilyGuard';
+    at('apple').hidden = false;
+    at('android').hidden = at('other').hidden = true;
+    return;
+  }}
+  if (!/Android/i.test(navigator.userAgent)) at('scan').hidden = false;
+  fetch('{FG_ANDROID_MANIFEST}', {{cache: 'no-store'}}).then(function (r) {{ return r.json(); }}).then(function (latest) {{
+    get.href = latest.url;
+    version.textContent = 'Version ' + latest.versionName + ', for Android 10 or later. About 7 MB.';
+  }}).catch(function () {{
+    version.textContent = 'The download is being prepared. Please try again soon.';
+  }});
+  get.addEventListener('click', function (event) {{
+    if (get.getAttribute('href') === '#') return event.preventDefault();
+    at('steps').scrollIntoView({{behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}});
+  }});
+}})();
 </script>
 """ + footer()
 
@@ -446,7 +509,7 @@ def page_fg_join():
     as set by a server, which must not see the token."""
     return head("You're invited — FamilyGuard",
                 "Someone wants to share locations with you on FamilyGuard.",
-                '<base href="/">\n<meta name="robots" content="noindex">\n') + header("") + f"""
+                '<base href="/">\n<meta name="robots" content="noindex">\n' + FG_STEPS_CSS) + header("") + f"""
 <section><div style="max-width:560px;margin:0 auto;padding:64px 24px 72px;text-align:center;">
 <div class="card" style="padding:36px 28px;">
 <div style="width:84px;height:84px;margin:0 auto 18px;border-radius:22px;background:linear-gradient(135deg,#3366FA,#0DBBAD);display:flex;align-items:center;justify-content:center;">
@@ -461,6 +524,7 @@ def page_fg_join():
 <strong>Come back to this page</strong> and tap <strong>Open in FamilyGuard</strong>, or scan the code or tap the link again.
 The invite works for 24 hours.</p>
 </div>
+<div id="steps" hidden style="margin-top:24px;">{fg_install_steps()}</div>
 <p id="fine" style="font-size:13px;color:#8A93A6;margin:22px 0 0;">For iPhone and iPad with iOS 26 or later.
 Nothing is shared until you say yes in the app.</p>
 </div></div></section>
@@ -490,6 +554,7 @@ Nothing is shared until you say yes in the app.</p>
   fetch('{FG_ANDROID_MANIFEST}', {{cache: 'no-store'}}).then(function (r) {{ return r.json(); }})
     .then(function (latest) {{ get.href = latest.url; }}).catch(function () {{}});
   get.addEventListener('click', function () {{
+    document.getElementById('steps').hidden = false;
     if (navigator.clipboard) navigator.clipboard.writeText('https://smart-daddy.com/familyguard/join#' + token).catch(function () {{}});
   }});
 }})();
