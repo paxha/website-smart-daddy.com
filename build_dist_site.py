@@ -761,8 +761,8 @@ a refunded purchase, so that a refund can't be used twice.</p>
 <p>You choose which groups to be in. You can stop sharing with any group, leave it, or turn Live off, at any time in the app.</p>
 <p><strong>&ldquo;Keep my groups up to date&rdquo;</strong> is a separate yes, and a switch of its own in the app's settings. With it, all your groups see your phone's battery
 level, and your phone may keep sending its location while someone in a group with Plus has the app open. If you choose Not Now, neither happens and the
-rest works as before. You can turn it off at any time: your phone then stops sending by itself in this way, and your battery level disappears with
-the next location it sends. Joining another group later includes this yes again, for all your groups.</p>
+rest works as before. You can turn it off at any time: your phone then stops sending by itself in this way, and your battery level is removed
+straight away or, without internet, once your phone is connected again. Joining another group later includes this yes again, for all your groups.</p>
 <p>In your phone's settings you can turn off location access for FamilyGuard; then your pin and any battery level are no longer updated, but the last ones stay until you
 stop sharing or delete them.</p>
 <p>To ask what we keep about you, or to have it corrected or deleted, write to the address below.</p>
