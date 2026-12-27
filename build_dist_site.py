@@ -694,7 +694,8 @@ goes on too. If an iPhone may not start by itself, you get a request to tap firs
 <li style="margin:9px 0;"><strong>If you turn off notifications, your location is still shared, also live.</strong> This is so for FamilyGuard's
 notifications and for Live Activities. With all of them off, your phone shows no sign from FamilyGuard that someone follows you, and you aren't told when it
 starts. You still see it in the app, with who follows you and Stop. The system shows it too: iOS with its location sign, and Android 13 or later
-by listing FamilyGuard under active apps.</li>
+by listing FamilyGuard under active apps. If you agreed to an earlier text that promised a notification
+every time, Live doesn't start while notifications are off until you agree to this in the app.</li>
 <li style="margin:9px 0;"><strong>You can stop at any time</strong> in the app. Tapping the Live Activity or the notification, if your phone shows one, opens it. The same person
 then can't start Live with you again for 15 minutes, unless you allow it earlier in the app. In that time they can ask you once, with a
 notification; Live starts again only if you allow it. After the 15 minutes they can start it without a new question. Choosing Not Now on a
