@@ -359,7 +359,7 @@ Application End User License Agreement</a>. Each app's terms are linked from its
 On iPhone, iPad and Mac, subscriptions renew automatically unless cancelled at least 24 hours before the period ends, and
 are managed in <strong>Settings &rarr; your name &rarr; Subscriptions</strong>. Refunds are handled
 by Apple at <a href="https://reportaproblem.apple.com" style="color:{BLUE};font-weight:700;">reportaproblem.apple.com</a>.</p>
-<p>What is bought from us for Android has its own <a href="familyguard/plus#refunds" style="color:{BLUE};font-weight:700;">prices, cancelling and refunds</a>:
+<p>FamilyGuard Plus bought for Android has its own <a href="familyguard/plus#refunds" style="color:{BLUE};font-weight:700;">prices, cancelling and refunds</a>:
 all of the money back within 14 days of buying.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Trade marks</h2>
 <p>SMART DADDY and the app names on this site are trade marks of SMART DADDY (SMC-PRIVATE) LIMITED.</p>
@@ -625,7 +625,8 @@ def page_fg_home():
                "One person's Plus covers everyone in their groups"])}
 </div><p style="text-align:center;max-width:60ch;margin:26px auto 0;">Plus is a monthly or yearly subscription, bought in the iPhone and iPad
 app. The price is shown there before you buy. It renews until you cancel it in your App Store settings. The people in your
-groups on Android are covered too, but Plus can't be bought in the Android app.</p>"""
+groups on Android are covered too, but Plus can't be bought in the Android app yet: see the
+{fg_link("familyguard/plus", "planned prices")}.</p>"""
     return head("FamilyGuard: Live Family Map", "See your family and friends on one map. Everyone agrees first, "
                 "and there is no account or password. For iPhone, iPad and Android.",
                 '<base href="/">\n<link rel="canonical" href="https://smart-daddy.com/familyguard/">\n'
@@ -688,18 +689,19 @@ def page_fg_plus():
     h2 = lambda text, anchor: f'<h2 id="{anchor}" style="font-size:25px;margin:40px 0 10px;scroll-margin-top:90px;">{text}</h2>'
     cell = f"padding:14px 12px;border-top:1px solid {LINE};text-align:left;vertical-align:top;"
     rows = "".join(
-        f'<tr><td style="{cell}color:{INK_SOFT};">{where}</td>'
+        f'<tr><th scope="row" style="{cell}color:{INK_SOFT};font-weight:400;">{where}</th>'
         f'<td style="{cell}color:{INK};font-weight:800;">{year}</td>'
         f'<td style="{cell}color:{INK};font-weight:800;">{month or "Yearly only"}</td></tr>'
         for where, year, month in FG_ANDROID_PRICES)
     points = "".join(f'<li style="margin:7px 0;">{t}</li>' for t in [
         "Invite more people: up to 50 in a group. Without Plus you can invite 1.",
-        "Ping whenever you need to. Without Plus, one ping an hour.",
-        "Live: follow someone on the map while they are on their way, once they have agreed. The app shows them who follows them, and they can stop it.",
+        "Ping without waiting an hour in between. Without Plus, one answered ping an hour. A fair limit protects everyone's battery: up to 30 pings an hour and 90 a day to one person.",
+        "Live: follow someone on the map while they are on their way, for up to 8 hours at a time, once they have agreed. They see in the app who follows them, also with notifications off, and can stop it there.",
+        "How many people you can follow live at once, and for how long in a day, can have a fair limit. The app tells you when you reach it.",
         "One person's Plus covers everyone in their groups, on iPhone and on Android."])
     return head("FamilyGuard Plus: prices and refunds", "What FamilyGuard Plus gives you, what it costs, and how to get your money back.",
                 '<base href="/">\n<link rel="canonical" href="https://smart-daddy.com/familyguard/plus">\n') + header("") + f"""
-<section><div style="max-width:760px;margin:0 auto;padding:56px 24px 64px;font-size:17px;">
+<section><div style="max-width:760px;margin:0 auto;padding:56px 24px 64px;font-size:17px;overflow-wrap:break-word;">
 <h1 style="font-size:38px;line-height:1.2;margin-bottom:12px;">FamilyGuard Plus</h1>
 <p style="font-size:19px;margin:0 0 22px;">FamilyGuard shows your family and friends on one map. Everyone agrees first, and it is free to use.
 Plus is a subscription for people who want more from it.</p>
@@ -708,7 +710,7 @@ These are the prices it will have. On iPhone and iPad you buy Plus in the app, w
 {h2("What you get", "what")}
 <ul style="margin:0;padding-left:22px;color:{INK_SOFT};">{points}</ul>
 {h2("Prices for Android", "prices")}
-<div class="card" style="padding:6px 10px 2px;"><table style="width:100%;border-collapse:collapse;font-size:16px;">
+<div class="card" tabindex="0" role="region" aria-label="Prices for Android" style="padding:6px 10px 2px;overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:16px;">
 <thead><tr style="color:{INK};font-family:Fredoka,sans-serif;"><th scope="col" style="padding:12px;text-align:left;font-weight:600;">Where you live</th>
 <th scope="col" style="padding:12px;text-align:left;font-weight:600;">A year</th><th scope="col" style="padding:12px;text-align:left;font-weight:600;">A month</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
@@ -716,7 +718,9 @@ These are the prices it will have. On iPhone and iPad you buy Plus in the app, w
 Our payment partner handles the payment: we never see your card.</p>
 {h2("Renewing and cancelling", "cancel")}
 <p>Plus renews by itself every year or every month, at the price you agreed to, until you cancel. You can cancel at any time, and you
-keep Plus until the end of the time you have paid for. Everything that is free stays free after that.</p>
+keep Plus until the end of the time you have paid for. After that FamilyGuard goes on as the
+free app. Groups with more people than the free plan allows are paused, and nobody in them is on the map, until someone in the group
+has Plus again.</p>
 {h2("Refunds", "refunds")}
 <p><strong style="color:{INK};">Bought for Android:</strong> if you ask within 14 days of buying Plus, you get all of your money back. You don't need
 to give a reason. Write to {fg_link("mailto:" + FG_MAIL + "?subject=FamilyGuard%20Plus%20refund", FG_MAIL)} with the email address on your receipt.
@@ -728,7 +732,7 @@ The money goes back to the card or account you paid with, and Plus ends.</p>
 {h2("Who you buy from", "seller")}
 <p>FamilyGuard is made by SMART DADDY (SMC-PRIVATE) LIMITED. Questions: {fg_link("mailto:" + FG_MAIL, FG_MAIL)}.
 Read also the {fg_link("terms.html", "terms")} and FamilyGuard's {fg_link("familyguard/privacy", "privacy policy")}.</p>
-<p style="font-size:14px;color:#6B7488;">Last updated 27 December 2026</p>
+<p style="font-size:14px;color:{INK_SOFT};">Last updated 27 December 2026</p>
 </div></section>
 """ + footer()
 
