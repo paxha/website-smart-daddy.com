@@ -396,22 +396,24 @@ FG_ANDROID_CERT = "13:84:25:0D:3A:0E:D8:27:11:0F:2E:2C:00:63:65:B3:8C:BC:CF:44:B
 FG_ANDROID_MANIFEST = "https://smart-daddy.com/familyguard/android/latest.json"
 
 
+# Has the newest APK, for when latest.json can't be read.
+FG_ANDROID_RELEASES = "https://github.com/paxha/website-smart-daddy.com/releases/latest"
+
 FG_STEPS_CSS = """<style>
   .steps { list-style:none; margin:0; padding:0; display:grid; gap:14px; text-align:left; }
-  .steps li { display:flex; gap:16px; align-items:center; background:#F4F7FE; border-radius:18px; padding:16px; }
-  .steps .shot { flex:none; width:128px; background:#fff; border:1px solid #D9E2F5; border-radius:14px;
+  .steps li { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:center; background:#F4F7FE; border-radius:18px; padding:16px; }
+  .steps .shot { flex:none; width:128px; max-width:100%; overflow-wrap:anywhere; background:#fff; border:1px solid #D9E2F5; border-radius:14px;
     padding:12px; font-size:11px; line-height:1.35; color:#3D485E; }
   .steps .row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
   .steps .key { display:inline-block; background:#2E6BE6; color:#fff; font-weight:700; border-radius:99px; padding:4px 12px; }
   .steps .switch { flex:none; width:32px; height:19px; border-radius:99px; background:#2E6BE6; position:relative; }
   .steps .switch::after { content:""; position:absolute; right:3px; top:3px; width:13px; height:13px; border-radius:50%; background:#fff; }
   .steps b { display:block; font-family:Fredoka,sans-serif; font-weight:600; font-size:17px; color:#16233F; }
-  .steps .say { font-size:15px; line-height:1.45; color:#5A6376; }
+  .steps .say { flex:1 1 8rem; min-width:0; overflow-wrap:anywhere; font-size:15px; line-height:1.45; color:#5A6376; }
   .big { display:block; background:#2E6BE6; color:#fff; font-family:Fredoka,sans-serif; font-weight:600; font-size:20px;
     padding:18px 20px; border-radius:18px; }
   .big:focus-visible, .steps a:focus-visible { outline:3px solid #16233F; outline-offset:3px; }
   [hidden] { display:none !important; }
-  @media (max-width:360px) { .steps li { flex-direction:column; align-items:flex-start; } }
 </style>
 """
 
@@ -440,7 +442,7 @@ def page_fg_android():
 <section><div style="max-width:560px;margin:0 auto;padding:36px 20px 64px;text-align:center;">
 <div class="card" style="padding:32px 22px;">
 <img src="familyguard/img/icon.webp" alt="" width="84" height="84" style="border-radius:22px;display:block;margin:0 auto 16px;">
-<h1 id="title" style="font-size:32px;line-height:1.2;margin-bottom:10px;">FamilyGuard for Android</h1>
+<h1 id="title" style="font-size:32px;line-height:1.2;margin-bottom:10px;overflow-wrap:anywhere;">FamilyGuard for Android</h1>
 <p style="font-size:17px;margin:0 0 24px;">See your family and friends on one map. No account, no password.</p>
 <div id="apple" hidden>
 <a class="big" href="{FG_STORE}">Get it from the App Store</a>
@@ -451,7 +453,7 @@ def page_fg_android():
 <p style="font-size:16px;margin:0 0 24px;"><strong style="color:{INK};">Scan this with your phone's camera</strong> to get FamilyGuard there.</p>
 </div>
 <div id="android">
-<a id="get" class="big" href="#">Download</a>
+<a id="get" class="big" href="{FG_ANDROID_RELEASES}">Download</a>
 <p id="version" role="status" style="font-size:14px;margin:12px 0 0;">For Android 10 or later. About 7 MB.</p>
 <h2 id="steps" style="font-size:21px;margin:30px 0 14px;scroll-margin-top:90px;">Then, three small steps</h2>
 {fg_install_steps()}
@@ -474,13 +476,11 @@ app that doesn't come from a store. After that, FamilyGuard tells you when there
   }}
   if (!/Android/i.test(navigator.userAgent)) at('scan').hidden = false;
   fetch('{FG_ANDROID_MANIFEST}', {{cache: 'no-store'}}).then(function (r) {{ return r.json(); }}).then(function (latest) {{
+    if (!/^https:/.test(latest.url)) return;
     get.href = latest.url;
     version.textContent = 'Version ' + latest.versionName + ', for Android 10 or later. About 7 MB.';
-  }}).catch(function () {{
-    version.textContent = 'The download is being prepared. Please try again soon.';
-  }});
-  get.addEventListener('click', function (event) {{
-    if (get.getAttribute('href') === '#') return event.preventDefault();
+  }}).catch(function () {{}}); // The button then opens the page with the newest file.
+  get.addEventListener('click', function () {{
     at('steps').scrollIntoView({{behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}});
   }});
 }})();
@@ -525,7 +525,7 @@ def page_fg_join():
 The invite works for 24 hours.</p>
 </div>
 <div id="steps" hidden style="margin-top:24px;">{fg_install_steps()}</div>
-<p id="fine" style="font-size:13px;color:#8A93A6;margin:22px 0 0;">For iPhone and iPad with iOS 26 or later.
+<p id="fine" style="font-size:13px;color:#6B7488;margin:22px 0 0;">For iPhone and iPad with iOS 26 or later.
 Nothing is shared until you say yes in the app.</p>
 </div></div></section>
 <script>
@@ -538,6 +538,10 @@ Nothing is shared until you say yes in the app.</p>
     document.getElementById('lead').textContent = 'Ask the person who sent it for a new invite link, and open it straight from their message.';
     document.getElementById('open').style.display = 'none';
     document.getElementById('how').style.display = 'none';
+    if (/Android/i.test(navigator.userAgent)) {{
+      document.getElementById('get').href = 'https://smart-daddy.com/familyguard/android/';
+      document.getElementById('fine').textContent = 'For Android 10 or later.';
+    }}
     return;
   }}
   document.getElementById('open').href = 'familyguard://join#' + token;
@@ -552,9 +556,11 @@ Nothing is shared until you say yes in the app.</p>
     + 'then open <strong>FamilyGuard</strong>: it finds this invite by itself. The invite works for 24 hours.';
   document.getElementById('fine').textContent = 'For Android 10 or later. Nothing is shared until you say yes in the app.';
   fetch('{FG_ANDROID_MANIFEST}', {{cache: 'no-store'}}).then(function (r) {{ return r.json(); }})
-    .then(function (latest) {{ get.href = latest.url; }}).catch(function () {{}});
+    .then(function (latest) {{ if (/^https:/.test(latest.url)) get.href = latest.url; }}).catch(function () {{}});
   get.addEventListener('click', function () {{
-    document.getElementById('steps').hidden = false;
+    var steps = document.getElementById('steps');
+    steps.hidden = false;
+    steps.scrollIntoView({{behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'}});
     if (navigator.clipboard) navigator.clipboard.writeText('https://smart-daddy.com/familyguard/join#' + token).catch(function () {{}});
   }});
 }})();
