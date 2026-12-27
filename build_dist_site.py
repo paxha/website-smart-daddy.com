@@ -149,7 +149,8 @@ def footer():
 <a href="about.html" style="display:block;color:{INK_SOFT};font-size:14px;padding:3px 0;">About</a>
 <a href="contact.html" style="display:block;color:{INK_SOFT};font-size:14px;padding:3px 0;">Contact</a>
 <a href="privacy.html" style="display:block;color:{INK_SOFT};font-size:14px;padding:3px 0;">Privacy</a>
-<a href="terms.html" style="display:block;color:{INK_SOFT};font-size:14px;padding:3px 0;">Terms</a></div>
+<a href="terms.html" style="display:block;color:{INK_SOFT};font-size:14px;padding:3px 0;">Terms</a>
+<a href="familyguard/plus#refunds" style="display:block;color:{INK_SOFT};font-size:14px;padding:3px 0;">Prices and refunds</a></div>
 </div>
 <p style="margin:34px 0 0;font-size:13px;color:#8A93A6;text-align:center;">
 &copy; 2026 SMART DADDY (SMC-PRIVATE) LIMITED · <a href="mailto:support@smart-daddy.com" style="color:{BLUE};">support@smart-daddy.com</a>
@@ -355,9 +356,11 @@ warranty that it is complete or error-free.</p>
 Application End User License Agreement</a>. Each app's terms are linked from its own site.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Subscriptions</h2>
 <p>Paid apps offer a monthly plan and a yearly plan, and most also a one-off lifetime purchase.
-Subscriptions renew automatically unless cancelled at least 24 hours before the period ends, and
+On iPhone, iPad and Mac, subscriptions renew automatically unless cancelled at least 24 hours before the period ends, and
 are managed in <strong>Settings &rarr; your name &rarr; Subscriptions</strong>. Refunds are handled
 by Apple at <a href="https://reportaproblem.apple.com" style="color:{BLUE};font-weight:700;">reportaproblem.apple.com</a>.</p>
+<p>What is bought from us for Android has its own <a href="familyguard/plus#refunds" style="color:{BLUE};font-weight:700;">prices, cancelling and refunds</a>:
+all of the money back within 14 days of buying.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Trade marks</h2>
 <p>SMART DADDY and the app names on this site are trade marks of SMART DADDY (SMC-PRIVATE) LIMITED.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Contact</h2>
@@ -365,7 +368,7 @@ by Apple at <a href="https://reportaproblem.apple.com" style="color:{BLUE};font-
     return head(title, f"{h1} for SMART DADDY.") + header(f"{kind}.html") + f"""
 <section><div style="max-width:760px;margin:0 auto;padding:72px 24px;"><div class="reveal">
 <h1 style="font-size:40px;margin-bottom:6px;">{h1}</h1>
-<p style="font-size:14px;color:#8A93A6;">Last updated 21 December 2026</p>
+<p style="font-size:14px;color:#8A93A6;">Last updated {"27" if kind == "terms" else "21"} December 2026</p>
 {body}
 </div></div></section>
 """ + footer()
@@ -669,6 +672,67 @@ doesn't delete your last location. {fg_link("familyguard/privacy#delete", "How t
 """ + footer()
 
 
+# What Plus will cost when it is bought for Android, in US dollars: where, a year, a month. The App Store's
+# groups of countries (store/plus-prices.json in paxha/FamilyGuard). No monthly plan where it costs under $3:
+# a payment's fixed fee would take a third of it.
+FG_ANDROID_PRICES = [
+    ("United States, Canada, United Kingdom, Australia, most of Europe and the Gulf", "$49.99", "$6.99"),
+    ("Middle prices, such as Mexico, Brazil, T\u00fcrkiye, Malaysia and South Africa", "$29.99", "$3.99"),
+    ("Lower prices, such as Ghana, Kenya, Nepal and Ukraine", "$17.99", None),
+    ("Lowest prices, such as Pakistan, India, Egypt, Indonesia and Vietnam", "$14.99", None),
+]
+
+
+def page_fg_plus():
+    """Prices and the refund policy for Plus on Android, which a payment service asks a seller to show."""
+    h2 = lambda text, anchor: f'<h2 id="{anchor}" style="font-size:25px;margin:40px 0 10px;scroll-margin-top:90px;">{text}</h2>'
+    cell = f"padding:14px 12px;border-top:1px solid {LINE};text-align:left;vertical-align:top;"
+    rows = "".join(
+        f'<tr><td style="{cell}color:{INK_SOFT};">{where}</td>'
+        f'<td style="{cell}color:{INK};font-weight:800;">{year}</td>'
+        f'<td style="{cell}color:{INK};font-weight:800;">{month or "Yearly only"}</td></tr>'
+        for where, year, month in FG_ANDROID_PRICES)
+    points = "".join(f'<li style="margin:7px 0;">{t}</li>' for t in [
+        "Invite more people: up to 50 in a group. Without Plus you can invite 1.",
+        "Ping whenever you need to. Without Plus, one ping an hour.",
+        "Live: follow someone on the map while they are on their way, once they have agreed. The app shows them who follows them, and they can stop it.",
+        "One person's Plus covers everyone in their groups, on iPhone and on Android."])
+    return head("FamilyGuard Plus: prices and refunds", "What FamilyGuard Plus gives you, what it costs, and how to get your money back.",
+                '<base href="/">\n<link rel="canonical" href="https://smart-daddy.com/familyguard/plus">\n') + header("") + f"""
+<section><div style="max-width:760px;margin:0 auto;padding:56px 24px 64px;font-size:17px;">
+<h1 style="font-size:38px;line-height:1.2;margin-bottom:12px;">FamilyGuard Plus</h1>
+<p style="font-size:19px;margin:0 0 22px;">FamilyGuard shows your family and friends on one map. Everyone agrees first, and it is free to use.
+Plus is a subscription for people who want more from it.</p>
+<div class="card" style="background:#F4F7FE;border-color:#D9E2F5;padding:18px 22px;"><p style="margin:0;color:{INK};"><strong>Plus for Android isn't on sale yet.</strong>
+These are the prices it will have. On iPhone and iPad you buy Plus in the app, where the App Store shows its price.</p></div>
+{h2("What you get", "what")}
+<ul style="margin:0;padding-left:22px;color:{INK_SOFT};">{points}</ul>
+{h2("Prices for Android", "prices")}
+<div class="card" style="padding:6px 10px 2px;"><table style="width:100%;border-collapse:collapse;font-size:16px;">
+<thead><tr style="color:{INK};font-family:Fredoka,sans-serif;"><th scope="col" style="padding:12px;text-align:left;font-weight:600;">Where you live</th>
+<th scope="col" style="padding:12px;text-align:left;font-weight:600;">A year</th><th scope="col" style="padding:12px;text-align:left;font-weight:600;">A month</th></tr></thead>
+<tbody>{rows}</tbody></table></div>
+<p style="font-size:15px;">In US dollars. You see the exact price for your country, in its currency where we can, and any tax before you pay.
+Our payment partner handles the payment: we never see your card.</p>
+{h2("Renewing and cancelling", "cancel")}
+<p>Plus renews by itself every year or every month, at the price you agreed to, until you cancel. You can cancel at any time, and you
+keep Plus until the end of the time you have paid for. Everything that is free stays free after that.</p>
+{h2("Refunds", "refunds")}
+<p><strong style="color:{INK};">Bought for Android:</strong> if you ask within 14 days of buying Plus, you get all of your money back. You don't need
+to give a reason. Write to {fg_link("mailto:" + FG_MAIL + "?subject=FamilyGuard%20Plus%20refund", FG_MAIL)} with the email address on your receipt.
+The money goes back to the card or account you paid with, and Plus ends.</p>
+<p>After 14 days, or if a renewal surprised you, write to us all the same and we will look at it with you.</p>
+<p><strong style="color:{INK};">Bought on iPhone or iPad:</strong> Apple took the payment, so Apple decides on the refund. Ask at
+{fg_link("https://reportaproblem.apple.com", "reportaproblem.apple.com")}.</p>
+<p>None of this takes away rights that the law of your country gives you.</p>
+{h2("Who you buy from", "seller")}
+<p>FamilyGuard is made by SMART DADDY (SMC-PRIVATE) LIMITED. Questions: {fg_link("mailto:" + FG_MAIL, FG_MAIL)}.
+Read also the {fg_link("terms.html", "terms")} and FamilyGuard's {fg_link("familyguard/privacy", "privacy policy")}.</p>
+<p style="font-size:14px;color:#6B7488;">Last updated 27 December 2026</p>
+</div></section>
+""" + footer()
+
+
 def page_fg_privacy():
     parts = [("keep", "What we keep"), ("who", "Who sees it"), ("asking", "Pings and fresh locations"), ("live", "Live"),
              ("services", "Services we use"), ("how-long", "How long we keep it"), ("delete", "Deleting your data"),
@@ -865,6 +929,7 @@ def main():
     pages.update({"familyguard/index.html": page_fg_home(),
                   "familyguard/join.html": page_fg_join(),
                   "familyguard/android/index.html": page_fg_android(),
+                  "familyguard/plus.html": page_fg_plus(),
                   "familyguard/privacy.html": page_fg_privacy(),
                   ".well-known/apple-app-site-association": aasa(),
                   ".well-known/assetlinks.json": assetlinks()})
