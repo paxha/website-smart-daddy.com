@@ -630,8 +630,8 @@ app is closed if you allowed that. In a group with Plus it can send it more ofte
 {fg_link("familyguard/privacy#choices", "Your choices")}. It is sent only together with your location and
 stored only with your latest pin and live position, so each new one replaces it. We keep no history of it.</p>
 <p><strong>Your live location</strong>, only while someone follows you. See {fg_link("familyguard/privacy#live", "Live")}.</p>
-<p><strong>Your groups</strong>: who is in each one, who started it, when you joined, whether you are sharing, when you agreed to
-Live, and whether you agreed to &ldquo;Keep my groups up to date&rdquo;.</p>
+<p><strong>Your groups</strong>: who is in each one, who started it, when you joined, whether you are sharing, when you agreed to Live,
+and which version of the agreement in the app you said yes to.</p>
 <p><strong>A random identifier</strong> that our sign-in service (Firebase) gives you instead of an account, and your phones' push
 tokens, which let us reach them.</p>
 <p><strong>Your phone's setup</strong>: whether it is an iPhone or an Android phone, and a short list of what can keep your location from reaching
@@ -665,24 +665,23 @@ are off for FamilyGuard, your phone still answers but you don't see who asked. W
 is getting old. In a group with Plus, it asks again from time to time while it is open. An Android phone may then send its location every minute or two for
 about 10 minutes, and longer while it moves, with a quiet notification that your group is checking where you are. You don't get a notification that says who opened the app.</p>
 <p><strong>While someone has the app open, in a group with Plus, and only if you agreed to it,</strong> your phone may keep sending its location
-by itself, several times a minute while you move. All your groups then see your pin move. You agree to this when you join or start a group. If you
-were in a group before, the app asks you once. Your yes counts for all your groups.</p>
+by itself, several times a minute while you move. All your groups then see your pin move. This is part of the one agreement in the app: see
+{fg_link("familyguard/privacy#choices", "Your choices")}.</p>
 <ul style="color:{INK_SOFT};padding-left:22px;">
 <li style="margin:9px 0;"><strong>Your phone shows it</strong> if FamilyGuard isn't open there: an iPhone with the location indicator of iOS, an
 Android phone with the quiet notification. Neither says who is looking. An iPhone does this in the background only if location access is set to
-Always. It doesn't depend on whether you agreed to Live.</li>
+Always.</li>
 <li style="margin:9px 0;"><strong>It ends</strong> within a few minutes after nobody has the app open any more, or when you stay in one place and
 FamilyGuard isn't open on your phone. After 8 hours without a break it rests for 30 minutes.</li>
-<li style="margin:9px 0;"><strong>You can switch it off at any time</strong>: in the app's settings, turn off &ldquo;Keep my groups up to date&rdquo;.
-Your phone then stops sending by itself in this way, in all your groups. It can still be asked for a fresh location, as described above.</li>
+<li style="margin:9px 0;"><strong>You can stop it at any time</strong>: turn off sharing with a group in the app, or leave the group.</li>
 </ul>
 <p>On Android, a small notification can also show for a few seconds while your phone answers a ping or a request.</p>
 
 {sec("live")}
 <p>In a group with Plus, someone can follow you live: they see you move on the map, with a new position every few seconds.</p>
 <ul style="color:{INK_SOFT};padding-left:22px;">
-<li style="margin:9px 0;"><strong>You agree once.</strong> The app explains Live when you join or start a group, and agreeing is part
-of that. If you were in a group before Live existed, the app asks you separately. After that, Live can start without asking you each time.</li>
+<li style="margin:9px 0;"><strong>You agree once.</strong> Live is part of the one agreement that the app asks for before you join or start a group.
+After that, Live can start without asking you each time.</li>
 <li style="margin:9px 0;"><strong>Only the person who follows you</strong> sees your live position. Everyone else in the group keeps seeing your
 normal pin.</li>
 <li style="margin:9px 0;"><strong>Your phone shows it.</strong> An iPhone shows a Live Activity with the name of the person, or a
@@ -696,9 +695,8 @@ request to tap doesn't start this wait.</li>
 <li style="margin:9px 0;"><strong>Stopping Live ends only Live.</strong> The group keeps seeing your normal pin, and your phone still answers pings
 and requests for a fresh location. It doesn't keep sending its location by itself for the person you stopped, until the 15 minutes are over or you allow
 Live again, but it may do so when someone else in a group with Plus has the app open. To stop all of it, turn off sharing with that group.</li>
-<li style="margin:9px 0;"><strong>You can take your agreement back</strong>: in the app's settings, turn off
-&ldquo;Let Plus groups follow me live&rdquo;. That ends Live in all your groups, and nobody can start it until you turn it on. Joining
-another group later includes agreeing to Live for that group.</li>
+<li style="margin:9px 0;"><strong>You can take your agreement back</strong>: turn off sharing with the group in the app, or leave it. That ends Live
+there, and nobody in that group can start it while you don't share with it.</li>
 <li style="margin:9px 0;"><strong>It ends by itself</strong> 15 minutes after the follower's app was last there, and after 8 hours at most. They can then start
 it again.</li>
 </ul>
@@ -751,11 +749,18 @@ written again by accident. A subscription record that still covers other people 
 a refunded purchase, so that a refund can't be used twice.</p>
 
 {sec("choices")}
-<p>You choose which groups to be in. You can stop sharing with any group, leave it, or turn Live off, at any time in the app.</p>
-<p><strong>&ldquo;Keep my groups up to date&rdquo;</strong> is a separate yes, and a switch of its own in the app's settings. With it, all your groups see your phone's battery
-level, and your phone may keep sending its location while someone in a group with Plus has the app open. If you choose Not Now, neither happens and the
-rest works as before. You can turn it off at any time: your phone then stops sending by itself in this way, and your battery level is removed
-straight away or, without internet, once your phone is connected again. Joining another group later includes this yes again, for all your groups.</p>
+<p>You choose which groups to be in, and you can stop Live at any time.</p>
+<p><strong>One agreement.</strong> Before you join or start a group, the app tells you what its people can see and do, and asks you to agree: they see
+your location and your phone's battery level, they can ping you, and in a group with Plus they can follow you live, and your phone may keep sending its
+location while someone has the app open. Your yes counts for all your groups. If you were in a group before the app told you about the battery level and
+about sending while someone has the app open, neither happens until you agree.</p>
+<p><strong>To take it back</strong>, use the app at any time:</p>
+<ul style="color:{INK_SOFT};padding-left:22px;">
+<li style="margin:9px 0;"><strong>Turn off sharing with a group.</strong> Its people then no longer see your location or battery level, and can't ping you
+or follow you live. If you turn sharing on again, your agreement applies again.</li>
+<li style="margin:9px 0;"><strong>Leave the group.</strong></li>
+<li style="margin:9px 0;"><strong>Delete your data</strong>, which takes you out of every group: see {fg_link("familyguard/privacy#delete", "Deleting your data")}.</li>
+</ul>
 <p>In your phone's settings you can turn off location access for FamilyGuard; then your pin and any battery level are no longer updated, but the last ones stay until you
 stop sharing or delete them.</p>
 <p>To ask what we keep about you, or to have it corrected or deleted, write to the address below.</p>
