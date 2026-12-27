@@ -440,11 +440,13 @@ def assetlinks():
 
 def page_fg_join():
     """Where an invite link lands when FamilyGuard isn't installed, or iOS didn't open it.
-    The token is in the fragment (#...), which browsers never send to any server."""
+    The token is in the fragment (#...), which browsers never send to any server.
+    It stays on this page and never goes to the App Store by itself: with the app installed, "Open" there
+    starts it without the invite. The Smart App Banner did the same. Apple describes its app-argument only
+    as set by a server, which must not see the token."""
     return head("You're invited — FamilyGuard",
                 "Someone wants to share locations with you on FamilyGuard.",
-                '<base href="/">\n<meta name="robots" content="noindex">\n'
-                f'<meta name="apple-itunes-app" content="app-id=6450408337">\n') + header("") + f"""
+                '<base href="/">\n<meta name="robots" content="noindex">\n') + header("") + f"""
 <section><div style="max-width:560px;margin:0 auto;padding:64px 24px 72px;text-align:center;">
 <div class="card" style="padding:36px 28px;">
 <div style="width:84px;height:84px;margin:0 auto 18px;border-radius:22px;background:linear-gradient(135deg,#3366FA,#0DBBAD);display:flex;align-items:center;justify-content:center;">
@@ -455,36 +457,27 @@ def page_fg_join():
 <div id="actions">
 <a id="open" href="#" style="display:block;background:{FG_BLUE};color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;margin-bottom:12px;">Open in FamilyGuard</a>
 <a id="get" href="{FG_STORE}" style="display:block;border:1px solid {LINE};background:#fff;color:{INK};font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;">Get FamilyGuard</a>
-<p id="how" style="font-size:14px;margin:22px 0 0;">New to FamilyGuard? Get it from the App Store, then come back
-to this page and tap <strong>Open in FamilyGuard</strong>. The invite works for 24 hours.</p>
+<p id="how" style="font-size:14px;margin:22px 0 0;">Don't have FamilyGuard yet? Get it from the App Store, but don't open it there.
+<strong>Come back to this page</strong> and tap <strong>Open in FamilyGuard</strong>, or scan the code or tap the link again.
+The invite works for 24 hours.</p>
 </div>
 <p id="fine" style="font-size:13px;color:#8A93A6;margin:22px 0 0;">For iPhone and iPad with iOS 26 or later.
 Nothing is shared until you say yes in the app.</p>
 </div></div></section>
 <script>
 (function () {{
+  // Another invite opened in this tab changes only the part after the #, which loads nothing.
+  addEventListener('hashchange', function () {{ location.reload(); }});
   var token = location.hash.slice(1);
   if (!/^[A-Za-z0-9_-]{{22}}$/.test(token)) {{
     document.getElementById('title').textContent = 'This link is incomplete';
     document.getElementById('lead').textContent = 'Ask the person who sent it for a new invite link, and open it straight from their message.';
     document.getElementById('open').style.display = 'none';
+    document.getElementById('how').style.display = 'none';
     return;
   }}
   document.getElementById('open').href = 'familyguard://join#' + token;
   var ua = navigator.userAgent;
-  var isApple = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
-  if (isApple) {{
-    // With the app installed, iOS opens it straight from the link and this page never
-    // shows. So this page means no app yet: off to the App Store. Once it is installed,
-    // scanning the code or tapping the link again opens the invite in the app.
-    document.getElementById('how').innerHTML = 'Taking you to the App Store. Once FamilyGuard is installed, '
-      + '<strong>scan the code or tap the link again</strong> and you join straight away. The invite works for 24 hours.';
-    if (!sessionStorage.getItem('fg-store-' + token)) {{
-      sessionStorage.setItem('fg-store-' + token, '1');
-      setTimeout(function () {{ location.href = 'https://apps.apple.com/app/id6450408337'; }}, 900);
-    }}
-    return;
-  }}
   if (!/Android/i.test(ua)) return;
   // Android: the app comes from here, not a store. Downloading copies the invite,
   // and FamilyGuard picks it up the first time it opens.
