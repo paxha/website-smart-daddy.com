@@ -335,6 +335,18 @@ For Android, see <a href="pricing.html" style="color:{BLUE};font-weight:700;">pr
 """ + footer()
 
 
+# Turn on the day Plus for Android goes on sale: the prices page, the terms and both privacy policies then say
+# who takes the payment and what happens to the buyer's data. Set FG_PRIVACY_DATE and "Last updated" that day too.
+PLUS_ON_SALE = False
+
+
+def on_sale(after, before):
+    return after if PLUS_ON_SALE else before
+
+
+FREEMIUS = ('<a href="https://freemius.com/privacy/" style="font-weight:700;">Freemius, Inc.</a>')
+
+
 def page_legal(kind):
     if kind == "privacy":
         title, h1 = "Privacy — SMART DADDY", "Privacy Policy"
@@ -357,9 +369,11 @@ see them. What it keeps, and for how long, is in the
 <a href="familyguard/privacy" style="color:{BLUE};font-weight:700;">FamilyGuard privacy policy</a>.</p>
 <p>Read them at each app's own site, linked in the footer below.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Purchases</h2>
-<p>On iPhone, iPad and Mac, Apple handles purchases. Nothing is on sale for Android yet. When it is, our payment partner will take
+<p>On iPhone, iPad and Mac, Apple handles purchases. {on_sale(f"""For Android, {FREEMIUS} sells our subscriptions: it takes
+the payment and sends the receipt to the email address you give it. It shows us your name, email address and country with the purchase. We use them only
+to find your purchase, for help or a refund.""", """Nothing is on sale for Android yet. When it is, our payment partner will take
 the payment and send the receipt to the email address you give it. We will use that address only to find your purchase, for help or a
-refund. We never see your card or your other payment details. FamilyGuard keeps
+refund.""")} We never see your card or your other payment details. FamilyGuard keeps
 a record of which subscription belongs to whom, so that Plus covers your groups; no other app
 keeps purchase records of its own.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Children</h2>
@@ -382,7 +396,7 @@ Application End User License Agreement</a>. Each app's terms are linked from its
 On iPhone, iPad and Mac, subscriptions renew automatically unless cancelled at least 24 hours before the period ends, and
 are managed in <strong>Settings &rarr; your name &rarr; Subscriptions</strong>. Refunds are handled
 by Apple at <a href="https://reportaproblem.apple.com" style="color:{BLUE};font-weight:700;">reportaproblem.apple.com</a>.</p>
-<p>A subscription you buy from us on this website, for Android, renews until you cancel. For anything you buy here, you get all of your money back if you ask
+<p>{on_sale("A subscription for Android is sold by our partner Freemius, Inc. and renews until you cancel. For anything you buy for Android,", "A subscription you buy from us on this website, for Android, renews until you cancel. For anything you buy here,")} you get all of your money back if you ask
 within 14 days of buying. See <a href="pricing.html#refunds" style="color:{BLUE};font-weight:700;">prices and refunds</a>.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Trade marks</h2>
 <p>SMART DADDY and the app names on this site are trade marks of SMART DADDY (SMC-PRIVATE) LIMITED.</p>
@@ -409,7 +423,8 @@ def page_pricing():
 <p style="font-size:19px;margin:0;">SMART DADDY (SMC-PRIVATE) LIMITED makes {link("apps.html", "apps for families, and quiet games")}. This page says
 what they cost, how to cancel and how to get your money back.</p>
 {h2("Android", "android")}
-<p>What you buy for Android, you buy from us on this website. Nothing is on sale here yet. This will be the first:</p>
+{on_sale("<p>For Android you buy in the app. Our partner Freemius, Inc. sells it to you and takes the payment. On sale now:</p>",
+ "<p>What you buy for Android, you buy from us on this website. Nothing is on sale here yet. This will be the first:</p>")}
 <div class="card" style="padding:22px 24px;"><h3 style="font-size:20px;margin-bottom:6px;">FamilyGuard Plus</h3>
 <p style="margin:0 0 10px;">More people, pings without the wait, and Live, on a family map where everyone agrees first.</p>
 <p style="margin:0;color:{INK};"><strong>$49.99 a year or $6.99 a month</strong>, the same in every country. Tax may be added.
@@ -788,8 +803,8 @@ def page_fg_plus():
 <h1 style="font-size:38px;line-height:1.2;margin-bottom:12px;">FamilyGuard Plus</h1>
 <p style="font-size:19px;margin:0 0 22px;">FamilyGuard shows your family and friends on one map. Everyone agrees first, and it is free to use.
 Plus is a subscription for people who want more from it.</p>
-<div class="card" style="background:#F4F7FE;border-color:#D9E2F5;padding:18px 22px;"><p style="margin:0;color:{INK};"><strong>Plus for Android isn't on sale yet.</strong>
-This is the price it will have. On iPhone and iPad you buy Plus in the app, where the App Store shows its price.</p></div>
+<div class="card" style="background:#F4F7FE;border-color:#D9E2F5;padding:18px 22px;"><p style="margin:0;color:{INK};">{on_sale("<strong>On Android you buy Plus in the app.</strong>", "<strong>Plus for Android isn't on sale yet.</strong> This is the price it will have.")}
+On iPhone and iPad you buy Plus in the app, where the App Store shows its price.</p></div>
 {h2("What you get", "what")}
 <ul style="margin:0;padding-left:22px;color:{INK_SOFT};">{points}</ul>
 {h2("Prices for Android", "prices")}
@@ -858,8 +873,11 @@ tokens, which let us reach them.</p>
 your groups, with the time it was checked. The list can say that location is off, not allowed, allowed only while the app is open or only
 approximate; that notifications, Background App Refresh or Live Activities are off; that Low Power Mode, Battery Saver or battery optimization is on; that
 background use is restricted; that Google Play services are missing; or that Android may take permissions away. Each new check replaces the last one.</p>
-<p><strong>Plus</strong>: a record of your subscription from Apple or Google (its transaction number, plan and dates) and whom it
-covers. They handle the payment; we never see your card or your Apple or Google account.</p>
+<p><strong>Plus</strong>: a record of your subscription from {on_sale("Apple, or on Android from Freemius", "Apple or Google")} (its transaction number, plan and dates) and whom it
+covers. They handle the payment; we never see your card or your {on_sale("Apple", "Apple or Google")} account.{on_sale(""" Buying on Android opens Freemius's payment page
+in your browser. Freemius asks for your name, email address and payment details, and shows us the purchase with your name, email address and country, so that we can help you or
+give your money back. We don't add those to your FamilyGuard record. After you pay, Freemius sends you back to the app through an address on this website that has your
+email address and the purchase in it: it goes through the website's hosts and our server, and your phone keeps it only until the purchase is confirmed.""", "")}</p>
 <p><strong>Counters that prevent misuse</strong>: when you last asked for people's locations and how often your phone was asked today. The
 people you asked appear there as codes, not names.</p>
 <p><strong>Whether someone is looking</strong>: a time until which your phone may keep sending its location, because someone in a group
@@ -943,9 +961,9 @@ notification can contain the name of the person who asks or joins.</li>
 sends them the area you look at and the positions of the people you see.
 {fg_link("https://www.apple.com/legal/privacy/", "Apple privacy")} · {fg_link("https://policies.google.com/privacy", "Google privacy")}</li>
 <li style="margin:9px 0;"><strong>Apple App Attest and Google Play Integrity</strong> help our server tell the real app from a fake one.</li>
-<li style="margin:9px 0;"><strong>The App Store and Google Play</strong> confirm Plus subscriptions.</li>
+<li style="margin:9px 0;"><strong>{on_sale("The App Store, and Freemius, Inc. in the United States for Android,", "The App Store and Google Play")}</strong> {on_sale("sell and confirm", "confirm")} Plus subscriptions.{on_sale(" " + fg_link("https://freemius.com/privacy/", "Freemius privacy"), "")}</li>
 <li style="margin:9px 0;"><strong>GitHub</strong> hosts this website and the Android app's download and updates, so it sees the internet
-address of a phone that looks for an update.
+address of a phone that looks for an update.{on_sale(" Cloudflare delivers the website.", "")}
 {fg_link("https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement", "GitHub privacy")}</li>
 </ul>
 <p>We don't sell your data or give it to advertisers.</p>
@@ -966,7 +984,7 @@ when you delete your data in the app or remove the app. A copy that you shared s
 {sec("delete")}
 <p><strong>In the app:</strong> open the settings from your picture or initials on the map and choose <strong>Delete My Data</strong>. This takes you
 out of every group and deletes your name, pins and live positions with their battery levels, push tokens, phone setup, counters and sign-in identifier from our database
-straight away. It also clears the Activity Log on that phone. Do this before you remove the app. A subscription is separate: cancel it in the App Store or Google Play.</p>
+straight away. It also clears the Activity Log on that phone. Do this before you remove the app. A subscription is separate: cancel it in the App Store{on_sale(", or for Android at " + fg_link("https://customers.freemius.com", "customers.freemius.com") + " with the email address you bought it with", " or Google Play")}.</p>
 <p><strong>Without the app:</strong> write to {fg_link("mailto:" + FG_MAIL + "?subject=Delete%20my%20FamilyGuard%20data", FG_MAIL)} and ask us to delete your
 FamilyGuard data. As there is no account, tell us the name you used and the names of the people in your groups, so that we can find
 you. We may ask a question to make sure that it is you. You can also ask the person who started the group to remove you, which deletes
