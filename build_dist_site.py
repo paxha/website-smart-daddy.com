@@ -13,7 +13,7 @@ Self-contained HTML with inline styles and Google Fonts. No build step beyond
 this script, no CSS framework, no JavaScript except the nav toggle and the
 scroll reveal.
 """
-import json, os
+import json, os, re
 
 INK, INK_SOFT, CREAM, LINE = "#16233F", "#5A6376", "#FCFAF6", "#EFE8DC"
 BLUE, CORAL = "#2E6BE6", "#FF7A59"
@@ -21,6 +21,7 @@ APPS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "
 ALL = APPS["family"] + APPS["learning"] + APPS["games"]
 # The company's hat, from its logo
 HAT = "m24,1c0-.552-.448-1-1-1s-.997.445-.999.996h0s-.009,2.069-.009,3.604c0,1.473-.145,2.85-.407,4.155C17.034,5.162,10.153.413,7.966,2.601c-.979.979-.979,2.305-.978,3.274,0,.346,0,.925-.069,1.044-.136.086-.702.082-1.041.081-.96-.004-2.276-.015-3.258.967-1.649,1.649.639,5.965,3.401,9.939,3.306-.264,6.002-1.473,8.206-3.677.966-.966,1.754-2.051,2.344-3.227.247-.493.849-.693,1.342-.446.494.248.693.849.445,1.342-.686,1.367-1.6,2.627-2.717,3.744-2.254,2.254-5.039,3.62-8.292,4.107.477.64.951,1.257,1.407,1.835-1.306.262-2.684.407-4.157.407-1.535,0-3.604.009-3.604.009h0c-.55.003-.996.449-.996,1s.448,1,1,1c.002,0,.003,0,.004,0h0s2.064-.008,3.596-.008c5.635,0,10.326-1.833,13.942-5.449s5.449-8.307,5.449-13.942c0-1.531.009-3.595.009-3.596h0s0-.003,0-.004Z"
+TEXT_COLOR = lambda a: a.get("text", a["color"])
 SITE = lambda a: a.get("site") or f"https://{a['sub']}.smart-daddy.com"
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
@@ -30,8 +31,11 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
 
 STYLE = f"""
   * {{ box-sizing: border-box; }}
-  html {{ scroll-behavior: smooth; }}
-  body {{ margin: 0; }}
+  @media (prefers-reduced-motion: no-preference) {{ html {{ scroll-behavior: smooth; }} }}
+  body {{ margin: 0; overflow-wrap: break-word; }}
+  .skip {{ position: absolute; left: -9999px; }}
+  .skip:focus {{ left: 16px; top: 12px; z-index: 60; background: #fff; color: {BLUE}; padding: 10px 16px; border-radius: 10px; font-weight: 700; }}
+  :focus-visible {{ outline: 3px solid {INK}; outline-offset: 3px; }}
   @keyframes rise {{ from {{ opacity:0; transform:translateY(24px) }} to {{ opacity:1; transform:none }} }}
   a {{ text-decoration: none; }}
   /* Only hide for the animation once we know scripting is on — otherwise a
@@ -103,7 +107,7 @@ def head(title, desc, extra=""):
     return (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1.0">\n{extra}'
             f'<title>{title}</title>\n<meta name="description" content="{desc}">\n'
-            f'<link rel="icon" href="/img/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">\n'
+            f'<link rel="icon" href="/favicon.ico" sizes="32x32">\n<link rel="icon" href="/img/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">\n'
             f'{FONTS}\n<style>{STYLE}</style>\n'
             f'<script>document.documentElement.classList.add("js")</script>\n</head>\n')
 
@@ -112,10 +116,11 @@ def header(current):
     links = [("index.html", "Home"), ("apps.html", "Apps"),
              ("about.html", "About"), ("contact.html", "Contact")]
     desktop = "".join(
-        f'<a href="{h}" style="color:{BLUE if h == current else "#3D485E"};">{t}</a>'
+        f'<a href="{h}"{" aria-current=page" if h == current else ""} style="color:{BLUE if h == current else "#3D485E"};">{t}</a>'
         for h, t in links)
     mobile = "".join(f'<a href="{h}">{t}</a>' for h, t in links)
     return f"""<body style="font-family:Nunito,sans-serif;color:{INK};background:{CREAM};overflow-x:hidden;line-height:1.6;">
+<a class="skip" href="#main" onclick="var m=document.getElementById('main');m.focus();m.scrollIntoView();return false">Skip to the content</a>
 <header style="position:sticky;top:0;z-index:50;background:rgba(252,250,246,.9);backdrop-filter:blur(10px);border-bottom:1px solid {LINE};">
 <nav style="max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;">
 <a href="index.html" style="display:flex;align-items:center;gap:11px;">
@@ -125,18 +130,19 @@ def header(current):
 <span style="line-height:1.05;">
 <span style="font-family:Fredoka,sans-serif;font-size:21px;white-space:nowrap;">
 <span style="color:{INK};font-weight:400;">SMART</span> <span style="color:{BLUE};font-weight:700;">DADDY</span></span>
-<span style="display:block;font-size:9px;letter-spacing:.18em;color:#8A93A6;font-weight:700;margin-top:3px;">(SMC-PRIVATE) LIMITED</span>
+<span style="display:block;font-size:9px;letter-spacing:.18em;color:#646D80;font-weight:700;margin-top:3px;">(SMC-PRIVATE) LIMITED</span>
 </span></a>
 <div class="nav-desktop" style="display:flex;align-items:center;gap:28px;">
 <div style="display:flex;gap:26px;font-weight:700;font-size:15px;">{desktop}</div>
 <a href="apps.html" style="background:{CORAL};color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:15px;padding:11px 20px;border-radius:14px;">See the apps</a>
 </div>
-<button class="nav-burger" onclick="document.getElementById('navMobile').classList.toggle('open')" aria-label="Menu">
+<button class="nav-burger" onclick="this.setAttribute('aria-expanded',document.getElementById('navMobile').classList.toggle('open'))" aria-expanded="false" aria-controls="navMobile" aria-label="Menu">
 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
 </button>
 </nav>
 <div id="navMobile">{mobile}<a class="m-cta" href="apps.html">See the apps</a></div>
 </header>
+<main id="main" tabindex="-1" style="outline:none;">
 """
 
 
@@ -148,7 +154,8 @@ def footer():
             f'font-size:14px;padding:3px 0;">{a["name"]}</a>' for a in items)
         cols.append(f'<div><div style="font-family:Fredoka,sans-serif;font-weight:600;'
                     f'color:{INK};margin-bottom:8px;">{title}</div>{links}</div>')
-    return f"""<footer style="background:#fff;border-top:1px solid {LINE};margin-top:20px;">
+    return f"""</main>
+<footer style="background:#fff;border-top:1px solid {LINE};margin-top:20px;">
 <div style="max-width:1180px;margin:0 auto;padding:52px 24px 30px;">
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));">
 {''.join(cols)}
@@ -159,8 +166,8 @@ def footer():
 <a href="terms.html" style="display:block;color:{INK_SOFT};font-size:14px;padding:3px 0;">Terms</a>
 <a href="pricing.html" style="display:block;color:{INK_SOFT};font-size:14px;padding:3px 0;">Prices and refunds</a></div>
 </div>
-<p style="margin:34px 0 0;font-size:13px;color:#8A93A6;text-align:center;">
-&copy; 2026 SMART DADDY (SMC-PRIVATE) LIMITED · <a href="mailto:support@smart-daddy.com" style="color:{BLUE};">support@smart-daddy.com</a>
+<p style="margin:34px 0 0;font-size:13px;color:#646D80;text-align:center;">
+&copy; 2026 SMART DADDY (SMC-PRIVATE) LIMITED · <a href="mailto:support@smart-daddy.com" style="color:{BLUE};text-decoration:underline;">support@smart-daddy.com</a>
 </p></div></footer>
 <script>
 // Reveal on scroll, and nothing else. With JS off the `js` class is never set,
@@ -184,16 +191,16 @@ def footer():
 
 def app_card(a):
     cta = (f'<a href="{a["appstore"]}" target="_blank" rel="noopener noreferrer" '
-           f'style="color:{a["color"]};font-weight:700;font-size:14px;">On the App Store &rarr;</a>'
+           f'style="color:{TEXT_COLOR(a)};font-weight:700;font-size:14px;">On the App Store &rarr;</a>'
            if a["appstore"] else
-           f'<a href="{a["android"]}" style="color:{a["color"]};font-weight:700;font-size:14px;">For Android &rarr;</a>' if a.get("android") else
-           f'<span style="color:#8A93A6;font-weight:700;font-size:14px;">Coming soon</span>')
+           f'<a href="{a["android"]}" style="color:{TEXT_COLOR(a)};font-weight:700;font-size:14px;">For Android &rarr;</a>' if a.get("android") else
+           f'<span style="color:#646D80;font-weight:700;font-size:14px;">Coming soon</span>')
     return f"""<div class="card reveal" style="display:flex;flex-direction:column;gap:14px;">
 {mark(a, 64, 17)}
 <div><h3 style="font-size:20px;margin-bottom:6px;">{a['name']}</h3>
 <p style="margin:0;font-size:15px;">{a['tagline']}</p></div>
 <div style="display:flex;gap:16px;align-items:center;margin-top:auto;padding-top:6px;">
-<a href="{SITE(a)}" style="color:{a['color']};font-weight:700;font-size:14px;">Site &rarr;</a>{cta}
+<a href="{SITE(a)}" style="color:{TEXT_COLOR(a)};font-weight:700;font-size:14px;">Site &rarr;</a>{cta}
 </div></div>"""
 
 
@@ -256,18 +263,18 @@ def page_apps():
                if a["appstore"] else
                f'<a href="{a["site"]}" style="display:inline-block;background:{a["color"]};color:#fff;font-family:Fredoka,sans-serif;'
                f'font-weight:600;font-size:16px;padding:14px 26px;border-radius:15px;">Get FamilyGuard &rarr;</a>' if a.get("android") else
-               f'<span style="display:inline-block;border:1px dashed {LINE};color:#8A93A6;font-family:Fredoka,sans-serif;'
+               f'<span style="display:inline-block;border:1px dashed {LINE};color:#646D80;font-family:Fredoka,sans-serif;'
                f'font-weight:600;font-size:16px;padding:14px 26px;border-radius:15px;">Coming soon</span>')
         text = f"""<div style="flex:1.2;min-width:16rem;">
 <h2 style="font-size:30px;margin-bottom:10px;">{a['full']}</h2>
 <p style="font-size:17px;">{a['tagline']}</p>
 <div style="margin-top:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;">{cta}
-<a href="{SITE(a)}" style="color:{a['color']};font-weight:700;">Visit the site &rarr;</a></div></div>"""
+<a href="{SITE(a)}" style="color:{TEXT_COLOR(a)};font-weight:700;">Visit the site &rarr;</a></div></div>"""
         art = f'<div style="flex:1;display:flex;justify-content:center;min-width:12rem;">{mark(a, 168, 38)}</div>'
         order = [art, text] if i % 2 else [text, art]
         rows.append('<div class="reveal" style="display:flex;gap:44px;align-items:center;'
                     'flex-wrap:wrap;padding:38px 0;">' + "".join(order) + '</div>')
-    return head("Apps — SMART DADDY", "SMART DADDY's apps for family safety, learning and puzzles.") + header("apps.html") + f"""
+    return head("Apps — SMART DADDY", "FamilyGuard, SafeNet, Ad Blocker, Kindergarten and our puzzle games: every app for your family, and where to get it.") + header("apps.html") + f"""
 <section><div style="max-width:1180px;margin:0 auto;padding:72px 24px 24px;text-align:center;">
 <div class="reveal"><h1 style="font-size:40px;margin-bottom:14px;">Our apps</h1>
 <p style="font-size:18px;max-width:56ch;margin:0 auto;">For parents, for children and for a quiet half hour. No advertising in any of them.</p></div>
@@ -279,7 +286,7 @@ def page_apps():
 
 
 def page_about():
-    return head("About — SMART DADDY", "Why SMART DADDY builds apps for families without advertising.") + header("about.html") + f"""
+    return head("About — SMART DADDY", "Who SMART DADDY is, and why we build apps for parents and children without advertising.") + header("about.html") + f"""
 <section><div style="max-width:760px;margin:0 auto;padding:72px 24px;">
 <div class="reveal">
 <h1 style="font-size:40px;margin-bottom:18px;">Why we build this way</h1>
@@ -307,22 +314,22 @@ usually within two working days.</p>
 
 
 def page_contact():
-    return head("Contact — SMART DADDY", "Get in touch with SMART DADDY.") + header("contact.html") + f"""
+    return head("Contact — SMART DADDY", "Write to SMART DADDY for help with an app, a purchase or a refund. A person reads every message.") + header("contact.html") + f"""
 <section><div style="max-width:760px;margin:0 auto;padding:72px 24px;">
 <div class="reveal" style="text-align:center;">
 <h1 style="font-size:40px;margin-bottom:14px;">Get in touch</h1>
 <p style="font-size:18px;">A person reads every message, usually within two working days.</p>
 <div class="card" style="margin-top:28px;text-align:left;">
-<h3 style="font-size:19px;margin-bottom:8px;">Support</h3>
+<h2 style="font-size:19px;margin-bottom:8px;">Support</h2>
 <p>Trouble with an app, a purchase that did not unlock, or a bug to report:
 <a href="mailto:support@smart-daddy.com" style="color:{BLUE};font-weight:700;">support@smart-daddy.com</a>.
 Telling us your device and its system version makes it much quicker to help.</p>
-<h3 style="font-size:19px;margin:24px 0 8px;">Purchases and refunds</h3>
+<h2 style="font-size:19px;margin:24px 0 8px;">Purchases and refunds</h2>
 <p>For iPhone and iPad, Apple handles the billing. Cancel a subscription in <strong>Settings &rarr; your name &rarr;
 Subscriptions</strong>, and request refunds at
 <a href="https://reportaproblem.apple.com" style="color:{BLUE};font-weight:700;">reportaproblem.apple.com</a>.
 For Android, see <a href="pricing.html" style="color:{BLUE};font-weight:700;">prices and refunds</a>.</p>
-<h3 style="font-size:19px;margin:24px 0 8px;">Company</h3>
+<h2 style="font-size:19px;margin:24px 0 8px;">Company</h2>
 <p>SMART DADDY (SMC-PRIVATE) LIMITED</p>
 </div></div></div></section>
 """ + footer()
@@ -381,7 +388,7 @@ within 14 days of buying. See <a href="pricing.html#refunds" style="color:{BLUE}
 <p>SMART DADDY and the app names on this site are trade marks of SMART DADDY (SMC-PRIVATE) LIMITED.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Contact</h2>
 <p><a href="mailto:support@smart-daddy.com" style="color:{BLUE};font-weight:700;">support@smart-daddy.com</a></p>"""
-    return head(title, f"{h1} for SMART DADDY.") + header(f"{kind}.html") + f"""
+    return head(title, "What smart-daddy.com and SMART DADDY's apps do with your data." if kind == "privacy" else "The terms for smart-daddy.com, SMART DADDY's apps and subscriptions.") + header(f"{kind}.html") + f"""
 <section><div style="max-width:760px;margin:0 auto;padding:72px 24px;overflow-wrap:break-word;"><div class="reveal">
 <h1 style="font-size:40px;margin-bottom:6px;">{h1}</h1>
 <p style="font-size:14px;color:{INK_SOFT};">Last updated 28 December 2026</p>
@@ -982,17 +989,71 @@ should install it on a child's phone and decide who the child shares with.</p>
 """ + footer()
 
 
+def page_404():
+    return head("Page not found — SMART DADDY", "This page doesn't exist.", '<base href="/">\n<meta name="robots" content="noindex">\n') + header("") + f"""
+<section><div style="max-width:760px;margin:0 auto;padding:96px 24px;text-align:center;">
+<h1 style="font-size:40px;line-height:1.15;margin-bottom:14px;">We can't find this page</h1>
+<p style="font-size:18px;margin:0 0 28px;">The address may be mistyped, or the page has moved.</p>
+<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+<a href="index.html" style="background:{BLUE};color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;padding:15px 30px;border-radius:16px;">Go to the home page</a>
+<a href="contact.html" style="border:1px solid {LINE};background:#fff;color:{INK};font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;padding:15px 30px;border-radius:16px;">Contact us</a>
+</div></div></section>
+""" + footer()
+
+
+# ---------------------------------------------------------------- search engines and link previews
+HOST = "https://smart-daddy.com/"
+COMPANY = {"@context": "https://schema.org", "@graph": [
+    {"@type": "Organization", "@id": HOST + "#company", "name": "SMART DADDY", "legalName": "SMART DADDY (SMC-PRIVATE) LIMITED",
+     "url": HOST, "logo": HOST + "img/icon-512.png", "email": "support@smart-daddy.com",
+     "sameAs": ["https://apps.apple.com/us/developer/smart-daddy-smc-private-limited/id1691579578"]},
+    {"@type": "WebSite", "@id": HOST + "#site", "name": "SMART DADDY", "url": HOST, "publisher": {"@id": HOST + "#company"}}]}
+
+
+def address(name):
+    """The one address of a page that search engines should keep: the one our own links use."""
+    if name.endswith("index.html"):
+        return HOST + name[:-len("index.html")]
+    return HOST + (name[:-len(".html")] if name.startswith("familyguard/") else name)
+
+
+def with_head_tags(name, html):
+    title = re.search("<title>(.*?)</title>", html).group(1)
+    desc = re.search('name="description" content="(.*?)"', html).group(1)
+    tags = [f'<meta property="og:title" content="{title}">', f'<meta property="og:description" content="{desc}">',
+            '<meta property="og:type" content="website">', '<meta property="og:site_name" content="SMART DADDY">',
+            f'<meta property="og:image" content="{HOST}img/share.png">', '<meta property="og:image:width" content="1200">',
+            '<meta property="og:image:height" content="630">', '<meta name="twitter:card" content="summary_large_image">',
+            f'<meta name="theme-color" content="{CREAM}">']
+    if "noindex" not in html:
+        tags.append(f'<meta property="og:url" content="{address(name)}">')
+        if 'rel="canonical"' not in html:
+            tags.append(f'<link rel="canonical" href="{address(name)}">')
+    if name == "index.html":
+        tags.append(f'<script type="application/ld+json">{json.dumps(COMPANY)}</script>')
+    return html.replace("</title>\n", "</title>\n" + "\n".join(tags) + "\n", 1)
+
+
+def sitemap(names):
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join(f"<url><loc>{address(n)}</loc></url>\n" for n in names) + "</urlset>\n")
+
+
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     pages = {"index.html": page_index(), "apps.html": page_apps(),
              "about.html": page_about(), "contact.html": page_contact(),
              "privacy.html": page_legal("privacy"), "terms.html": page_legal("terms"),
-             "pricing.html": page_pricing()}
+             "pricing.html": page_pricing(), "404.html": page_404()}
     pages.update({"familyguard/index.html": page_fg_home(),
                   "familyguard/join.html": page_fg_join(),
                   "familyguard/android/index.html": page_fg_android(),
                   "familyguard/plus.html": page_fg_plus(),
                   "familyguard/privacy.html": page_fg_privacy(),
+                  })
+    pages = {name: with_head_tags(name, html) for name, html in pages.items()}
+    pages.update({"sitemap.xml": sitemap([n for n, h in pages.items() if "noindex" not in h]),
+                  "robots.txt": f"User-agent: *\nAllow: /\n\nSitemap: {HOST}sitemap.xml\n",
                   ".well-known/apple-app-site-association": aasa(),
                   ".well-known/assetlinks.json": assetlinks()})
     for name, html in pages.items():

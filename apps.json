@@ -18,7 +18,8 @@
    "tagline": "A parental web filter that blocks adult sites across every app, with a subscription.",
    "color": "#2FBF9A",
    "appstore": "https://apps.apple.com/app/id6504500993",
-   "glyph": "shield"
+   "glyph": "shield",
+   "text": "#157A5F"
   },
   {
    "name": "Ad Blocker",
@@ -27,7 +28,8 @@
    "tagline": "Blocks ads and trackers in Safari for free, and in every app with Premium.",
    "color": "#FF7A59",
    "appstore": "https://apps.apple.com/app/id6504636980",
-   "glyph": "block"
+   "glyph": "block",
+   "text": "#C2411F"
   }
  ],
  "learning": [
@@ -76,7 +78,8 @@
    "tagline": "Trace a trail through the letters and find every word the board is hiding.",
    "color": "#b5701f",
    "appstore": null,
-   "glyph": "word"
+   "glyph": "word",
+   "text": "#96590F"
   },
   {
    "name": "Trivia Quest",
