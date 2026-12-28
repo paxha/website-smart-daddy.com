@@ -657,7 +657,8 @@ def page_fg_plus_done():
     open.style.display = 'none';
     return;
   }}
-  open.href = 'familyguard://plus-done' + location.search;
+  // Names our package, so that no other app can take the purchase. The query stays as signed.
+  open.href = 'intent://plus-done' + location.search + '#Intent;scheme=familyguard;package={FG_ANDROID_PACKAGE};end';
   var skip = document.querySelector('.skip'); // Keeps the purchase in the address.
   if (skip) skip.href = location.pathname + location.search + '#main';
 }})();
