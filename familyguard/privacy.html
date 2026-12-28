@@ -6,60 +6,81 @@
 <base href="/">
 <title>Privacy — FamilyGuard</title>
 <meta name="description" content="What FamilyGuard keeps, who sees it, and for how long.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta property="og:title" content="Privacy — FamilyGuard">
+<meta property="og:description" content="What FamilyGuard keeps, who sees it, and for how long.">
+<meta property="og:image" content="https://smart-daddy.com/img/share.png">
+<meta name="theme-color" content="#002B72">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; }
-  @keyframes rise { from { opacity:0; transform:translateY(24px) } to { opacity:1; transform:none } }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: Red Hat Text,sans-serif; color: #002B72; background: #F7FDFF; line-height: 1.6; overflow-x: hidden; }
   a { text-decoration: none; }
-  /* Only hide for the animation once we know scripting is on — otherwise a
-     blocked or failed script would leave the whole page invisible. */
-  .js .reveal { opacity:0; }
-  .js .reveal.in { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
-  @media (prefers-reduced-motion: reduce) {
-    .reveal,.js .reveal,.reveal.in { opacity:1!important; animation:none!important }
+  p a, li a { text-decoration: underline; text-underline-offset: .18em; }
+  :focus-visible { outline: 3px solid #00B5F8; outline-offset: 3px; border-radius: 4px; }
+  h1,h2,h3 { font-family: Red Hat Display,sans-serif; font-weight: 800; color: #002B72; margin: 0; letter-spacing: -.015em; line-height: 1.200; text-wrap: balance; }
+  p { color: #41557F; }
+  img { max-width: 100%; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 16px; top: 12px; z-index: 60; background: #fff; padding: 10px 16px; }
+
+  .top { position: sticky; top: 0; z-index: 50; background: #F7FDFF; border-bottom: 1px solid #D3E3F0; }
+  .top nav { display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 14px; padding-bottom: 14px; }
+  .top .logo img { display: block; height: 42px; width: 232px; }
+  .links { display: flex; gap: 30px; }
+  .links a { color: #002B72; font-weight: 500; padding: 8px 0; border-bottom: 3px solid transparent; }
+  .links a:hover, .links a[aria-current] { border-color: #00B5F8; }
+  .menu { display: none; font: 700 16px Red Hat Display,sans-serif; color: #002B72; background: none; border: 2px solid #002B72; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  @media (max-width: 760px) {
+    .top nav { flex-wrap: wrap; }
+    .top .logo img { height: auto; width: min(199px,54vw); }
+    .js .menu { display: block; }
+    .links { flex-basis: 100%; flex-wrap: wrap; gap: 4px 24px; }
+    .js .links { display: none; flex-direction: column; gap: 0; }
+    .js .links.open { display: flex; }
+    .js .links a { padding: 12px 0; border-bottom: 1px solid #D3E3F0; }
   }
-  .nav-burger { display:none; background:none; border:0; cursor:pointer; padding:6px; color:#16233F; line-height:0; }
-  #navMobile { display:none; background:#FCFAF6; border-top:1px solid #EFE8DC; padding:6px 24px 18px; }
-  #navMobile a { display:block; padding:13px 2px; font-weight:700; font-size:16px; color:#3D485E; border-bottom:1px solid #EFE8DC; }
-  #navMobile a.m-cta { border:0; text-align:center; margin-top:14px; background:#FF7A59; color:#fff;
-    font-family:Fredoka,sans-serif; font-weight:600; border-radius:14px; }
-  @media (max-width:820px) {
-    .nav-desktop { display:none !important; }
-    .nav-burger { display:inline-flex !important; }
-    #navMobile.open { display:block; }
-  }
-  .card { background:#fff; border:1px solid #EFE8DC; border-radius:22px; padding:26px;
-    box-shadow:0 20px 40px -28px rgba(22,35,63,.3); }
-  .grid { display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(17rem,1fr)); }
-  h1,h2,h3 { font-family:Fredoka,sans-serif; font-weight:600; color:#16233F; margin:0; }
-  p { color:#5A6376; }
+
+  .btn { display: inline-block; font-family: Red Hat Display,sans-serif; font-weight: 700; font-size: 17px; line-height: 1.3; padding: 14px 24px; border-radius: 10px;
+    background: #002B72; color: #fff; border: 2px solid #002B72; }
+  .btn:hover { background: #0A4FC0; border-color: #0A4FC0; }
+  .btn.plain { background: transparent; color: #002B72; }
+  .btn.plain:hover { background: #fff; border-color: #0A4FC0; color: #0A4FC0; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+  .card { background: #fff; border: 1px solid #D3E3F0; border-radius: 14px; padding: 26px; }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit,minmax(min(17rem,100%),1fr)); }
+  .icon { display: block; flex: none; border-radius: 23%; }
+
+  .foot { position: relative; background: #002B72; color: #fff; margin-top: 90px; padding: 56px 0 34px; }
+  .foot::before { content: ""; position: absolute; left: 0; right: 0; bottom: 99%; height: 60px; background: #002B72;
+    clip-path: polygon(100% 0,100% 100%,58% 100%); }
+  .foot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 99.5%; height: 34px; background: #00B5F8;
+    clip-path: polygon(74% 0,56.5% 100%,34% 100%); }
+  .foot .cols { display: grid; gap: 34px; grid-template-columns: 1.6fr repeat(3,1fr); }
+  .foot h2 { color: #fff; font-size: 17px; font-weight: 700; margin-bottom: 8px; letter-spacing: 0; }
+  .foot a { display: block; color: #D8E8FA; padding: 5px 0; }
+  .foot a:hover { color: #fff; text-decoration: underline; }
+  .foot p { color: #D8E8FA; margin: 16px 0 0; }
+  .foot p a { display: inline; }
+  @media (max-width: 860px) { .foot .cols { grid-template-columns: 1fr 1fr; } .foot .who { grid-column: 1/-1; } }
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
-<body style="font-family:Nunito,sans-serif;color:#16233F;background:#FCFAF6;overflow-x:hidden;line-height:1.6;">
-<header style="position:sticky;top:0;z-index:50;background:rgba(252,250,246,.9);backdrop-filter:blur(10px);border-bottom:1px solid #EFE8DC;">
-<nav style="max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;">
-<a href="index.html" style="display:flex;align-items:center;gap:11px;">
-<span style="width:44px;height:44px;border-radius:13px;background:#2E6BE6;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -8px rgba(46,107,230,.6);flex:none;">
-<svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path fill="#fff" d="M12 2.5 14.7 8l6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 8.9 9.3 8Z"/></svg>
-</span>
-<span style="line-height:1.05;">
-<span style="font-family:Fredoka,sans-serif;font-size:21px;white-space:nowrap;">
-<span style="color:#16233F;font-weight:400;">SMART</span> <span style="color:#2E6BE6;font-weight:700;">DADDY</span></span>
-<span style="display:block;font-size:9px;letter-spacing:.18em;color:#8A93A6;font-weight:700;margin-top:3px;">(SMC-PRIVATE) LIMITED</span>
-</span></a>
-<div class="nav-desktop" style="display:flex;align-items:center;gap:28px;">
-<div style="display:flex;gap:26px;font-weight:700;font-size:15px;"><a href="index.html" style="color:#3D485E;">Home</a><a href="apps.html" style="color:#3D485E;">Apps</a><a href="about.html" style="color:#3D485E;">About</a><a href="contact.html" style="color:#3D485E;">Contact</a></div>
-<a href="apps.html" style="background:#FF7A59;color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:15px;padding:11px 20px;border-radius:14px;">See the apps</a>
-</div>
-<button class="nav-burger" onclick="document.getElementById('navMobile').classList.toggle('open')" aria-label="Menu">
-<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-</button>
-</nav>
-<div id="navMobile"><a href="index.html">Home</a><a href="apps.html">Apps</a><a href="about.html">About</a><a href="contact.html">Contact</a><a class="m-cta" href="apps.html">See the apps</a></div>
-</header>
+<body>
+<header class="top"><nav class="wrap" aria-label="Main">
+<a class="logo" href="index.html"><img src="img/logo.svg" width="232" height="42" alt="Smart Daddy, home"></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+<div class="links" id="links"><a href="apps.html">Apps</a><a href="pricing.html">Prices</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+</nav></header>
+<script>
+document.querySelector('.menu').onclick = function () {
+  this.setAttribute('aria-expanded', document.getElementById('links').classList.toggle('open'));
+};
+</script>
 
 <section><div style="max-width:760px;margin:0 auto;padding:72px 24px;">
 <h1 style="font-size:40px;line-height:1.15;margin-bottom:6px;">FamilyGuard Privacy Policy</h1>
@@ -122,7 +143,7 @@ about 10 minutes, and longer while it moves, with a quiet notification that your
 <p><strong>While someone has the app open, in a group with Plus, and only if you agreed to it,</strong> your phone may keep sending its location
 by itself, several times a minute while you move. All your groups then see your pin move. This is part of the one agreement in the app: see
 <a href="familyguard/privacy#choices" style="color:#2E6BE6;font-weight:700;">Your choices</a>.</p>
-<ul style="color:#5A6376;padding-left:22px;">
+<ul style="color:#41557F;padding-left:22px;">
 <li style="margin:9px 0;"><strong>Your phone shows it</strong> if FamilyGuard isn't open there: an iPhone with the location indicator of iOS, an
 Android phone with the quiet notification, unless you turned notifications off. Neither says who is looking. An iPhone does this in the background only if location access is set to
 Always.</li>
@@ -134,7 +155,7 @@ FamilyGuard isn't open on your phone. After 8 hours without a break it rests for
 
 <h2 id="live" style="font-size:24px;margin:34px 0 10px;scroll-margin-top:90px;">Live</h2>
 <p>In a group with Plus, someone can follow you live: they see you move on the map, with a new position every few seconds.</p>
-<ul style="color:#5A6376;padding-left:22px;">
+<ul style="color:#41557F;padding-left:22px;">
 <li style="margin:9px 0;"><strong>You agree once.</strong> Live is part of the one agreement that the app asks for before you join or start a group.
 After that, Live can start without asking you each time.</li>
 <li style="margin:9px 0;"><strong>Only the person who follows you</strong> sees your live position. Everyone else in the group keeps seeing your
@@ -167,7 +188,7 @@ clean-up, normally within about half an hour. The note is normally deleted withi
 
 <h2 id="services" style="font-size:24px;margin:34px 0 10px;scroll-margin-top:90px;">Services we use</h2>
 <p>These companies process data so that FamilyGuard can work, under their own terms and privacy policies:</p>
-<ul style="color:#5A6376;padding-left:22px;">
+<ul style="color:#41557F;padding-left:22px;">
 <li style="margin:9px 0;"><strong>Google Firebase and Google Cloud</strong> store the data above on our behalf, in the United States, and run our
 server. <a href="https://firebase.google.com/support/privacy" style="color:#2E6BE6;font-weight:700;">Firebase privacy</a></li>
 <li style="margin:9px 0;"><strong>Apple's and Google's push services</strong> carry pings, Live requests and notifications to phones. A
@@ -215,7 +236,7 @@ your location and your phone's battery level, they can ping you, and in a group 
 location while someone has the app open. Your yes counts for all your groups. If you were in a group before the app told you about the battery level and
 about sending while someone has the app open, neither happens until you agree.</p>
 <p><strong>To take it back</strong>, use the app at any time:</p>
-<ul style="color:#5A6376;padding-left:22px;">
+<ul style="color:#41557F;padding-left:22px;">
 <li style="margin:9px 0;"><strong>Turn off sharing with a group.</strong> Its people then no longer see your location or battery level, and can't ping you
 or follow you live. If you turn sharing on again, your agreement applies again.</li>
 <li style="margin:9px 0;"><strong>Leave the group.</strong></li>
@@ -235,35 +256,12 @@ should install it on a child's phone and decide who the child shares with.</p>
 <p>If this policy changes, the new version appears on this page with a new date.
 <a href="familyguard/" style="color:#2E6BE6;font-weight:700;">About FamilyGuard</a> · <a href="terms" style="color:#2E6BE6;font-weight:700;">Terms of Use</a></p>
 </div></section>
-<footer style="background:#fff;border-top:1px solid #EFE8DC;margin-top:20px;">
-<div style="max-width:1180px;margin:0 auto;padding:52px 24px 30px;">
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));">
-<div><div style="font-family:Fredoka,sans-serif;font-weight:600;color:#16233F;margin-bottom:8px;">Games</div><a href="https://tilematch.smart-daddy.com" style="display:block;color:#5A6376;font-size:14px;padding:3px 0;">Tile Match</a><a href="https://sudokuzen.smart-daddy.com" style="display:block;color:#5A6376;font-size:14px;padding:3px 0;">Sudoku Zen</a><a href="https://crossworddaily.smart-daddy.com" style="display:block;color:#5A6376;font-size:14px;padding:3px 0;">Crossword Daily</a><a href="https://wordtrail.smart-daddy.com" style="display:block;color:#5A6376;font-size:14px;padding:3px 0;">Word Trail</a><a href="https://triviaquest.smart-daddy.com" style="display:block;color:#5A6376;font-size:14px;padding:3px 0;">Trivia Quest</a><a href="https://jigsawgrove.smart-daddy.com" style="display:block;color:#5A6376;font-size:14px;padding:3px 0;">Jigsaw Grove</a></div><div><div style="font-family:Fredoka,sans-serif;font-weight:600;color:#16233F;margin-bottom:8px;">Family & safety</div><a href="https://kindergarten.smart-daddy.com" style="display:block;color:#5A6376;font-size:14px;padding:3px 0;">Kindergarten</a><a href="https://safenet.smart-daddy.com" style="display:block;color:#5A6376;font-size:14px;padding:3px 0;">SafeNet</a><a href="https://adblock.smart-daddy.com" style="display:block;color:#5A6376;font-size:14px;padding:3px 0;">Ad Blocker</a></div>
-<div><div style="font-family:Fredoka,sans-serif;font-weight:600;color:#16233F;margin-bottom:8px;">Company</div>
-<a href="about.html" style="display:block;color:#5A6376;font-size:14px;padding:3px 0;">About</a>
-<a href="contact.html" style="display:block;color:#5A6376;font-size:14px;padding:3px 0;">Contact</a>
-<a href="privacy.html" style="display:block;color:#5A6376;font-size:14px;padding:3px 0;">Privacy</a>
-<a href="terms.html" style="display:block;color:#5A6376;font-size:14px;padding:3px 0;">Terms</a>
-<a href="pricing.html" style="display:block;color:#5A6376;font-size:14px;padding:3px 0;">Prices and refunds</a></div>
-</div>
-<p style="margin:34px 0 0;font-size:13px;color:#8A93A6;text-align:center;">
-&copy; 2026 SMART DADDY (SMC-PRIVATE) LIMITED · <a href="mailto:support@smart-daddy.com" style="color:#2E6BE6;">support@smart-daddy.com</a>
-</p></div></footer>
-<script>
-// Reveal on scroll, and nothing else. With JS off the `js` class is never set,
-// so nothing is hidden in the first place; if JS runs but IntersectionObserver
-// is missing, reveal everything at once rather than leaving a blank page.
-(function () {
-  var els = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) {
-    els.forEach(function (el) { el.classList.add('in'); });
-    return;
-  }
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) io.unobserve(e.target), e.target.classList.add('in'); });
-  }, {threshold: .12});
-  els.forEach(function (el) { io.observe(el); });
-})();
-</script>
+<footer class="foot"><div class="wrap"><div class="cols">
+<div class="who"><img src="img/logo-white.svg" width="232" height="42" alt="Smart Daddy">
+<p>Apps for parents, children and the whole family.<br><a href="mailto:support@smart-daddy.com">support@smart-daddy.com</a></p></div>
+<div><h2>Family and learning</h2><a href="familyguard/">FamilyGuard</a><a href="https://kindergarten.smart-daddy.com">Kindergarten</a><a href="https://safenet.smart-daddy.com">SafeNet</a><a href="https://adblock.smart-daddy.com">Ad Blocker</a></div>
+<div><h2>Puzzle games</h2><a href="https://sudokuzen.smart-daddy.com">Sudoku Zen</a><a href="https://tilematch.smart-daddy.com">Tile Match</a><a href="https://orchard.smart-daddy.com">Orchard</a><a href="https://jigsawgrove.smart-daddy.com">Jigsaw Grove</a><a href="https://crossworddaily.smart-daddy.com">Crossword Daily</a><a href="https://wordtrail.smart-daddy.com">Word Trail</a><a href="https://triviaquest.smart-daddy.com">Trivia Quest</a></div>
+<div><h2>Company</h2><a href="about.html">About</a><a href="contact.html">Contact</a><a href="pricing.html">Prices and refunds</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+</div><p style="margin-top:40px;font-size:15px;">&copy; 2026 SMART DADDY (SMC-PRIVATE) LIMITED</p></div></footer>
 </body>
 </html>

@@ -1,7 +1,6 @@
 # SMART DADDY — company website (smart-daddy.com)
 
-Brand hub for **SMART DADDY (SMC-PRIVATE) LIMITED**: nine apps built to one
-standard — no advertising, no tracking, no accounts.
+The company site of **SMART DADDY (SMC-PRIVATE) LIMITED**: apps for parents, children and the whole family.
 
 ## Editing
 
@@ -11,10 +10,11 @@ standard — no advertising, no tracking, no accounts.
 python3 build_dist_site.py
 ```
 
-- `apps.json` — the app registry. Adding a title here puts it on the home page,
-  the apps page and in the footer at once. This is the only place app names,
-  taglines, colours, subdomains and App Store links are written down.
-- `build_dist_site.py` — the generator: shared header, footer, styles and marks.
+- `apps.json`: the apps, by kind. An app added here is on the apps page and, unless it is
+  an everyday tool, in the footer.
+- `build_dist_site.py`: the generator, with the shared header, footer and styles, and the home page.
+- `img/`: `logo.svg` is traced from the company's letterhead, whose navy (#002B72) and
+  sky blue (#00B5F8) are the site's colours. The app pictures come from their App Store pages.
 
 Pages produced: `index`, `apps`, `about`, `contact`, `pricing`, `privacy`, `terms`, and FamilyGuard's under `familyguard/`.
 
