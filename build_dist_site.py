@@ -182,7 +182,7 @@ HOME_CSS = f"""<style>
   .house {{ width: min(100%,530px,42vw); margin: 0 0 0 auto; padding-top: 34px; }}
   .hat {{ display: block; width: 100%; height: auto; position: relative; z-index: 2; margin-bottom: -14.500%; pointer-events: none; }}
   .walls {{ width: 82%; margin: 0 auto; background: #fff; padding: 14% 12px 0; border-radius: 6px 6px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }}
-  .room {{ display: block; color: {INK}; font: 700 clamp(.950rem,1.500vw,1.150rem)/1.250 {FACE}; }}
+  .room {{ display: block; min-width: 0; color: {INK}; font: 700 clamp(.950rem,1.500vw,1.150rem)/1.250 {FACE}; }}
   .room svg {{ display: block; width: 100%; height: auto; border-radius: 4px; }}
   .room span {{ display: block; padding: 8px 2px 14px; }}
   .room:hover span {{ text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: {SKY}; text-underline-offset: 5px; }}
@@ -388,10 +388,10 @@ def page_apps():
 </style>
 """
     row = lambda a: (f'<div class="app">{icon(a, 72)}<div><h3>{a["name"]}</h3><p>{a["tagline"]}'
-                     f'{"" if a.get("appstore") else " Coming soon."}</p>{app_links(a)}</div></div>')
+                     f'{"" if a.get("appstore") or a.get("android") else " Coming soon."}</p>{app_links(a)}</div></div>')
     groups = "".join(f'<section class="group" id="{g["id"]}"><div><h2>{g["name"]}</h2><p>{g["line"]}</p></div>'
                      f'<div>{"".join(row(a) for a in g["apps"])}</div></section>' for g in GROUPS)
-    return head("Apps | Smart Daddy", "Every Smart Daddy app: family safety, learning, puzzle games and a safer web.", css) + header("apps.html") + f"""
+    return head("Apps | Smart Daddy", "Smart Daddy apps for family safety, learning, puzzle games and a safer web.", css) + header("apps.html") + f"""
 <main class="wrap" style="padding-top:64px;">
 <h1 style="font-size:clamp(2.200rem,4vw,3.200rem);line-height:1.080;">Our apps</h1>
 <p style="font-size:1.180rem;max-width:36em;margin:14px 0 48px;">For iPhone and iPad. FamilyGuard is on Android too, and more of our apps will follow.</p>
