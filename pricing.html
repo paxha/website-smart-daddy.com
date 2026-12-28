@@ -23,6 +23,8 @@
 <style>
   * { box-sizing: border-box; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  html { scroll-padding-top: 90px; }
+  .nav-desktop a { white-space:nowrap; }
   body { margin: 0; overflow-wrap: break-word; }
   .skip { position: absolute; left: -9999px; }
   .skip:focus { left: 16px; top: 12px; z-index: 60; background: #fff; color: #2E6BE6; padding: 10px 16px; border-radius: 10px; font-weight: 700; }
@@ -37,7 +39,7 @@
     .reveal,.js .reveal,.reveal.in { opacity:1!important; animation:none!important }
   }
   .nav-burger { display:none; background:none; border:0; cursor:pointer; padding:6px; color:#16233F; line-height:0; }
-  #navMobile { display:none; background:#FCFAF6; border-top:1px solid #EFE8DC; padding:6px 24px 18px; }
+  #navMobile { display:none; max-height:calc(100vh - 76px); max-height:calc(100dvh - 76px); overflow-y:auto; background:#FCFAF6; border-top:1px solid #EFE8DC; padding:6px 24px 18px; }
   #navMobile a { display:block; padding:13px 2px; font-weight:700; font-size:16px; color:#3D485E; border-bottom:1px solid #EFE8DC; }
   #navMobile a.m-cta { border:0; text-align:center; margin-top:14px; background:#FF7A59; color:#fff;
     font-family:Fredoka,sans-serif; font-weight:600; border-radius:14px; }
@@ -67,8 +69,8 @@
 <span style="color:#16233F;font-weight:400;">SMART</span> <span style="color:#2E6BE6;font-weight:700;">DADDY</span></span>
 <span style="display:block;font-size:9px;letter-spacing:.18em;color:#646D80;font-weight:700;margin-top:3px;">(SMC-PRIVATE) LIMITED</span>
 </span></a>
-<div class="nav-desktop" style="display:flex;align-items:center;gap:28px;">
-<div style="display:flex;gap:26px;font-weight:700;font-size:15px;"><a href="index.html" style="color:#3D485E;">Home</a><a href="apps.html" style="color:#3D485E;">Apps</a><a href="products/" style="color:#3D485E;">Products</a><a href="custom-development.html" style="color:#3D485E;">Custom development</a><a href="about.html" style="color:#3D485E;">About</a><a href="contact.html" style="color:#3D485E;">Contact</a></div>
+<div class="nav-desktop" style="display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px 28px;min-width:0;">
+<div style="display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:700;font-size:15px;"><a href="index.html" style="color:#3D485E;">Home</a><a href="apps.html" style="color:#3D485E;">Apps</a><a href="products/" style="color:#3D485E;">Products</a><a href="custom-development.html" style="color:#3D485E;">Custom development</a><a href="about.html" style="color:#3D485E;">About</a><a href="contact.html" style="color:#3D485E;">Contact</a></div>
 <a href="apps.html" style="background:#FF7A59;color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:15px;padding:11px 20px;border-radius:14px;">See the apps</a>
 </div>
 <button class="nav-burger" onclick="this.setAttribute('aria-expanded',document.getElementById('navMobile').classList.toggle('open'))" aria-expanded="false" aria-controls="navMobile" aria-label="Menu">
@@ -82,7 +84,7 @@
 <section><div style="max-width:760px;margin:0 auto;padding:56px 24px 64px;font-size:17px;overflow-wrap:break-word;">
 <h1 style="font-size:38px;line-height:1.2;margin-bottom:12px;">Prices and refunds</h1>
 <p style="font-size:19px;margin:0;">SMART DADDY (SMC-PRIVATE) LIMITED makes <a href="apps.html" style="color:#2E6BE6;font-weight:700;">apps for families, and quiet games</a>. This page says
-what they cost, how to cancel and how to get your money back.</p>
+what they cost, how to cancel and how to get your money back. <a href="products/asanpos" style="color:#2E6BE6;font-weight:700;">AsanPOS</a>, for shops, is free, and its paid Cloud add-on is sold by Microsoft.</p>
 <h2 id="android" style="font-size:25px;margin:40px 0 10px;scroll-margin-top:90px;">Android</h2>
 <p>What you buy for Android, you buy from us on this website. Nothing is on sale here yet. This will be the first:</p>
 <div class="card" style="padding:22px 24px;"><h3 style="font-size:20px;margin-bottom:6px;">FamilyGuard Plus</h3>

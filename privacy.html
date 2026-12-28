@@ -23,6 +23,8 @@
 <style>
   * { box-sizing: border-box; }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  html { scroll-padding-top: 90px; }
+  .nav-desktop a { white-space:nowrap; }
   body { margin: 0; overflow-wrap: break-word; }
   .skip { position: absolute; left: -9999px; }
   .skip:focus { left: 16px; top: 12px; z-index: 60; background: #fff; color: #2E6BE6; padding: 10px 16px; border-radius: 10px; font-weight: 700; }
@@ -37,7 +39,7 @@
     .reveal,.js .reveal,.reveal.in { opacity:1!important; animation:none!important }
   }
   .nav-burger { display:none; background:none; border:0; cursor:pointer; padding:6px; color:#16233F; line-height:0; }
-  #navMobile { display:none; background:#FCFAF6; border-top:1px solid #EFE8DC; padding:6px 24px 18px; }
+  #navMobile { display:none; max-height:calc(100vh - 76px); max-height:calc(100dvh - 76px); overflow-y:auto; background:#FCFAF6; border-top:1px solid #EFE8DC; padding:6px 24px 18px; }
   #navMobile a { display:block; padding:13px 2px; font-weight:700; font-size:16px; color:#3D485E; border-bottom:1px solid #EFE8DC; }
   #navMobile a.m-cta { border:0; text-align:center; margin-top:14px; background:#FF7A59; color:#fff;
     font-family:Fredoka,sans-serif; font-weight:600; border-radius:14px; }
@@ -67,8 +69,8 @@
 <span style="color:#16233F;font-weight:400;">SMART</span> <span style="color:#2E6BE6;font-weight:700;">DADDY</span></span>
 <span style="display:block;font-size:9px;letter-spacing:.18em;color:#646D80;font-weight:700;margin-top:3px;">(SMC-PRIVATE) LIMITED</span>
 </span></a>
-<div class="nav-desktop" style="display:flex;align-items:center;gap:28px;">
-<div style="display:flex;gap:26px;font-weight:700;font-size:15px;"><a href="index.html" style="color:#3D485E;">Home</a><a href="apps.html" style="color:#3D485E;">Apps</a><a href="products/" style="color:#3D485E;">Products</a><a href="custom-development.html" style="color:#3D485E;">Custom development</a><a href="about.html" style="color:#3D485E;">About</a><a href="contact.html" style="color:#3D485E;">Contact</a></div>
+<div class="nav-desktop" style="display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px 28px;min-width:0;">
+<div style="display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:700;font-size:15px;"><a href="index.html" style="color:#3D485E;">Home</a><a href="apps.html" style="color:#3D485E;">Apps</a><a href="products/" style="color:#3D485E;">Products</a><a href="custom-development.html" style="color:#3D485E;">Custom development</a><a href="about.html" style="color:#3D485E;">About</a><a href="contact.html" style="color:#3D485E;">Contact</a></div>
 <a href="apps.html" style="background:#FF7A59;color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:15px;padding:11px 20px;border-radius:14px;">See the apps</a>
 </div>
 <button class="nav-burger" onclick="this.setAttribute('aria-expanded',document.getElementById('navMobile').classList.toggle('open'))" aria-expanded="false" aria-controls="navMobile" aria-label="Menu">
@@ -84,30 +86,37 @@
 <p style="font-size:14px;color:#5A6376;">Last updated 28 December 2026</p>
 
 <div class="card"><p style="margin:0;"><strong>The short version.</strong> This website sets no
-cookies and contains no analytics. Our apps show no advertising and contain no third-party tracking.
-All but one collect no personal information. The exception is FamilyGuard, which exists to share
+cookies and contains no analytics. Our apps for families and our games show no advertising and contain no third-party tracking.
+All of them but one collect no personal information. The exception is FamilyGuard, which exists to share
 your location with people you choose; it has
-<a href="familyguard/privacy" style="color:#2E6BE6;font-weight:700;">its own privacy policy</a>.</p></div>
+<a href="familyguard/privacy" style="color:#2E6BE6;font-weight:700;">its own privacy policy</a>. AsanPOS, our software for shops, has
+<a href="https://www.asanpos.pk/privacy" style="color:#2E6BE6;font-weight:700;">its own</a> too.</p></div>
 <h2 style="font-size:24px;margin:34px 0 10px;">This website</h2>
 <p>smart-daddy.com is a set of static pages hosted on GitHub Pages. We set no cookies and run no
 analytics. GitHub records standard server logs, including IP addresses, as described in their own
 privacy statement. Web fonts are served by Google Fonts.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Our apps</h2>
-<p>Each app has its own privacy policy. For every app except FamilyGuard they say the same thing:
+<p>Each app has its own privacy policy. For all our family apps and games except FamilyGuard they say the same thing:
 no accounts, no personal data, no advertising, no third-party tracking. Progress stays on your
 device, or in your own iCloud account if you turn sync on.</p>
 <p>FamilyGuard keeps your name and location on our servers so that the people you share with can
 see them. What it keeps, and for how long, is in the
 <a href="familyguard/privacy" style="color:#2E6BE6;font-weight:700;">FamilyGuard privacy policy</a>.</p>
 <p>Read them at each app's own site, linked in the footer below.</p>
+<h2 style="font-size:24px;margin:34px 0 10px;">AsanPOS</h2>
+<p>AsanPOS keeps a shop's records on the shop's own PC. With AsanPOS Cloud, an optional paid subscription, we also keep them on our
+servers. Its website, asanpos.pk, uses analytics if you agree to it. All of it is in the
+<a href="https://www.asanpos.pk/privacy" style="color:#2E6BE6;font-weight:700;">AsanPOS privacy policy</a>.</p>
+<h2 style="font-size:24px;margin:34px 0 10px;">When you write to us</h2>
+<p>If you write to us for help or about a project, we use your address and what you tell us to answer you and to do the work you ask for.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Purchases</h2>
 <p>On iPhone, iPad and Mac, Apple handles purchases. Nothing is on sale for Android yet. When it is, our payment partner will take
 the payment and send the receipt to the email address you give it. We will use that address only to find your purchase, for help or a
 refund. We never see your card or your other payment details. FamilyGuard keeps
-a record of which subscription belongs to whom, so that Plus covers your groups; no other app
-keeps purchase records of its own.</p>
+a record of which subscription belongs to whom, so that Plus covers your groups; no other
+family app or game keeps purchase records of its own. AsanPOS Cloud is bought from Microsoft.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Children</h2>
-<p>Our apps are safe for children: nothing to sign up for, no chat, no user-generated content, no
+<p>Our learning app and our games are safe for children: nothing to sign up for, no chat, no user-generated content, no
 advertising, and no external links inside gameplay.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Contact</h2>
 <p><a href="mailto:support@smart-daddy.com" style="color:#2E6BE6;font-weight:700;">support@smart-daddy.com</a></p>

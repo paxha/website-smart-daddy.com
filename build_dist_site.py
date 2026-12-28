@@ -33,6 +33,8 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
 STYLE = f"""
   * {{ box-sizing: border-box; }}
   @media (prefers-reduced-motion: no-preference) {{ html {{ scroll-behavior: smooth; }} }}
+  html {{ scroll-padding-top: 90px; }}
+  .nav-desktop a {{ white-space:nowrap; }}
   body {{ margin: 0; overflow-wrap: break-word; }}
   .skip {{ position: absolute; left: -9999px; }}
   .skip:focus {{ left: 16px; top: 12px; z-index: 60; background: #fff; color: {BLUE}; padding: 10px 16px; border-radius: 10px; font-weight: 700; }}
@@ -47,7 +49,7 @@ STYLE = f"""
     .reveal,.js .reveal,.reveal.in {{ opacity:1!important; animation:none!important }}
   }}
   .nav-burger {{ display:none; background:none; border:0; cursor:pointer; padding:6px; color:{INK}; line-height:0; }}
-  #navMobile {{ display:none; background:{CREAM}; border-top:1px solid {LINE}; padding:6px 24px 18px; }}
+  #navMobile {{ display:none; max-height:calc(100vh - 76px); max-height:calc(100dvh - 76px); overflow-y:auto; background:{CREAM}; border-top:1px solid {LINE}; padding:6px 24px 18px; }}
   #navMobile a {{ display:block; padding:13px 2px; font-weight:700; font-size:16px; color:#3D485E; border-bottom:1px solid {LINE}; }}
   #navMobile a.m-cta {{ border:0; text-align:center; margin-top:14px; background:{CORAL}; color:#fff;
     font-family:Fredoka,sans-serif; font-weight:600; border-radius:14px; }}
@@ -133,8 +135,8 @@ def header(current):
 <span style="color:{INK};font-weight:400;">SMART</span> <span style="color:{BLUE};font-weight:700;">DADDY</span></span>
 <span style="display:block;font-size:9px;letter-spacing:.18em;color:#646D80;font-weight:700;margin-top:3px;">(SMC-PRIVATE) LIMITED</span>
 </span></a>
-<div class="nav-desktop" style="display:flex;align-items:center;gap:28px;">
-<div style="display:flex;gap:26px;font-weight:700;font-size:15px;">{desktop}</div>
+<div class="nav-desktop" style="display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px 28px;min-width:0;">
+<div style="display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:700;font-size:15px;">{desktop}</div>
 <a href="apps.html" style="background:{CORAL};color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:15px;padding:11px 20px;border-radius:14px;">See the apps</a>
 </div>
 <button class="nav-burger" onclick="this.setAttribute('aria-expanded',document.getElementById('navMobile').classList.toggle('open'))" aria-expanded="false" aria-controls="navMobile" aria-label="Menu">
@@ -332,7 +334,7 @@ def page_products():
     rows = "".join(f"""<div class="reveal" style="display:flex;gap:36px 44px;align-items:center;flex-wrap:wrap;">
 <div style="flex:1 1 min(20rem,100%);min-width:0;">
 <div style="display:flex;gap:16px;align-items:center;margin-bottom:14px;">{mark(p, 64, 21)}<h2 style="font-size:30px;">{p['name']}</h2></div>
-<p style="font-size:17px;margin:0 0 22px;">{p['tagline']} It works without internet, and connects big retailers to FBR.</p>
+<p style="font-size:17px;margin:0 0 22px;">{p['tagline']} It works without internet, and connects Tier-1 retailers to FBR.</p>
 <div style="display:flex;gap:14px;flex-wrap:wrap;">{button(p['site'], "What it does", p['color'])}
 {quiet_button(p['url'], "Go to " + p['domain'] + " &rarr;", True)}</div></div>
 <a href="{p['url']}" target="_blank" rel="noopener" style="flex:1.3 1 min(20rem,100%);min-width:0;">{shot(p['shot'], p['shot_alt'])}</a></div>""" for p in BUSINESS)
@@ -394,7 +396,7 @@ def page_asanpos():
 <p>Tier-1 retailers have to report their sales to FBR. AsanPOS does it from the till, at no cost. You need FBR's IMS component on the PC
 and a POS ID from FBR. <a href="{p['url']}/fbr" target="_blank" rel="noopener" {link}>How it works &rarr;</a></p>
 <h2 style="font-size:24px;margin:34px 0 10px;">More than one counter</h2>
-<p>AsanPOS is free on every PC. To keep several counters in step with each other there is AsanPOS Cloud, an optional add-on inside the app.</p>
+<p>AsanPOS is free on every PC. To keep several counters in step with each other there is AsanPOS Cloud, an optional paid add-on inside the app.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Help, privacy and terms</h2>
 <p>AsanPOS has its own site, with its own <a href="{p['url']}/support" target="_blank" rel="noopener" {link}>support</a>,
 <a href="{p['url']}/privacy" target="_blank" rel="noopener" {link}>privacy policy</a> and
@@ -408,7 +410,7 @@ PROJECT_MAIL = ("mailto:support@smart-daddy.com?subject=A%20project%20for%20SMAR
 WE_BUILD = [
  ("Websites", "A site for your company or shop, that reads well on a phone and that people can find on Google."),
  ("Software for your work", "Billing, stock, orders, staff, records: made around the way you already work."),
- ("Mobile apps", "Apps for iPhone, iPad and Android, from the first drawing to the store."),
+ ("Mobile apps", "Apps for iPhone, iPad and Android, from the first drawing to the finished app."),
  ("Apps with generative AI", "An assistant that answers from your own documents, an app that writes, sums up or translates, or one that reads forms and pictures."),
  ("AI in what you already have", "Your website or software stays, and gets the one thing AI can take off your hands."),
  ("Something else", "If it runs on a phone, a computer or the web, ask us. If we are not the right people for it, we will say so."),
@@ -524,32 +526,39 @@ def page_legal(kind):
         title, h1 = "Privacy — SMART DADDY", "Privacy Policy"
         body = f"""
 <div class="card"><p style="margin:0;"><strong>The short version.</strong> This website sets no
-cookies and contains no analytics. Our apps show no advertising and contain no third-party tracking.
-All but one collect no personal information. The exception is FamilyGuard, which exists to share
+cookies and contains no analytics. Our apps for families and our games show no advertising and contain no third-party tracking.
+All of them but one collect no personal information. The exception is FamilyGuard, which exists to share
 your location with people you choose; it has
-<a href="familyguard/privacy" style="color:{BLUE};font-weight:700;">its own privacy policy</a>.</p></div>
+<a href="familyguard/privacy" style="color:{BLUE};font-weight:700;">its own privacy policy</a>. AsanPOS, our software for shops, has
+<a href="https://www.asanpos.pk/privacy" style="color:{BLUE};font-weight:700;">its own</a> too.</p></div>
 <h2 style="font-size:24px;margin:34px 0 10px;">This website</h2>
 <p>smart-daddy.com is a set of static pages hosted on GitHub Pages. We set no cookies and run no
 analytics. GitHub records standard server logs, including IP addresses, as described in their own
 privacy statement. Web fonts are served by Google Fonts.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Our apps</h2>
-<p>Each app has its own privacy policy. For every app except FamilyGuard they say the same thing:
+<p>Each app has its own privacy policy. For all our family apps and games except FamilyGuard they say the same thing:
 no accounts, no personal data, no advertising, no third-party tracking. Progress stays on your
 device, or in your own iCloud account if you turn sync on.</p>
 <p>FamilyGuard keeps your name and location on our servers so that the people you share with can
 see them. What it keeps, and for how long, is in the
 <a href="familyguard/privacy" style="color:{BLUE};font-weight:700;">FamilyGuard privacy policy</a>.</p>
 <p>Read them at each app's own site, linked in the footer below.</p>
+<h2 style="font-size:24px;margin:34px 0 10px;">AsanPOS</h2>
+<p>AsanPOS keeps a shop's records on the shop's own PC. With AsanPOS Cloud, an optional paid subscription, we also keep them on our
+servers. Its website, asanpos.pk, uses analytics if you agree to it. All of it is in the
+<a href="https://www.asanpos.pk/privacy" style="color:{BLUE};font-weight:700;">AsanPOS privacy policy</a>.</p>
+<h2 style="font-size:24px;margin:34px 0 10px;">When you write to us</h2>
+<p>If you write to us for help or about a project, we use your address and what you tell us to answer you and to do the work you ask for.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Purchases</h2>
 <p>On iPhone, iPad and Mac, Apple handles purchases. {on_sale(f"""For Android, {FREEMIUS} sells our subscriptions: it takes
 the payment and sends the receipt to the email address you give it. It shows us your name, email address and country with the purchase. We use them only
 to find your purchase, for help or a refund.""", """Nothing is on sale for Android yet. When it is, our payment partner will take
 the payment and send the receipt to the email address you give it. We will use that address only to find your purchase, for help or a
 refund.""")} We never see your card or your other payment details. FamilyGuard keeps
-a record of which subscription belongs to whom, so that Plus covers your groups; no other app
-keeps purchase records of its own.</p>
+a record of which subscription belongs to whom, so that Plus covers your groups; no other
+family app or game keeps purchase records of its own. AsanPOS Cloud is bought from Microsoft.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Children</h2>
-<p>Our apps are safe for children: nothing to sign up for, no chat, no user-generated content, no
+<p>Our learning app and our games are safe for children: nothing to sign up for, no chat, no user-generated content, no
 advertising, and no external links inside gameplay.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Contact</h2>
 <p><a href="mailto:support@smart-daddy.com" style="color:{BLUE};font-weight:700;">support@smart-daddy.com</a></p>"""
@@ -564,12 +573,14 @@ warranty that it is complete or error-free.</p>
 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" style="color:{BLUE};font-weight:700;">Licensed
 Application End User License Agreement</a>. Each app's terms are linked from its own site.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Subscriptions</h2>
-<p>Paid apps offer a monthly plan and a yearly plan, and most also a one-off lifetime purchase.
+<p>Paid family apps and games offer a monthly plan and a yearly plan, and most also a one-off lifetime purchase.
 On iPhone, iPad and Mac, subscriptions renew automatically unless cancelled at least 24 hours before the period ends, and
 are managed in <strong>Settings &rarr; your name &rarr; Subscriptions</strong>. Refunds are handled
 by Apple at <a href="https://reportaproblem.apple.com" style="color:{BLUE};font-weight:700;">reportaproblem.apple.com</a>.</p>
 <p>{on_sale("A subscription for Android is sold by our partner Freemius, Inc. and renews until you cancel. For anything you buy for Android,", "A subscription you buy from us on this website, for Android, renews until you cancel. For anything you buy here,")} you get all of your money back if you ask
 within 14 days of buying. See <a href="pricing.html#refunds" style="color:{BLUE};font-weight:700;">prices and refunds</a>.</p>
+<p>AsanPOS Cloud is bought from Microsoft and has <a href="https://www.asanpos.pk/terms" style="color:{BLUE};font-weight:700;">its own terms</a>.
+Work we do to order is agreed with each customer in writing.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Trade marks</h2>
 <p>SMART DADDY and the app names on this site are trade marks of SMART DADDY (SMC-PRIVATE) LIMITED.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Contact</h2>
@@ -593,7 +604,7 @@ def page_pricing():
 <section><div style="max-width:760px;margin:0 auto;padding:56px 24px 64px;font-size:17px;overflow-wrap:break-word;">
 <h1 style="font-size:38px;line-height:1.2;margin-bottom:12px;">Prices and refunds</h1>
 <p style="font-size:19px;margin:0;">SMART DADDY (SMC-PRIVATE) LIMITED makes {link("apps.html", "apps for families, and quiet games")}. This page says
-what they cost, how to cancel and how to get your money back.</p>
+what they cost, how to cancel and how to get your money back. {link("products/asanpos", "AsanPOS")}, for shops, is free, and its paid Cloud add-on is sold by Microsoft.</p>
 {h2("Android", "android")}
 {on_sale("<p>For Android you buy in the app. Our partner Freemius, Inc. sells it to you and takes the payment. On sale now:</p>",
  "<p>What you buy for Android, you buy from us on this website. Nothing is on sale here yet. This will be the first:</p>")}
