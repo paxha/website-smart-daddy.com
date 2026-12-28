@@ -99,5 +99,19 @@
    "appstore": "https://apps.apple.com/app/id6806566437",
    "glyph": "jigsaw"
   }
+ ],
+ "business": [
+  {
+   "name": "AsanPOS",
+   "site": "products/asanpos",
+   "url": "https://www.asanpos.pk",
+   "domain": "asanpos.pk",
+   "store": "https://apps.microsoft.com/detail/9PMV9J2MVJKH",
+   "tagline": "A free point of sale for shops in Pakistan: billing, udhaar ledgers, stock and reports on a Windows PC.",
+   "color": "#0F6CBD",
+   "icon": "img/asanpos.svg",
+   "shot": "img/asanpos-dashboard.webp",
+   "shot_alt": "The AsanPOS dashboard on a Windows PC, with sales, stock and payments"
+  }
  ]
 }

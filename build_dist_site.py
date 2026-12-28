@@ -19,6 +19,7 @@ INK, INK_SOFT, CREAM, LINE = "#16233F", "#5A6376", "#FCFAF6", "#EFE8DC"
 BLUE, CORAL = "#2E6BE6", "#FF7A59"
 APPS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "apps.json")))
 ALL = APPS["family"] + APPS["learning"] + APPS["games"]
+BUSINESS = APPS["business"]  # Software for shops and companies: on the products page, not among the family apps
 # The company's hat, from its logo
 HAT = "m24,1c0-.552-.448-1-1-1s-.997.445-.999.996h0s-.009,2.069-.009,3.604c0,1.473-.145,2.85-.407,4.155C17.034,5.162,10.153.413,7.966,2.601c-.979.979-.979,2.305-.978,3.274,0,.346,0,.925-.069,1.044-.136.086-.702.082-1.041.081-.96-.004-2.276-.015-3.258.967-1.649,1.649.639,5.965,3.401,9.939,3.306-.264,6.002-1.473,8.206-3.677.966-.966,1.754-2.051,2.344-3.227.247-.493.849-.693,1.342-.446.494.248.693.849.445,1.342-.686,1.367-1.6,2.627-2.717,3.744-2.254,2.254-5.039,3.62-8.292,4.107.477.64.951,1.257,1.407,1.835-1.306.262-2.684.407-4.157.407-1.535,0-3.604.009-3.604.009h0c-.55.003-.996.449-.996,1s.448,1,1,1c.002,0,.003,0,.004,0h0s2.064-.008,3.596-.008c5.635,0,10.326-1.833,13.942-5.449s5.449-8.307,5.449-13.942c0-1.531.009-3.595.009-3.596h0s0-.003,0-.004Z"
 TEXT_COLOR = lambda a: a.get("text", a["color"])
@@ -50,7 +51,7 @@ STYLE = f"""
   #navMobile a {{ display:block; padding:13px 2px; font-weight:700; font-size:16px; color:#3D485E; border-bottom:1px solid {LINE}; }}
   #navMobile a.m-cta {{ border:0; text-align:center; margin-top:14px; background:{CORAL}; color:#fff;
     font-family:Fredoka,sans-serif; font-weight:600; border-radius:14px; }}
-  @media (max-width:820px) {{
+  @media (max-width:980px) {{
     .nav-desktop {{ display:none !important; }}
     .nav-burger {{ display:inline-flex !important; }}
     #navMobile.open {{ display:block; }}
@@ -113,8 +114,8 @@ def head(title, desc, extra=""):
 
 
 def header(current):
-    links = [("index.html", "Home"), ("apps.html", "Apps"),
-             ("about.html", "About"), ("contact.html", "Contact")]
+    links = [("index.html", "Home"), ("apps.html", "Apps"), ("products/", "Products"),
+             ("custom-development.html", "Custom development"), ("about.html", "About"), ("contact.html", "Contact")]
     desktop = "".join(
         f'<a href="{h}"{" aria-current=page" if h == current else ""} style="color:{BLUE if h == current else "#3D485E"};">{t}</a>'
         for h, t in links)
@@ -148,10 +149,13 @@ def header(current):
 
 def footer():
     cols = []
-    for title, items in (("Family safety", APPS["family"]), ("Learning", APPS["learning"]), ("Games", APPS["games"])):
+    for title, items in (("Family safety", APPS["family"]), ("Learning", APPS["learning"]), ("Games", APPS["games"]), ("For business", BUSINESS)):
         links = "".join(
             f'<a href="{SITE(a)}" style="display:block;color:{INK_SOFT};'
             f'font-size:14px;padding:3px 0;">{a["name"]}</a>' for a in items)
+        if items is BUSINESS:
+            links += (f'<a href="custom-development.html" style="display:block;color:{INK_SOFT};'
+                      f'font-size:14px;padding:3px 0;">Custom development</a>')
         cols.append(f'<div><div style="font-family:Fredoka,sans-serif;font-weight:600;'
                     f'color:{INK};margin-bottom:8px;">{title}</div>{links}</div>')
     return f"""</main>
@@ -204,6 +208,26 @@ def app_card(a):
 </div></div>"""
 
 
+def business_card(p):
+    return f"""<div class="card reveal" style="display:flex;flex-direction:column;gap:14px;">
+{mark(p, 64, 21)}
+<div><h3 style="font-size:20px;margin-bottom:6px;">{p['name']}</h3>
+<p style="margin:0;font-size:15px;">{p['tagline']}</p></div>
+<div style="display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;margin-top:auto;padding-top:6px;">
+<a href="{p['site']}" style="color:{p['color']};font-weight:700;font-size:14px;">What it does &rarr;</a>
+<a href="{p['url']}" target="_blank" rel="noopener" style="color:{p['color']};font-weight:700;font-size:14px;">{p['domain']} &rarr;</a>
+</div></div>"""
+
+
+def custom_card():
+    return f"""<div class="card reveal" style="display:flex;flex-direction:column;gap:14px;">
+<svg width="64" height="64" viewBox="0 0 100 100" aria-hidden="true" style="flex:none;"><rect width="100" height="100" rx="21" fill="{BLUE}"/>
+<path d="M38 32 20 50l18 18M62 32l18 18-18 18M55 26 45 74" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><h3 style="font-size:20px;margin-bottom:6px;">Custom development</h3>
+<p style="margin:0;font-size:15px;">Your own website, software or app, made for you. Also with generative AI inside.</p></div>
+<div style="margin-top:auto;padding-top:6px;"><a href="custom-development.html" style="color:{BLUE};font-weight:700;font-size:14px;">What we can build &rarr;</a></div></div>"""
+
+
 def section(title, kicker, body, bg=""):
     return f"""<section style="{bg}"><div style="max-width:1180px;margin:0 auto;padding:72px 24px;">
 <div class="reveal" style="text-align:center;max-width:720px;margin:0 auto 40px;">
@@ -250,7 +274,8 @@ children a place to learn, and relax with a good puzzle. No advertising in any o
 {section("Family safety", "For parents", cards("family"), "background:#fff;")}
 {section("Learning", "For children", learning)}
 {section("Puzzle games", "For everyone", cards("games"), "background:#fff;")}
-{section("What we promise", "The standard", f'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));">{promise}</div>')}
+{section("Software for business", "For shops and companies", '<div class="grid">' + "".join(business_card(p) for p in BUSINESS) + custom_card() + "</div>")}
+{section("What we promise", "In every family app", f'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));">{promise}</div>', "background:#fff;")}
 """ + footer()
 
 
@@ -285,6 +310,148 @@ def page_apps():
 """ + footer()
 
 
+def button(href, text, color=BLUE, out=False):
+    away = ' target="_blank" rel="noopener"' if out else ""
+    return (f'<a href="{href}"{away} style="display:inline-block;background:{color};color:#fff;font-family:Fredoka,sans-serif;'
+            f'font-weight:600;font-size:17px;padding:15px 30px;border-radius:16px;">{text}</a>')
+
+
+def quiet_button(href, text, out=False):
+    away = ' target="_blank" rel="noopener"' if out else ""
+    return (f'<a href="{href}"{away} style="display:inline-block;border:1px solid {LINE};background:#fff;color:{INK};'
+            f'font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;padding:15px 30px;border-radius:16px;">{text}</a>')
+
+
+def tiles_of(items):
+    return '<div class="grid">' + "".join(
+        f'<div class="card reveal"><h3 style="font-size:18px;margin-bottom:8px;">{t}</h3>'
+        f'<p style="margin:0;font-size:15px;">{d}</p></div>' for t, d in items) + "</div>"
+
+
+def page_products():
+    rows = "".join(f"""<div class="reveal" style="display:flex;gap:36px 44px;align-items:center;flex-wrap:wrap;">
+<div style="flex:1 1 min(20rem,100%);min-width:0;">
+<div style="display:flex;gap:16px;align-items:center;margin-bottom:14px;">{mark(p, 64, 21)}<h2 style="font-size:30px;">{p['name']}</h2></div>
+<p style="font-size:17px;margin:0 0 22px;">{p['tagline']} It works without internet, and connects big retailers to FBR.</p>
+<div style="display:flex;gap:14px;flex-wrap:wrap;">{button(p['site'], "What it does", p['color'])}
+{quiet_button(p['url'], "Go to " + p['domain'] + " &rarr;", True)}</div></div>
+<a href="{p['url']}" target="_blank" rel="noopener" style="flex:1.3 1 min(20rem,100%);min-width:0;">{shot(p['shot'], p['shot_alt'])}</a></div>""" for p in BUSINESS)
+    return head("Products for business — SMART DADDY", "Software SMART DADDY makes for shops and companies, such as AsanPOS, a free point of sale for Windows.",
+                '<base href="/">\n') + header("products/") + f"""
+<section><div style="max-width:1180px;margin:0 auto;padding:72px 24px 56px;text-align:center;">
+<div class="reveal"><h1 style="font-size:40px;line-height:1.15;margin-bottom:14px;">Products for business</h1>
+<p style="font-size:18px;max-width:56ch;margin:0 auto;">Software we make for shops and companies. Looking for something for your family?
+<a href="apps.html" style="color:{BLUE};font-weight:700;">See our apps</a>.</p></div>
+</div></section>
+<section style="background:#fff;"><div style="max-width:1180px;margin:0 auto;padding:64px 24px;">{rows}</div></section>
+{custom_call("Need something of your own?", "We also build websites, software and apps to order.")}
+""" + footer()
+
+
+def shot(src, alt, lazy=""):
+    return (f'<img src="{src}" alt="{alt}" width="1440" height="765"{lazy} style="display:block;width:100%;height:auto;'
+            f'border-radius:14px;border:1px solid {LINE};box-shadow:0 20px 40px -28px rgba(22,35,63,.3);">')
+
+
+def custom_call(title, text):
+    return f"""<section><div style="max-width:760px;margin:0 auto;padding:72px 24px;text-align:center;"><div class="reveal">
+<h2 style="font-size:30px;margin-bottom:12px;">{title}</h2>
+<p style="font-size:18px;margin:0 0 24px;">{text}</p>
+{button("custom-development.html", "Custom development")}</div></div></section>"""
+
+
+# What asanpos.pk says about it. Change it there first.
+ASANPOS_FEATURES = [
+ ("Fast billing", "Scan a barcode or type a few letters. Discounts on a line or the whole bill."),
+ ("Udhaar ledgers", "What every customer owes and what you owe suppliers. Print a statement or send it on WhatsApp."),
+ ("Stock", "Products with sizes and units, alerts when something runs low, and a history of every movement."),
+ ("Purchase orders", "Order from a supplier, receive the goods into stock, and keep the bill in step."),
+ ("Reports", "Sales, stock and finance for any dates, by product, brand, customer or payment method."),
+ ("Works without internet", "Everything is saved on the shop's own PC first, so load-shedding or a dead line doesn't stop a sale."),
+]
+
+
+def page_asanpos():
+    p = BUSINESS[0]
+    link = f'style="color:{p["color"]};font-weight:700;"'
+    return head("AsanPOS: free point of sale for Windows — SMART DADDY", "AsanPOS is SMART DADDY's free point of sale for shops in Pakistan: billing, udhaar ledgers, stock and reports, with or without internet.",
+                '<base href="/">\n') + header("products/") + f"""
+<section><div style="max-width:1180px;margin:0 auto;padding:40px 24px 64px;">
+<p style="margin:0 0 28px;"><a href="products/" style="color:{BLUE};font-weight:700;">&larr; Products</a></p>
+<div class="reveal" style="text-align:center;">
+<div style="display:flex;justify-content:center;margin-bottom:18px;">{mark(p, 88, 21)}</div>
+<h1 style="font-size:40px;line-height:1.15;margin-bottom:14px;">AsanPOS</h1>
+<p style="font-size:19px;max-width:52ch;margin:0 auto 28px;">{p['tagline']}</p>
+<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+{button(p['url'], "Go to " + p['domain'] + " &rarr;", p['color'], True)}
+{quiet_button(p['store'], "Get it from Microsoft Store", True)}</div>
+<p style="font-size:15px;margin:16px 0 0;">For Windows 10 and 11. No account and no time limit.</p></div>
+<div class="reveal" style="max-width:980px;margin:44px auto 0;"><a href="{p['url']}" target="_blank" rel="noopener">{shot(p['shot'], p['shot_alt'])}</a></div>
+</div></section>
+{section("What it does", "For kiryana stores, general stores and wholesalers", tiles_of(ASANPOS_FEATURES), "background:#fff;")}
+<section><div style="max-width:760px;margin:0 auto;padding:72px 24px;"><div class="reveal">
+<h2 style="font-size:24px;margin-bottom:10px;">FBR integration</h2>
+<p>Tier-1 retailers have to report their sales to FBR. AsanPOS does it from the till, at no cost. You need FBR's IMS component on the PC
+and a POS ID from FBR. <a href="{p['url']}/fbr" target="_blank" rel="noopener" {link}>How it works &rarr;</a></p>
+<h2 style="font-size:24px;margin:34px 0 10px;">More than one counter</h2>
+<p>AsanPOS is free on every PC. To keep several counters in step with each other there is AsanPOS Cloud, an optional add-on inside the app.</p>
+<h2 style="font-size:24px;margin:34px 0 10px;">Help, privacy and terms</h2>
+<p>AsanPOS has its own site, with its own <a href="{p['url']}/support" target="_blank" rel="noopener" {link}>support</a>,
+<a href="{p['url']}/privacy" target="_blank" rel="noopener" {link}>privacy policy</a> and
+<a href="{p['url']}/terms" target="_blank" rel="noopener" {link}>terms</a>.</p>
+</div></div></section>
+""" + footer()
+
+
+PROJECT_MAIL = ("mailto:support@smart-daddy.com?subject=A%20project%20for%20SMART%20DADDY"
+                "&amp;body=What%20I%20need%3A%0A%0AWho%20will%20use%20it%3A%0A%0AWhen%20I%20need%20it%3A%0A%0AMy%20budget%2C%20if%20I%20have%20one%3A%0A")
+WE_BUILD = [
+ ("Websites", "A site for your company or shop, that reads well on a phone and that people can find on Google."),
+ ("Software for your work", "Billing, stock, orders, staff, records: made around the way you already work."),
+ ("Mobile apps", "Apps for iPhone, iPad and Android, from the first drawing to the store."),
+ ("Apps with generative AI", "An assistant that answers from your own documents, an app that writes, sums up or translates, or one that reads forms and pictures."),
+ ("AI in what you already have", "Your website or software stays, and gets the one thing AI can take off your hands."),
+ ("Something else", "If it runs on a phone, a computer or the web, ask us. If we are not the right people for it, we will say so."),
+]
+HOW_WE_WORK = [
+ ("Tell us what you need", "In your own words, in English or Urdu. No technical terms needed."),
+ ("Get a plan and a price", "In writing, before any work begins, so that you know what you get, when, and what it costs."),
+ ("See it grow", "You try it while we build it, and say what should change."),
+ ("Start using it", "We put it live with you, and agree with you how it is looked after from then on."),
+]
+
+
+def page_custom():
+    steps = "".join(f"""<li class="reveal" style="display:flex;gap:18px;align-items:flex-start;padding:16px 0;">
+<span aria-hidden="true" style="flex:none;width:40px;height:40px;border-radius:50%;background:{BLUE};color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;display:flex;align-items:center;justify-content:center;">{i}</span>
+<div style="min-width:0;"><h3 style="font-size:20px;margin:5px 0 4px;">{t}</h3><p style="margin:0;font-size:16px;">{d}</p></div></li>"""
+                    for i, (t, d) in enumerate(HOW_WE_WORK, 1))
+    link = f'style="color:{BLUE};font-weight:700;"'
+    return head("Custom development — SMART DADDY", "SMART DADDY builds websites, software, mobile apps and apps with generative AI to order. Tell us what you need.") + header("custom-development.html") + f"""
+<section><div style="max-width:1180px;margin:0 auto;padding:80px 24px 64px;text-align:center;"><div class="reveal">
+<h1 style="font-size:44px;line-height:1.12;max-width:20ch;margin:0 auto 18px;">We build it for you.</h1>
+<p style="font-size:19px;max-width:54ch;margin:0 auto 30px;">Your own website, software or app, also with generative AI inside. You tell us what it should do, and we make it.</p>
+{button(PROJECT_MAIL, "Tell us about your project")}
+<p style="font-size:15px;margin:16px 0 0;">Or write to <a href="{PROJECT_MAIL}" {link}>support@smart-daddy.com</a>. A person answers, usually within two working days.</p>
+</div></div></section>
+{section("What we can build", "To order", tiles_of(WE_BUILD), "background:#fff;")}
+<section><div style="max-width:760px;margin:0 auto;padding:72px 24px;">
+<h2 class="reveal" style="font-size:32px;margin-bottom:14px;text-align:center;">How it goes</h2>
+<ol style="list-style:none;margin:0;padding:0;">{steps}</ol></div></section>
+<section style="background:#fff;"><div style="max-width:760px;margin:0 auto;padding:72px 24px;"><div class="reveal">
+<h2 style="font-size:24px;margin-bottom:10px;">Our own work</h2>
+<p>We make and look after our own products too, so you can try what we build before you ask:
+<a href="familyguard/" {link}>FamilyGuard</a>, a family map for iPhone and Android, <a href="products/asanpos" {link}>AsanPOS</a>, a point of sale for Windows,
+and <a href="apps.html" {link}>our other apps</a>.</p>
+<h2 style="font-size:24px;margin:34px 0 10px;">Generative AI, with care</h2>
+<p>AI can be wrong. We agree with you which of your data it may see, which company's AI it uses, and where a person should check its answer.</p>
+<h2 style="font-size:24px;margin:34px 0 10px;">Paying</h2>
+<p>Every project has its own price. You agree it with us in writing and pay us by invoice. Projects aren't sold on this website, and the
+<a href="pricing.html" {link}>prices and refunds</a> there are for our apps only.</p>
+</div></div></section>
+""" + footer()
+
+
 def page_about():
     return head("About — SMART DADDY", "Who SMART DADDY is, and why we build apps for parents and children without advertising.") + header("about.html") + f"""
 <section><div style="max-width:760px;margin:0 auto;padding:72px 24px;">
@@ -305,6 +472,8 @@ have agreed, and you can stop sharing or delete it whenever you like.</p>
 <p>FamilyGuard puts a family on one map, with everyone's agreement. SafeNet and Ad Blocker do the unglamorous work of keeping
 the rest of the web out of the way. Kindergarten teaches letters and numbers without a single advert. Our puzzle games have a
 free part that stays free, and no timers pushing you anywhere.</p>
+<p>For shops we make <a href="products/asanpos" style="color:{BLUE};font-weight:700;">AsanPOS</a>, a free point of sale for Windows. We also
+<a href="custom-development.html" style="color:{BLUE};font-weight:700;">build websites, software and apps to order</a>.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Talk to us</h2>
 <p>A person reads every message sent to
 <a href="mailto:support@smart-daddy.com" style="color:{BLUE};font-weight:700;">support@smart-daddy.com</a>,
@@ -329,6 +498,9 @@ Telling us your device and its system version makes it much quicker to help.</p>
 Subscriptions</strong>, and request refunds at
 <a href="https://reportaproblem.apple.com" style="color:{BLUE};font-weight:700;">reportaproblem.apple.com</a>.
 For Android, see <a href="pricing.html" style="color:{BLUE};font-weight:700;">prices and refunds</a>.</p>
+<h2 style="font-size:19px;margin:24px 0 8px;">A project of your own</h2>
+<p>We build websites, software and apps to order. <a href="custom-development.html" style="color:{BLUE};font-weight:700;">See what we can build</a>,
+or write to us at the same address.</p>
 <h2 style="font-size:19px;margin:24px 0 8px;">Company</h2>
 <p>SMART DADDY (SMC-PRIVATE) LIMITED</p>
 </div></div></div></section>
@@ -1048,7 +1220,7 @@ def address(name):
     """The one address of a page that search engines should keep: the one our own links use."""
     if name.endswith("index.html"):
         return HOST + name[:-len("index.html")]
-    return HOST + (name[:-len(".html")] if name.startswith("familyguard/") else name)
+    return HOST + (name[:-len(".html")] if "/" in name else name)
 
 
 def with_head_tags(name, html):
@@ -1078,7 +1250,8 @@ def sitemap(names):
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     pages = {"index.html": page_index(), "apps.html": page_apps(),
-             "about.html": page_about(), "contact.html": page_contact(),
+             "products/index.html": page_products(), "products/asanpos.html": page_asanpos(),
+             "custom-development.html": page_custom(), "about.html": page_about(), "contact.html": page_contact(),
              "privacy.html": page_legal("privacy"), "terms.html": page_legal("terms"),
              "pricing.html": page_pricing(), "404.html": page_404()}
     pages.update({"familyguard/index.html": page_fg_home(),
