@@ -412,13 +412,13 @@ what they cost, how to cancel and how to get your money back.</p>
 <p>What you buy for Android, you buy from us on this website. Nothing is on sale here yet. This will be the first:</p>
 <div class="card" style="padding:22px 24px;"><h3 style="font-size:20px;margin-bottom:6px;">FamilyGuard Plus</h3>
 <p style="margin:0 0 10px;">More people, pings without the wait, and Live, on a family map where everyone agrees first.</p>
-<p style="margin:0;color:{INK};"><strong>$49.99 a year or $6.99 a month</strong> in the United States and most of Europe, and less in many countries, from $14.99 a year.
-{link("familyguard/plus", "All prices and what you get")}</p></div>
+<p style="margin:0;color:{INK};"><strong>$49.99 a year or $6.99 a month</strong>, the same in every country. Tax may be added.
+{link("familyguard/plus", "What you get")}</p></div>
 <p>When another of our apps comes to Android, its price is shown here before you can buy it.</p>
 {h2("iPhone, iPad and Mac", "apple")}
 <p>There you buy in the app, from Apple. The App Store shows the price for your country before you pay.</p>
 {h2("Paying", "paying")}
-<p>For Android, our payment partner takes the payment and sends you the receipt. You see the price for your country and any tax before you
+<p>For Android, our payment partner takes the payment and sends you the receipt. You see any tax before you
 pay. We never see your card.</p>
 {h2("Renewing and cancelling", "cancel")}
 <p>A subscription renews by itself every year or every month, until you cancel. You can cancel at any time, and you keep what you
@@ -635,6 +635,36 @@ Nothing is shared until you say yes in the app.</p>
 """ + footer()
 
 
+def page_fg_plus_done():
+    """Where Freemius sends a buyer after paying for Plus on Android, when the app didn't open by itself.
+    The address carries Freemius's signed proof of the purchase: it goes only to the app, unchanged."""
+    return head("Payment received \u2014 FamilyGuard", "Go back to FamilyGuard to start Plus.",
+                '<base href="/">\n<meta name="robots" content="noindex">\n<meta name="referrer" content="no-referrer">\n') + header("") + f"""
+<section><div style="max-width:560px;margin:0 auto;padding:64px 24px 72px;text-align:center;">
+<div class="card" style="padding:36px 28px;">
+<h1 id="title" style="font-size:32px;margin-bottom:10px;">Go back to FamilyGuard</h1>
+<p id="lead" style="font-size:17px;margin:0 0 26px;">One tap and Plus starts on your phone.</p>
+<a id="open" href="familyguard://plus-done" style="display:block;background:{FG_BLUE};color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;">Open FamilyGuard</a>
+<p style="font-size:14px;margin:22px 0 0;">Didn't work? Your receipt email has a license key. In FamilyGuard, open Plus, tap
+<strong>Restore Plus</strong> and paste the key. Or write to {fg_link("mailto:" + FG_MAIL, FG_MAIL)}.</p>
+</div></div></section>
+<script>
+(function () {{
+  var open = document.getElementById('open');
+  if (!/[?&]signature=/.test(location.search)) {{
+    document.getElementById('title').textContent = 'Nothing to open here';
+    document.getElementById('lead').textContent = 'This page is for the moment after you pay for FamilyGuard Plus.';
+    open.style.display = 'none';
+    return;
+  }}
+  open.href = 'familyguard://plus-done' + location.search;
+  var skip = document.querySelector('.skip'); // Keeps the purchase in the address.
+  if (skip) skip.href = location.pathname + location.search + '#main';
+}})();
+</script>
+""" + footer()
+
+
 def fg_link(href, text):
     return f'<a href="{href}" style="color:{FG_BLUE};font-weight:700;">{text}</a>'
 
@@ -737,26 +767,14 @@ doesn't delete your last location. {fg_link("familyguard/privacy#delete", "How t
 """ + footer()
 
 
-# What Plus will cost when it is bought for Android, in US dollars: where, a year, a month. The App Store's
-# groups of countries (store/plus-prices.json in paxha/FamilyGuard). No monthly plan where it costs under $3:
-# a payment's fixed fee would take a third of it.
-FG_ANDROID_PRICES = [
-    ("United States, Canada, United Kingdom, Australia, most of Europe and the Gulf", "$49.99", "$6.99"),
-    ("Middle prices, such as Mexico, Brazil, T\u00fcrkiye, Malaysia and South Africa", "$29.99", "$3.99"),
-    ("Lower prices, such as Ghana, Kenya, Nepal and Ukraine", "$17.99", None),
-    ("Lowest prices, such as Pakistan, India, Egypt, Indonesia and Vietnam", "$14.99", None),
-]
+# What Plus costs when it is bought for Android, in US dollars, the same in every country: a year, a month.
+FG_ANDROID_PRICE = ("$49.99", "$6.99")
 
 
 def page_fg_plus():
     """Prices and the refund policy for Plus on Android, which a payment service asks a seller to show."""
     h2 = lambda text, anchor: f'<h2 id="{anchor}" style="font-size:25px;margin:40px 0 10px;scroll-margin-top:90px;">{text}</h2>'
-    cell = f"padding:14px 12px;border-top:1px solid {LINE};text-align:left;vertical-align:top;"
-    rows = "".join(
-        f'<tr><th scope="row" style="{cell}color:{INK_SOFT};font-weight:400;">{where}</th>'
-        f'<td style="{cell}color:{INK};font-weight:800;">{year}</td>'
-        f'<td style="{cell}color:{INK};font-weight:800;">{month or "Yearly only"}</td></tr>'
-        for where, year, month in FG_ANDROID_PRICES)
+    year, month = FG_ANDROID_PRICE
     points = "".join(f'<li style="margin:7px 0;">{t}</li>' for t in [
         "Invite more people: up to 50 in a group. Without Plus you can invite 1.",
         "Ping without waiting an hour in between. Without Plus, one answered ping an hour. A fair limit protects everyone's battery: up to 30 pings an hour and 90 a day to one person.",
@@ -770,15 +788,12 @@ def page_fg_plus():
 <p style="font-size:19px;margin:0 0 22px;">FamilyGuard shows your family and friends on one map. Everyone agrees first, and it is free to use.
 Plus is a subscription for people who want more from it.</p>
 <div class="card" style="background:#F4F7FE;border-color:#D9E2F5;padding:18px 22px;"><p style="margin:0;color:{INK};"><strong>Plus for Android isn't on sale yet.</strong>
-These are the prices it will have. On iPhone and iPad you buy Plus in the app, where the App Store shows its price.</p></div>
+This is the price it will have. On iPhone and iPad you buy Plus in the app, where the App Store shows its price.</p></div>
 {h2("What you get", "what")}
 <ul style="margin:0;padding-left:22px;color:{INK_SOFT};">{points}</ul>
 {h2("Prices for Android", "prices")}
-<div class="card" tabindex="0" role="region" aria-label="Prices for Android" style="padding:6px 10px 2px;overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:16px;">
-<thead><tr style="color:{INK};font-family:Fredoka,sans-serif;"><th scope="col" style="padding:12px;text-align:left;font-weight:600;">Where you live</th>
-<th scope="col" style="padding:12px;text-align:left;font-weight:600;">A year</th><th scope="col" style="padding:12px;text-align:left;font-weight:600;">A month</th></tr></thead>
-<tbody>{rows}</tbody></table></div>
-<p style="font-size:15px;">In US dollars. You see the exact price for your country, in its currency where we can, and any tax before you pay.
+<div class="card" style="padding:20px 24px;"><p style="margin:0;color:{INK};font-size:19px;"><strong>{year} a year</strong>, or <strong>{month} a month</strong></p></div>
+<p style="font-size:15px;">In US dollars, the same in every country. You see any tax before you pay.
 Our payment partner handles the payment: we never see your card.</p>
 {h2("Renewing and cancelling", "cancel")}
 <p>Plus renews by itself every year or every month, at the price you agreed to, until you cancel. You can cancel at any time, and you
@@ -1051,6 +1066,7 @@ def main():
                   "familyguard/join.html": page_fg_join(),
                   "familyguard/android/index.html": page_fg_android(),
                   "familyguard/plus.html": page_fg_plus(),
+                  "familyguard/plus-done.html": page_fg_plus_done(),
                   "familyguard/privacy.html": page_fg_privacy(),
                   })
     pages = {name: with_head_tags(name, html) for name, html in pages.items()}
