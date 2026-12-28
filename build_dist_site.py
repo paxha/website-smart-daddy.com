@@ -142,7 +142,7 @@ def header(current):
 </nav>
 <div id="navMobile">{mobile}<a class="m-cta" href="apps.html">See the apps</a></div>
 </header>
-<main id="main" tabindex="-1" style="outline:none;">
+<main id="main" tabindex="-1" style="outline:none;scroll-margin-top:80px;">
 """
 
 
@@ -1029,6 +1029,8 @@ def with_head_tags(name, html):
         tags.append(f'<meta property="og:url" content="{address(name)}">')
         if 'rel="canonical"' not in html:
             tags.append(f'<link rel="canonical" href="{address(name)}">')
+    if name != "404.html":  # with <base href="/"> a bare "#main" would lead to the home page
+        html = html.replace('href="#main"', f'href="/{address(name)[len(HOST):]}#main"')
     if name == "index.html":
         tags.append(f'<script type="application/ld+json">{json.dumps(COMPANY)}</script>')
     return html.replace("</title>\n", "</title>\n" + "\n".join(tags) + "\n", 1)
