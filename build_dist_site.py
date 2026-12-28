@@ -336,7 +336,9 @@ see them. What it keeps, and for how long, is in the
 <a href="familyguard/privacy" style="color:{BLUE};font-weight:700;">FamilyGuard privacy policy</a>.</p>
 <p>Read them at each app's own site, linked in the footer below.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Purchases</h2>
-<p>Purchases are handled entirely by Apple. We never see your payment details. FamilyGuard keeps
+<p>On iPhone, iPad and Mac, Apple handles purchases. Nothing is on sale for Android yet. When it is, our payment partner will take
+the payment and send the receipt to the email address you give it. We will use that address only to find your purchase, for help or a
+refund. We never see your card or your other payment details. FamilyGuard keeps
 a record of which subscription belongs to whom, so that Plus covers your groups; no other app
 keeps purchase records of its own.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Children</h2>
@@ -351,7 +353,7 @@ advertising, and no external links inside gameplay.</p>
 <p>smart-daddy.com is provided for information. We work to keep it accurate, but we make no
 warranty that it is complete or error-free.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">The apps</h2>
-<p>Each app has its own terms of use, which govern that app, alongside Apple's
+<p>Each app has its own terms of use, which govern that app. For apps from the App Store, they apply alongside Apple's
 <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" style="color:{BLUE};font-weight:700;">Licensed
 Application End User License Agreement</a>. Each app's terms are linked from its own site.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Subscriptions</h2>
@@ -359,16 +361,16 @@ Application End User License Agreement</a>. Each app's terms are linked from its
 On iPhone, iPad and Mac, subscriptions renew automatically unless cancelled at least 24 hours before the period ends, and
 are managed in <strong>Settings &rarr; your name &rarr; Subscriptions</strong>. Refunds are handled
 by Apple at <a href="https://reportaproblem.apple.com" style="color:{BLUE};font-weight:700;">reportaproblem.apple.com</a>.</p>
-<p>What you buy from us on this website, for Android, renews until you cancel, and you get all of your money back if you ask
+<p>A subscription you buy from us on this website, for Android, renews until you cancel. For anything you buy here, you get all of your money back if you ask
 within 14 days of buying. See <a href="pricing.html#refunds" style="color:{BLUE};font-weight:700;">prices and refunds</a>.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Trade marks</h2>
 <p>SMART DADDY and the app names on this site are trade marks of SMART DADDY (SMC-PRIVATE) LIMITED.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Contact</h2>
 <p><a href="mailto:support@smart-daddy.com" style="color:{BLUE};font-weight:700;">support@smart-daddy.com</a></p>"""
     return head(title, f"{h1} for SMART DADDY.") + header(f"{kind}.html") + f"""
-<section><div style="max-width:760px;margin:0 auto;padding:72px 24px;"><div class="reveal">
+<section><div style="max-width:760px;margin:0 auto;padding:72px 24px;overflow-wrap:break-word;"><div class="reveal">
 <h1 style="font-size:40px;margin-bottom:6px;">{h1}</h1>
-<p style="font-size:14px;color:#8A93A6;">Last updated {"28" if kind == "terms" else "21"} December 2026</p>
+<p style="font-size:14px;color:{INK_SOFT};">Last updated 28 December 2026</p>
 {body}
 </div></div></section>
 """ + footer()
