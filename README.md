@@ -16,7 +16,7 @@ python3 build_dist_site.py
   taglines, colours, subdomains and App Store links are written down.
 - `build_dist_site.py` — the generator: shared header, footer, styles and marks.
 
-Pages produced: `index`, `apps`, `about`, `contact`, `privacy`, `terms`.
+Pages produced: `index`, `apps`, `about`, `contact`, `pricing`, `privacy`, `terms`, and FamilyGuard's under `familyguard/`.
 
 ## Per-app sites
 

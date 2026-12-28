@@ -150,7 +150,7 @@ def footer():
 <a href="contact.html" style="display:block;color:{INK_SOFT};font-size:14px;padding:3px 0;">Contact</a>
 <a href="privacy.html" style="display:block;color:{INK_SOFT};font-size:14px;padding:3px 0;">Privacy</a>
 <a href="terms.html" style="display:block;color:{INK_SOFT};font-size:14px;padding:3px 0;">Terms</a>
-<a href="familyguard/plus#refunds" style="display:block;color:{INK_SOFT};font-size:14px;padding:3px 0;">Prices and refunds</a></div>
+<a href="pricing.html" style="display:block;color:{INK_SOFT};font-size:14px;padding:3px 0;">Prices and refunds</a></div>
 </div>
 <p style="margin:34px 0 0;font-size:13px;color:#8A93A6;text-align:center;">
 &copy; 2026 SMART DADDY (SMC-PRIVATE) LIMITED · <a href="mailto:support@smart-daddy.com" style="color:{BLUE};">support@smart-daddy.com</a>
@@ -359,8 +359,8 @@ Application End User License Agreement</a>. Each app's terms are linked from its
 On iPhone, iPad and Mac, subscriptions renew automatically unless cancelled at least 24 hours before the period ends, and
 are managed in <strong>Settings &rarr; your name &rarr; Subscriptions</strong>. Refunds are handled
 by Apple at <a href="https://reportaproblem.apple.com" style="color:{BLUE};font-weight:700;">reportaproblem.apple.com</a>.</p>
-<p>FamilyGuard Plus bought for Android has its own <a href="familyguard/plus#refunds" style="color:{BLUE};font-weight:700;">prices, cancelling and refunds</a>:
-all of the money back within 14 days of buying.</p>
+<p>What you buy from us on this website, for Android, renews until you cancel, and you get all of your money back if you ask
+within 14 days of buying. See <a href="pricing.html#refunds" style="color:{BLUE};font-weight:700;">prices and refunds</a>.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Trade marks</h2>
 <p>SMART DADDY and the app names on this site are trade marks of SMART DADDY (SMC-PRIVATE) LIMITED.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Contact</h2>
@@ -368,9 +368,50 @@ all of the money back within 14 days of buying.</p>
     return head(title, f"{h1} for SMART DADDY.") + header(f"{kind}.html") + f"""
 <section><div style="max-width:760px;margin:0 auto;padding:72px 24px;"><div class="reveal">
 <h1 style="font-size:40px;margin-bottom:6px;">{h1}</h1>
-<p style="font-size:14px;color:#8A93A6;">Last updated {"27" if kind == "terms" else "21"} December 2026</p>
+<p style="font-size:14px;color:#8A93A6;">Last updated {"28" if kind == "terms" else "21"} December 2026</p>
 {body}
 </div></div></section>
+""" + footer()
+
+
+def page_pricing():
+    """The company's prices, cancelling and refunds, for everything it sells itself rather than through a store.
+    A payment service asks a seller to show these. Add an app's row when its Android version has prices."""
+    link = lambda href, text: f'<a href="{href}" style="color:{BLUE};font-weight:700;">{text}</a>'
+    h2 = lambda text, anchor: f'<h2 id="{anchor}" style="font-size:25px;margin:40px 0 10px;scroll-margin-top:90px;">{text}</h2>'
+    mail = "support@smart-daddy.com"
+    return head("Prices and refunds | SMART DADDY", "What SMART DADDY's apps cost, how to cancel, and how to get your money back.") + header("") + f"""
+<section><div style="max-width:760px;margin:0 auto;padding:56px 24px 64px;font-size:17px;overflow-wrap:break-word;">
+<h1 style="font-size:38px;line-height:1.2;margin-bottom:12px;">Prices and refunds</h1>
+<p style="font-size:19px;margin:0;">SMART DADDY (SMC-PRIVATE) LIMITED makes {link("apps.html", "apps for families, and quiet games")}. This page says
+what they cost, how to cancel and how to get your money back.</p>
+{h2("Android", "android")}
+<p>What you buy for Android, you buy from us on this website. Nothing is on sale here yet. This will be the first:</p>
+<div class="card" style="padding:22px 24px;"><h3 style="font-size:20px;margin-bottom:6px;">FamilyGuard Plus</h3>
+<p style="margin:0 0 10px;">More people, pings without the wait, and Live, on a family map where everyone agrees first.</p>
+<p style="margin:0;color:{INK};"><strong>$49.99 a year or $6.99 a month</strong> in the United States and most of Europe, and less in many countries, from $14.99 a year.
+{link("familyguard/plus", "All prices and what you get")}</p></div>
+<p>When another of our apps comes to Android, its price is shown here before you can buy it.</p>
+{h2("iPhone, iPad and Mac", "apple")}
+<p>There you buy in the app, from Apple. The App Store shows the price for your country before you pay.</p>
+{h2("Paying", "paying")}
+<p>For Android, our payment partner takes the payment and sends you the receipt. You see the price for your country and any tax before you
+pay. We never see your card.</p>
+{h2("Renewing and cancelling", "cancel")}
+<p>A subscription renews by itself every year or every month, until you cancel. You can cancel at any time, and you keep what you
+bought until the end of the time you have paid for.</p>
+{h2("Refunds", "refunds")}
+<p><strong style="color:{INK};">Bought from us, for Android:</strong> if you ask within 14 days of buying, you get all of your money back. You don't need to
+give a reason. Write to {link("mailto:" + mail + "?subject=Refund", mail)} with the email address on your receipt. The money goes back
+to the card or account you paid with, and the subscription ends.</p>
+<p>After 14 days, or if a renewal surprised you, write to us all the same and we will look at it with you.</p>
+<p><strong style="color:{INK};">Bought on iPhone, iPad or Mac:</strong> Apple took the payment, so Apple decides on the refund. Ask at
+{link("https://reportaproblem.apple.com", "reportaproblem.apple.com")}.</p>
+<p>None of this takes away rights that the law of your country gives you.</p>
+{h2("Questions", "questions")}
+<p>Write to {link("mailto:" + mail, mail)}. Read also our {link("terms.html", "terms")} and {link("privacy.html", "privacy policy")}.</p>
+<p style="font-size:14px;color:{INK_SOFT};">Last updated 28 December 2026</p>
+</div></section>
 """ + footer()
 
 
@@ -725,14 +766,14 @@ someone in the group has Plus again.</p>
 <p><strong style="color:{INK};">Bought for Android:</strong> if you ask within 14 days of buying Plus, you get all of your money back. You don't need
 to give a reason. Write to {fg_link("mailto:" + FG_MAIL + "?subject=FamilyGuard%20Plus%20refund", FG_MAIL)} with the email address on your receipt.
 The money goes back to the card or account you paid with, and Plus ends.</p>
-<p>After 14 days, or if a renewal surprised you, write to us all the same and we will look at it with you.</p>
+<p>The same {fg_link("pricing.html#refunds", "refund policy")} holds for everything SMART DADDY sells for Android.</p>
 <p><strong style="color:{INK};">Bought on iPhone or iPad:</strong> Apple took the payment, so Apple decides on the refund. Ask at
 {fg_link("https://reportaproblem.apple.com", "reportaproblem.apple.com")}.</p>
 <p>None of this takes away rights that the law of your country gives you.</p>
 {h2("Who you buy from", "seller")}
 <p>FamilyGuard is made by SMART DADDY (SMC-PRIVATE) LIMITED. Questions: {fg_link("mailto:" + FG_MAIL, FG_MAIL)}.
 Read also the {fg_link("terms.html", "terms")} and FamilyGuard's {fg_link("familyguard/privacy", "privacy policy")}.</p>
-<p style="font-size:14px;color:{INK_SOFT};">Last updated 27 December 2026</p>
+<p style="font-size:14px;color:{INK_SOFT};">Last updated 28 December 2026</p>
 </div></section>
 """ + footer()
 
@@ -929,7 +970,8 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__))
     pages = {"index.html": page_index(), "apps.html": page_apps(),
              "about.html": page_about(), "contact.html": page_contact(),
-             "privacy.html": page_legal("privacy"), "terms.html": page_legal("terms")}
+             "privacy.html": page_legal("privacy"), "terms.html": page_legal("terms"),
+             "pricing.html": page_pricing()}
     pages.update({"familyguard/index.html": page_fg_home(),
                   "familyguard/join.html": page_fg_join(),
                   "familyguard/android/index.html": page_fg_android(),
