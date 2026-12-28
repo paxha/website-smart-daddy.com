@@ -433,8 +433,7 @@ def page_custom():
 <section><div style="max-width:1180px;margin:0 auto;padding:80px 24px 64px;text-align:center;"><div class="reveal">
 <h1 style="font-size:44px;line-height:1.12;max-width:20ch;margin:0 auto 18px;">We build it for you.</h1>
 <p style="font-size:19px;max-width:54ch;margin:0 auto 30px;">Your own website, software or app, also with generative AI inside. You tell us what it should do, and we make it.</p>
-{button(PROJECT_MAIL, "Tell us about your project")}
-<p style="font-size:15px;margin:16px 0 0;">Or write to <a href="{PROJECT_MAIL}" {link}>support@smart-daddy.com</a>. A person answers, usually within two working days.</p>
+{button("custom-development.html#contact", "Contact us")}
 </div></div></section>
 {section("What we can build", "To order", tiles_of(WE_BUILD), "background:#fff;")}
 <section><div style="max-width:760px;margin:0 auto;padding:72px 24px;">
@@ -448,8 +447,12 @@ and <a href="apps.html" {link}>our other apps</a>.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Generative AI, with care</h2>
 <p>AI can be wrong. We agree with you which of your data it may see, which company's AI it uses, and where a person should check its answer.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Paying</h2>
-<p>Every project has its own price. You agree it with us in writing and pay us by invoice. Projects aren't sold on this website, and the
-<a href="pricing.html" {link}>prices and refunds</a> there are for our apps only.</p>
+<p>Every project has its own price. You agree it with us in writing and pay us directly, by invoice. Nothing is bought on this website.</p>
+</div></div></section>
+<section id="contact" style="scroll-margin-top:80px;"><div style="max-width:760px;margin:0 auto;padding:72px 24px;text-align:center;"><div class="reveal">
+<h2 style="font-size:32px;margin-bottom:12px;">Contact us here</h2>
+<p style="font-size:18px;margin:0 0 22px;">Write what you need, who will use it and when you need it. A person answers, usually within two working days.</p>
+<p style="margin:0;"><a href="{PROJECT_MAIL}" style="font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(20px,6vw,30px);color:{BLUE};text-decoration:underline;text-underline-offset:6px;">support@smart-daddy.com</a></p>
 </div></div></section>
 """ + footer()
 
@@ -556,7 +559,7 @@ to find your purchase, for help or a refund.""", """Nothing is on sale for Andro
 the payment and send the receipt to the email address you give it. We will use that address only to find your purchase, for help or a
 refund.""")} We never see your card or your other payment details. FamilyGuard keeps
 a record of which subscription belongs to whom, so that Plus covers your groups; no other
-family app or game keeps purchase records of its own. AsanPOS Cloud is bought from Microsoft.</p>
+family app or game keeps purchase records of its own.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Children</h2>
 <p>Our learning app and our games are safe for children: nothing to sign up for, no chat, no user-generated content, no
 advertising, and no external links inside gameplay.</p>
@@ -579,7 +582,7 @@ are managed in <strong>Settings &rarr; your name &rarr; Subscriptions</strong>. 
 by Apple at <a href="https://reportaproblem.apple.com" style="color:{BLUE};font-weight:700;">reportaproblem.apple.com</a>.</p>
 <p>{on_sale("A subscription for Android is sold by our partner Freemius, Inc. and renews until you cancel. For anything you buy for Android,", "A subscription you buy from us on this website, for Android, renews until you cancel. For anything you buy here,")} you get all of your money back if you ask
 within 14 days of buying. See <a href="pricing.html#refunds" style="color:{BLUE};font-weight:700;">prices and refunds</a>.</p>
-<p>AsanPOS Cloud is bought from Microsoft and has <a href="https://www.asanpos.pk/terms" style="color:{BLUE};font-weight:700;">its own terms</a>.
+<p>AsanPOS has <a href="https://www.asanpos.pk/terms" style="color:{BLUE};font-weight:700;">its own terms</a>.
 Work we do to order is agreed with each customer in writing.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Trade marks</h2>
 <p>SMART DADDY and the app names on this site are trade marks of SMART DADDY (SMC-PRIVATE) LIMITED.</p>
@@ -604,7 +607,7 @@ def page_pricing():
 <section><div style="max-width:760px;margin:0 auto;padding:56px 24px 64px;font-size:17px;overflow-wrap:break-word;">
 <h1 style="font-size:38px;line-height:1.2;margin-bottom:12px;">Prices and refunds</h1>
 <p style="font-size:19px;margin:0;">SMART DADDY (SMC-PRIVATE) LIMITED makes {link("apps.html", "apps for families, and quiet games")}. This page says
-what they cost, how to cancel and how to get your money back. {link("products/asanpos", "AsanPOS")}, for shops, is free, and its paid Cloud add-on is sold by Microsoft.</p>
+what they cost, how to cancel and how to get your money back.</p>
 {h2("Android", "android")}
 {on_sale("<p>For Android you buy in the app. Our partner Freemius, Inc. sells it to you and takes the payment. On sale now:</p>",
  "<p>What you buy for Android, you buy from us on this website. Nothing is on sale here yet. This will be the first:</p>")}
