@@ -4,94 +4,69 @@ Build smart-daddy.com from apps.json.
 
     python3 build_dist_site.py
 
-Every page shares one header, one footer and one list of apps: add an app to
-apps.json and it is on the apps page and in the footer. The home page is written
-by hand, because each kind of app is shown in its own way.
+Every page shares one header, one footer and one app registry, so adding a title
+to apps.json puts it on the home page, the apps page and in the footer at once —
+the site cannot drift from the apps again, which is exactly how it drifted
+before (six games shipped while the site still listed three apps).
 
-Plain HTML with inline styles and Google Fonts. The only JavaScript opens the menu.
-The pictures in img/ come from the company's letterhead and its App Store pages.
+Self-contained HTML with inline styles and Google Fonts. No build step beyond
+this script, no CSS framework, no JavaScript except the nav toggle and the
+scroll reveal.
 """
 import json, os
 
-INK, INK_SOFT, CREAM, LINE = "#002B72", "#41557F", "#F7FDFF", "#D3E3F0"
-BLUE, SKY = "#0A4FC0", "#00B5F8"
-HERE = os.path.dirname(os.path.abspath(__file__))
-GROUPS = json.load(open(os.path.join(HERE, "apps.json"), encoding="utf-8"))["groups"]
-FACE = "Red Hat Display,sans-serif"
+INK, INK_SOFT, CREAM, LINE = "#16233F", "#5A6376", "#FCFAF6", "#EFE8DC"
+BLUE, CORAL = "#2E6BE6", "#FF7A59"
+APPS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "apps.json")))
+ALL = APPS["family"] + APPS["learning"] + APPS["games"]
+# The company's hat, from its logo
+HAT = "m24,1c0-.552-.448-1-1-1s-.997.445-.999.996h0s-.009,2.069-.009,3.604c0,1.473-.145,2.85-.407,4.155C17.034,5.162,10.153.413,7.966,2.601c-.979.979-.979,2.305-.978,3.274,0,.346,0,.925-.069,1.044-.136.086-.702.082-1.041.081-.96-.004-2.276-.015-3.258.967-1.649,1.649.639,5.965,3.401,9.939,3.306-.264,6.002-1.473,8.206-3.677.966-.966,1.754-2.051,2.344-3.227.247-.493.849-.693,1.342-.446.494.248.693.849.445,1.342-.686,1.367-1.6,2.627-2.717,3.744-2.254,2.254-5.039,3.62-8.292,4.107.477.64.951,1.257,1.407,1.835-1.306.262-2.684.407-4.157.407-1.535,0-3.604.009-3.604.009h0c-.55.003-.996.449-.996,1s.448,1,1,1c.002,0,.003,0,.004,0h0s2.064-.008,3.596-.008c5.635,0,10.326-1.833,13.942-5.449s5.449-8.307,5.449-13.942c0-1.531.009-3.595.009-3.596h0s0-.003,0-.004Z"
+SITE = lambda a: a.get("site") or f"https://{a['sub']}.smart-daddy.com"
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">'
          '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800'
-         '&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">')
-
-# The colours, the hat and the slanted corners come from the company's letterhead.
-HAT = ("m24,1c0-.552-.448-1-1-1s-.997.445-.999.996h0s-.009,2.069-.009,3.604c0,1.473-.145,2.85-.407,4.155C17.034,5.162,10.153.413,7.966,2.601"
-       "c-.979.979-.979,2.305-.978,3.274,0,.346,0,.925-.069,1.044-.136.086-.702.082-1.041.081-.96-.004-2.276-.015-3.258.967-1.649,1.649.639,"
-       "5.965,3.401,9.939,3.306-.264,6.002-1.473,8.206-3.677.966-.966,1.754-2.051,2.344-3.227.247-.493.849-.693,1.342-.446.494.248.693.849"
-       ".445,1.342-.686,1.367-1.6,2.627-2.717,3.744-2.254,2.254-5.039,3.62-8.292,4.107.477.64.951,1.257,1.407,1.835-1.306.262-2.684.407-4.157"
-       ".407-1.535,0-3.604.009-3.604.009h0c-.55.003-.996.449-.996,1s.448,1,1,1c.002,0,.003,0,.004,0h0s2.064-.008,3.596-.008c5.635,0,10.326"
-       "-1.833,13.942-5.449s5.449-8.307,5.449-13.942c0-1.531.009-3.595.009-3.596h0s0-.003,0-.004Z")
+         '<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700'
+         '&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">')
 
 STYLE = f"""
   * {{ box-sizing: border-box; }}
-  html {{ -webkit-text-size-adjust: 100%; }}
-  @media (prefers-reduced-motion: no-preference) {{ html {{ scroll-behavior: smooth; }} }}
-  body {{ margin: 0; font-family: Red Hat Text,sans-serif; color: {INK}; background: {CREAM}; line-height: 1.6; overflow-x: hidden; overflow-wrap: break-word; }}
+  html {{ scroll-behavior: smooth; }}
+  body {{ margin: 0; }}
+  @keyframes rise {{ from {{ opacity:0; transform:translateY(24px) }} to {{ opacity:1; transform:none }} }}
   a {{ text-decoration: none; }}
-  p a, li a {{ text-decoration: underline; text-underline-offset: .18em; }}
-  :focus-visible {{ outline: 3px solid {INK}; outline-offset: 3px; border-radius: 4px; }}
-  .foot :focus-visible {{ outline-color: {SKY}; }}
-  h1,h2,h3 {{ font-family: {FACE}; font-weight: 800; color: {INK}; margin: 0; letter-spacing: -.015em; line-height: 1.200; text-wrap: balance; }}
-  p {{ color: {INK_SOFT}; }}
-  img {{ max-width: 100%; }}
-  .wrap {{ max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }}
-  .skip {{ position: absolute; left: -9999px; }}
-  .skip:focus {{ left: 16px; top: 12px; z-index: 60; background: #fff; padding: 10px 16px; }}
-
-  .top {{ position: sticky; top: 0; z-index: 50; background: {CREAM}; border-bottom: 1px solid {LINE}; }}
-  .top nav {{ display: flex; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 14px; padding-bottom: 14px; }}
-  .top .logo img {{ display: block; height: 42px; width: 232px; }}
-  .links {{ display: flex; gap: 30px; }}
-  .links a {{ color: {INK}; font-weight: 500; padding: 8px 0; border-bottom: 3px solid transparent; }}
-  .links a:hover, .links a[aria-current] {{ border-color: {SKY}; }}
-  .menu {{ display: none; font: 700 1rem {FACE}; color: {INK}; background: none; border: 2px solid {INK}; border-radius: 8px; padding: 8px 14px; cursor: pointer; }}
-  @media (max-width: 760px) {{
-    .top nav {{ flex-wrap: wrap; }}
-    .top .logo img {{ height: auto; width: min(199px,50vw); }}
-    .js .menu {{ display: block; }}
-    .links {{ flex-basis: 100%; flex-wrap: wrap; gap: 4px 24px; }}
-    .js .links {{ display: none; flex-direction: column; gap: 0; }}
-    .js .links.open {{ display: flex; }}
-    .js .links a {{ padding: 12px 0; border-bottom: 1px solid {LINE}; }}
+  /* Only hide for the animation once we know scripting is on — otherwise a
+     blocked or failed script would leave the whole page invisible. */
+  .js .reveal {{ opacity:0; }}
+  .js .reveal.in {{ animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }}
+  @media (prefers-reduced-motion: reduce) {{
+    .reveal,.js .reveal,.reveal.in {{ opacity:1!important; animation:none!important }}
   }}
-
-  .btn {{ display: inline-block; font-family: {FACE}; font-weight: 700; font-size: 17px; line-height: 1.3; padding: 14px 24px; border-radius: 10px;
-    background: {INK}; color: #fff; border: 2px solid {INK}; }}
-  .btn:hover {{ background: {BLUE}; border-color: {BLUE}; }}
-  .btn.plain {{ background: transparent; color: {INK}; }}
-  .btn.plain:hover {{ background: #fff; border-color: {BLUE}; color: {BLUE}; }}
-  .btns {{ display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }}
-
-  .card {{ background: #fff; border: 1px solid {LINE}; border-radius: 14px; padding: 26px; }}
-  .grid {{ display: grid; gap: 20px; grid-template-columns: repeat(auto-fit,minmax(min(17rem,100%),1fr)); }}
-  .icon {{ display: block; flex: none; border-radius: 23%; }}
-
-  .foot {{ position: relative; background: {INK}; color: #fff; margin-top: 150px; padding: 56px 0 34px; }}
-  .foot::before, .foot::after {{ content: ""; position: absolute; right: 0; bottom: calc(100% - 1px); width: min(420px,64vw); height: 130px; }}
-  .foot::before {{ background: {SKY}; clip-path: polygon(0 100%,74% 26%,55% 100%); }}
-  .foot::after {{ background: {INK}; clip-path: polygon(100% 0,100% 100%,60% 100%); }}
-  .foot .cols {{ display: grid; gap: 34px; grid-template-columns: 1.6fr repeat(3,1fr); }}
-  .foot .cols > *, .two > *, .count > *, .boards > *, .group > *, .hero .wrap > *, .app > div {{ min-width: 0; }}
-  .foot h2 {{ color: #fff; font-size: 17px; font-weight: 700; margin-bottom: 8px; letter-spacing: 0; }}
-  .foot a {{ display: block; color: #D8E8FA; padding: 5px 0; }}
-  .foot a:hover {{ color: #fff; text-decoration: underline; }}
-  .foot p {{ color: #D8E8FA; margin: 16px 0 0; }}
-  .foot p a {{ display: inline; }}
-  @media (max-width: 860px) {{ .foot .cols {{ grid-template-columns: repeat(auto-fit,minmax(min(9rem,100%),1fr)); }} .foot .who {{ grid-column: 1/-1; }} }}
+  .nav-burger {{ display:none; background:none; border:0; cursor:pointer; padding:6px; color:{INK}; line-height:0; }}
+  #navMobile {{ display:none; background:{CREAM}; border-top:1px solid {LINE}; padding:6px 24px 18px; }}
+  #navMobile a {{ display:block; padding:13px 2px; font-weight:700; font-size:16px; color:#3D485E; border-bottom:1px solid {LINE}; }}
+  #navMobile a.m-cta {{ border:0; text-align:center; margin-top:14px; background:{CORAL}; color:#fff;
+    font-family:Fredoka,sans-serif; font-weight:600; border-radius:14px; }}
+  @media (max-width:820px) {{
+    .nav-desktop {{ display:none !important; }}
+    .nav-burger {{ display:inline-flex !important; }}
+    #navMobile.open {{ display:block; }}
+  }}
+  .card {{ background:#fff; border:1px solid {LINE}; border-radius:22px; padding:26px;
+    box-shadow:0 20px 40px -28px rgba(22,35,63,.3); }}
+  .grid {{ display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(17rem,1fr)); }}
+  h1,h2,h3 {{ font-family:Fredoka,sans-serif; font-weight:600; color:{INK}; margin:0; }}
+  p {{ color:{INK_SOFT}; }}
 """
 
-# Only for the apps that have no icon in the App Store yet.
+# Flat, single-path marks — one per app, drawn on the same 100x100 grid so the
+# row of tiles reads as a set rather than a pile of unrelated logos.
 GLYPHS = {
+ "tile": '<rect x="22" y="22" width="26" height="26" rx="7" fill="#fff"/>'
+         '<rect x="52" y="52" width="26" height="26" rx="7" fill="#fff"/>'
+         '<path d="M35 52 L35 65 L52 65" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>',
+ "sudoku": '<rect x="24" y="24" width="52" height="52" rx="6" fill="none" stroke="#fff" stroke-width="6"/>'
+           '<path d="M41.3 24v52M58.7 24v52M24 41.3h52M24 58.7h52" stroke="#fff" stroke-width="3.5"/>'
+           '<rect x="60" y="26" width="14" height="13" fill="#fff"/><rect x="26" y="43" width="14" height="13" fill="#fff"/>',
  "crossword": '<rect x="24" y="24" width="52" height="52" rx="6" fill="none" stroke="#fff" stroke-width="6"/>'
               '<path d="M37 24v52M50 24v52M63 24v52M24 37h52M24 50h52M24 63h52" stroke="#fff" stroke-width="3"/>'
               '<rect x="38" y="25" width="11" height="11" fill="#fff"/><rect x="38" y="38" width="11" height="11" fill="#fff"/>'
@@ -100,20 +75,27 @@ GLYPHS = {
          '<rect x="21" y="57" width="22" height="22" rx="6" fill="none" stroke="#fff" stroke-width="5.5"/>'
          '<rect x="39" y="39" width="22" height="22" rx="6" fill="none" stroke="#fff" stroke-width="5.5"/>'
          '<rect x="57" y="21" width="22" height="22" rx="6" fill="#fff"/>',
- "trivia": '<path d="M37 38a13.5 13.5 0 1 1 19 12.500c-4 2-6 4.500-6 9.500" fill="none" stroke="#fff" stroke-width="8.500" stroke-linecap="round"/>'
-           '<circle cx="50" cy="74" r="5.500" fill="#fff"/>',
+ "trivia": '<text x="50" y="72" font-family="Fredoka,sans-serif" font-size="62" font-weight="700"'
+           ' fill="#fff" text-anchor="middle">?</text>',
+ "jigsaw": '<path d="M26 26h22a6 6 0 0 1 12 0h16v16a6 6 0 0 1 0 12v20H54a6 6 0 0 0-12 0H26V26Z" fill="#fff"/>',
+ "abc": '<path d="M50 29 31.5 71M50 29 68.5 71M37.45 57.5 62.55 57.5" fill="none" stroke="#fff"'
+        ' stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>',
+ "shield": '<path d="M30 28H70v22.5L50 75 30 50.5Z" fill="#fff"/>'
+           '<path d="M40.5 49 46.5 56.5 60.5 40" fill="none" stroke="currentColor" stroke-width="6"'
+           ' stroke-linecap="round" stroke-linejoin="round"/>',
+ "block": '<circle cx="50" cy="50" r="23.5" fill="none" stroke="#fff" stroke-width="7.5"/>'
+          '<path d="M36.7 36.7 63.3 63.3" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/>',
 }
 
 
-def icon(app, size):
+def mark(app, size=84, radius=22):
     if "icon" in app:
-        return f'<img class="icon" src="{app["icon"]}" width="{size}" height="{size}" alt="">'
-    return (f'<svg class="icon" width="{size}" height="{size}" viewBox="0 0 100 100" aria-hidden="true">'
-            f'<rect width="100" height="100" fill="{app["color"]}"/>{GLYPHS[app["glyph"]]}</svg>')
-
-
-def app_named(name):
-    return next(a for g in GROUPS for a in g["apps"] if a["name"] == name)
+        return (f'<img src="{app["icon"]}" width="{size}" height="{size}" alt=""'
+                f' style="display:block;flex:none;border-radius:{radius}%;">')
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 100 100" aria-hidden="true"'
+            f' style="color:{app["color"]};flex:none;">'
+            f'<rect width="100" height="100" rx="{radius}" fill="{app["color"]}"/>'
+            f'{GLYPHS[app["glyph"]]}</svg>')
 
 
 def head(title, desc, extra=""):
@@ -121,331 +103,228 @@ def head(title, desc, extra=""):
     return (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n'
             f'<meta name="viewport" content="width=device-width, initial-scale=1.0">\n{extra}'
             f'<title>{title}</title>\n<meta name="description" content="{desc}">\n'
-            f'<meta property="og:title" content="{title}">\n<meta property="og:description" content="{desc}">\n'
-            f'<meta property="og:image" content="https://smart-daddy.com/img/share.png">\n<meta name="theme-color" content="{INK}">\n'
             f'<link rel="icon" href="/img/icon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">\n'
             f'{FONTS}\n<style>{STYLE}</style>\n'
             f'<script>document.documentElement.classList.add("js")</script>\n</head>\n')
 
 
 def header(current):
-    links = [("apps.html", "Apps"), ("pricing.html", "Prices"), ("about.html", "About"), ("contact.html", "Contact")]
-    items = "".join(f'<a href="{h}"{" aria-current=page" if h == current else ""}>{t}</a>' for h, t in links)
-    return f"""<body>
-<header class="top"><nav class="wrap" aria-label="Main">
-<a class="logo" href="index.html"><img src="img/logo.svg" width="232" height="42" alt="Smart Daddy, home"></a>
-<button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
-<div class="links" id="links">{items}</div>
-</nav></header>
-<script>
-document.querySelector('.menu').onclick = function () {{
-  this.setAttribute('aria-expanded', document.getElementById('links').classList.toggle('open'));
-}};
-</script>
+    links = [("index.html", "Home"), ("apps.html", "Apps"),
+             ("about.html", "About"), ("contact.html", "Contact")]
+    desktop = "".join(
+        f'<a href="{h}" style="color:{BLUE if h == current else "#3D485E"};">{t}</a>'
+        for h, t in links)
+    mobile = "".join(f'<a href="{h}">{t}</a>' for h, t in links)
+    return f"""<body style="font-family:Nunito,sans-serif;color:{INK};background:{CREAM};overflow-x:hidden;line-height:1.6;">
+<header style="position:sticky;top:0;z-index:50;background:rgba(252,250,246,.9);backdrop-filter:blur(10px);border-bottom:1px solid {LINE};">
+<nav style="max-width:1180px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;">
+<a href="index.html" style="display:flex;align-items:center;gap:11px;">
+<span style="width:44px;height:44px;border-radius:13px;background:{BLUE};display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -8px rgba(46,107,230,.6);flex:none;">
+<svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path fill="#fff" d="{HAT}"/></svg>
+</span>
+<span style="line-height:1.05;">
+<span style="font-family:Fredoka,sans-serif;font-size:21px;white-space:nowrap;">
+<span style="color:{INK};font-weight:400;">SMART</span> <span style="color:{BLUE};font-weight:700;">DADDY</span></span>
+<span style="display:block;font-size:9px;letter-spacing:.18em;color:#8A93A6;font-weight:700;margin-top:3px;">(SMC-PRIVATE) LIMITED</span>
+</span></a>
+<div class="nav-desktop" style="display:flex;align-items:center;gap:28px;">
+<div style="display:flex;gap:26px;font-weight:700;font-size:15px;">{desktop}</div>
+<a href="apps.html" style="background:{CORAL};color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:15px;padding:11px 20px;border-radius:14px;">See the apps</a>
+</div>
+<button class="nav-burger" onclick="document.getElementById('navMobile').classList.toggle('open')" aria-label="Menu">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
+</nav>
+<div id="navMobile">{mobile}<a class="m-cta" href="apps.html">See the apps</a></div>
+</header>
 """
 
 
 def footer():
-    link = lambda a: f'<a href="{a.get("site") or a["appstore"]}">{a["name"]}</a>'
-    col = lambda title, links: f'<div><h2>{title}</h2>{links}</div>'
-    of = lambda *ids: "".join(link(a) for g in GROUPS if g["id"] in ids for a in g["apps"])
-    return f"""<footer class="foot"><div class="wrap"><div class="cols">
-<div class="who"><img src="img/logo-white.svg" width="232" height="42" alt="Smart Daddy">
-<p>Apps for parents, children and the whole family.<br><a href="mailto:support@smart-daddy.com">support@smart-daddy.com</a></p></div>
-{col("Family and learning", of("family-safety", "learning", "safer-web"))}
-{col("Puzzle games", of("puzzles"))}
-{col("Company", '<a href="about.html">About</a><a href="contact.html">Contact</a><a href="pricing.html">Prices and refunds</a>'
-     '<a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>')}
-</div><p style="margin-top:40px;font-size:15px;">&copy; 2026 SMART DADDY (SMC-PRIVATE) LIMITED</p></div></footer>
+    cols = []
+    for title, items in (("Family safety", APPS["family"]), ("Learning", APPS["learning"]), ("Games", APPS["games"])):
+        links = "".join(
+            f'<a href="{SITE(a)}" style="display:block;color:{INK_SOFT};'
+            f'font-size:14px;padding:3px 0;">{a["name"]}</a>' for a in items)
+        cols.append(f'<div><div style="font-family:Fredoka,sans-serif;font-weight:600;'
+                    f'color:{INK};margin-bottom:8px;">{title}</div>{links}</div>')
+    return f"""<footer style="background:#fff;border-top:1px solid {LINE};margin-top:20px;">
+<div style="max-width:1180px;margin:0 auto;padding:52px 24px 30px;">
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));">
+{''.join(cols)}
+<div><div style="font-family:Fredoka,sans-serif;font-weight:600;color:{INK};margin-bottom:8px;">Company</div>
+<a href="about.html" style="display:block;color:{INK_SOFT};font-size:14px;padding:3px 0;">About</a>
+<a href="contact.html" style="display:block;color:{INK_SOFT};font-size:14px;padding:3px 0;">Contact</a>
+<a href="privacy.html" style="display:block;color:{INK_SOFT};font-size:14px;padding:3px 0;">Privacy</a>
+<a href="terms.html" style="display:block;color:{INK_SOFT};font-size:14px;padding:3px 0;">Terms</a>
+<a href="pricing.html" style="display:block;color:{INK_SOFT};font-size:14px;padding:3px 0;">Prices and refunds</a></div>
+</div>
+<p style="margin:34px 0 0;font-size:13px;color:#8A93A6;text-align:center;">
+&copy; 2026 SMART DADDY (SMC-PRIVATE) LIMITED · <a href="mailto:support@smart-daddy.com" style="color:{BLUE};">support@smart-daddy.com</a>
+</p></div></footer>
+<script>
+// Reveal on scroll, and nothing else. With JS off the `js` class is never set,
+// so nothing is hidden in the first place; if JS runs but IntersectionObserver
+// is missing, reveal everything at once rather than leaving a blank page.
+(function () {{
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {{
+    els.forEach(function (el) {{ el.classList.add('in'); }});
+    return;
+  }}
+  var io = new IntersectionObserver(function (es) {{
+    es.forEach(function (e) {{ if (e.isIntersecting) io.unobserve(e.target), e.target.classList.add('in'); }});
+  }}, {{threshold: .12}});
+  els.forEach(function (el) {{ io.observe(el); }});
+}})();
+</script>
 </body>
 </html>"""
 
 
+def app_card(a):
+    cta = (f'<a href="{a["appstore"]}" target="_blank" rel="noopener noreferrer" '
+           f'style="color:{a["color"]};font-weight:700;font-size:14px;">On the App Store &rarr;</a>'
+           if a["appstore"] else
+           f'<a href="{a["android"]}" style="color:{a["color"]};font-weight:700;font-size:14px;">For Android &rarr;</a>' if a.get("android") else
+           f'<span style="color:#8A93A6;font-weight:700;font-size:14px;">Coming soon</span>')
+    return f"""<div class="card reveal" style="display:flex;flex-direction:column;gap:14px;">
+{mark(a, 64, 17)}
+<div><h3 style="font-size:20px;margin-bottom:6px;">{a['name']}</h3>
+<p style="margin:0;font-size:15px;">{a['tagline']}</p></div>
+<div style="display:flex;gap:16px;align-items:center;margin-top:auto;padding-top:6px;">
+<a href="{SITE(a)}" style="color:{a['color']};font-weight:700;font-size:14px;">Site &rarr;</a>{cta}
+</div></div>"""
+
+
 def section(title, kicker, body, bg=""):
-    """A titled part of the FamilyGuard page. The kicker only says in the code what the part is about."""
-    return f"""<section style="{bg}"><div class="wrap" style="padding-top:72px;padding-bottom:72px;">
-<h2 style="font-size:34px;margin-bottom:32px;">{title}</h2>
+    return f"""<section style="{bg}"><div style="max-width:1180px;margin:0 auto;padding:72px 24px;">
+<div class="reveal" style="text-align:center;max-width:720px;margin:0 auto 40px;">
+<p style="text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:800;color:{BLUE};margin:0 0 10px;">{kicker}</p>
+<h2 style="font-size:32px;margin-bottom:12px;">{title}</h2></div>
 {body}</div></section>"""
 
 
-# ---------------------------------------------------------------- the home page: a house that wears the hat
-HOME_CSS = f"""<style>
-  .hero {{ position: relative; overflow: hidden; }}
-  .hero::before, .hero::after {{ content: ""; position: absolute; inset: 0; }}
-  .hero::before {{ background: {SKY}; clip-path: polygon(50% 0,100% 0,100% 100%,40% 100%); }}
-  .hero::after {{ background: {INK}; clip-path: polygon(55% 0,100% 0,100% 100%,41.500% 100%); }}
-  .hero .wrap {{ position: relative; z-index: 1; display: grid; grid-template-columns: 5fr 7fr; gap: 28px; align-items: end; }}
-  .hero .say {{ align-self: center; padding: 56px 0; }}
-  .hero h1 {{ font-size: clamp(2.5rem,4.700vw,3.700rem); line-height: 1.040; letter-spacing: -.030em; }}
-  .hero .say p {{ font-size: 1.200rem; margin: 22px 0 0; max-width: 23em; }}
-
-  .house {{ width: min(100%,530px,42vw); margin: 0 0 0 auto; padding-top: 34px; }}
-  .hat {{ display: block; width: 100%; height: auto; position: relative; z-index: 2; margin-bottom: -14.500%; pointer-events: none; }}
-  .walls {{ width: 82%; margin: 0 auto; background: #fff; padding: 14% 12px 0; border-radius: 6px 6px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }}
-  .room {{ display: block; min-width: 0; color: {INK}; font: 700 clamp(.950rem,1.500vw,1.150rem)/1.250 {FACE}; }}
-  .room svg {{ display: block; width: 100%; height: auto; border-radius: 4px; }}
-  .room span {{ display: block; padding: 8px 2px 14px; }}
-  .room:hover span {{ text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: {SKY}; text-underline-offset: 5px; }}
-  .ground {{ height: 14px; background: {SKY}; border-radius: 7px 7px 0 0; }}
-  @media (prefers-reduced-motion: no-preference) {{
-    .hat {{ animation: puton .700s cubic-bezier(.300,1.300,.500,1) both; }}
-    .room svg {{ animation: light .500s ease-out both; }}
-    .room:nth-child(1) svg {{ animation-delay: .650s; }} .room:nth-child(2) svg {{ animation-delay: .800s; }}
-    .room:nth-child(3) svg {{ animation-delay: .950s; }} .room:nth-child(4) svg {{ animation-delay: 1.100s; }}
-    @keyframes puton {{ from {{ transform: translateY(-46%) rotate(-9deg); }} }}
-    @keyframes light {{ from {{ filter: brightness(.350) saturate(.600); }} }}
-  }}
-  @media (max-width: 860px) {{
-    .hero .wrap {{ grid-template-columns: 1fr; gap: 0; }}
-    .hero .say {{ padding: 40px 0 20px; }}
-    .hero::before, .hero::after {{ content: none; }}
-    .house {{ position: relative; }}
-    .house::before, .house::after {{ content: ""; position: absolute; z-index: -1; left: calc(50% - 50vw); width: 100vw; bottom: 0; }}
-    .house::before {{ top: 0; background: {SKY}; clip-path: polygon(0 70px,100% 0,100% 100%,0 100%); }}
-    .house::after {{ top: 22px; background: {INK}; clip-path: polygon(0 74px,100% 0,100% 100%,0 100%); }}
-    .house {{ width: min(100%,530px); margin: 0 auto; padding-top: 104px; }}
-    .walls {{ width: 88%; padding-left: 9px; padding-right: 9px; gap: 9px; }}
-  }}
-
-  .part {{ scroll-margin-top: 84px; padding: 88px 0; }}
-  .part h2 {{ font-size: clamp(2rem,3.400vw,2.750rem); line-height: 1.100; letter-spacing: -.025em; }}
-  .part .lead {{ font-size: 1.180rem; max-width: 34em; margin: 14px 0 0; }}
-  .two {{ display: grid; grid-template-columns: 1fr 1fr; gap: 48px 72px; align-items: center; }}
-  .name {{ display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font: 700 1.300rem/1.300 {FACE}; color: {INK}; margin: 0 0 22px; }}
-  .facts {{ margin: 26px 0 0; padding: 0; list-style: none; }}
-  .facts li {{ padding: 13px 0; border-top: 1px solid {LINE}; color: {INK_SOFT}; }}
-  .facts strong {{ color: {INK}; }}
-  .phone {{ display: block; width: 100%; height: auto; border-radius: 13%/6%; border: 7px solid {INK}; background: {INK}; }}
-  .stage {{ display: flex; justify-content: center; align-items: flex-start; gap: 5%; border-radius: 14px; overflow: hidden; }}
-  .safety {{ background: #BFE9FD; height: 560px; padding: 48px 24px 0; }}
-  .safety .phone {{ width: 290px; }}
-  .learn {{ background: #FFD257; }}
-  .learn .stage {{ padding-top: 50px; height: 500px; border-radius: 0; }}
-  .learn .phone {{ width: 46%; max-width: 250px; }}
-  .learn .phone + .phone {{ margin-top: -44px; }}
-  .learn .cut {{ align-self: end; margin-bottom: -88px; }}
-  .learn p, .learn .facts li {{ color: {INK}; }}
-  .learn .facts li {{ border-color: rgba(0,43,114,.250); }}
-  .boards {{ display: grid; grid-template-columns: repeat(4,1fr); gap: 26px; margin-top: 44px; }}
-  .board {{ color: {INK_SOFT}; }}
-  .board img {{ display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 8px; border: 1px solid {LINE}; }}
-  .board h3 {{ font-size: 1.250rem; margin: 18px 0 4px; }}
-  .board p {{ margin: 0; }}
-  .soon {{ margin: 40px 0 0; }}
-  .web {{ background: #DDF5EA; }}
-  .web .two {{ align-items: start; margin-top: 44px; }}
-  .web .two h3 {{ font-size: 1.500rem; margin-top: 18px; }}
-  .web .two p {{ margin: 8px 0 14px; max-width: 30em; }}
-  .go {{ display: inline-block; color: {BLUE}; font-weight: 700; text-decoration: underline; text-underline-offset: .180em; }}
-  .go + .go {{ margin-left: 22px; }}
-  .count {{ display: grid; grid-template-columns: 5fr 7fr; gap: 32px 72px; }}
-  .count dl {{ margin: 0; }}
-  .count dt {{ font: 700 1.200rem/1.300 {FACE}; }}
-  .count dd {{ margin: 6px 0 26px; color: {INK_SOFT}; }}
-  @media (max-width: 860px) {{
-    .part {{ padding: 60px 0; }}
-    .two, .count {{ grid-template-columns: 1fr; }}
-    .boards {{ grid-template-columns: 1fr 1fr; gap: 28px 18px; }}
-    .safety {{ height: 430px; }} .safety .phone {{ width: 230px; }}
-    .learn .cut {{ order: 2; margin-bottom: -60px; }} .learn .stage {{ height: 420px; }}
-  }}
-  @media (max-width: 340px) {{ .boards {{ grid-template-columns: 1fr; }} .board img {{ max-width: 280px; }} }}
-</style>
-"""
-
-ROOMS = {
- # a map on the wall, with the way out next to it
- "family-safety": '<rect width="240" height="160" fill="#BFE9FD"/><rect y="134" width="240" height="26" fill="#7CCBF0"/>'
-  '<rect x="18" y="20" width="138" height="92" rx="4" fill="#fff"/><rect x="25" y="27" width="124" height="78" fill="#E3F3DC"/>'
-  '<path d="M25 82c30-4 34-30 62-28s30-18 62-20" fill="none" stroke="#fff" stroke-width="10"/><path d="M70 27c2 30 26 40 24 78" fill="none" stroke="#fff" stroke-width="7"/>'
-  '<path d="M112 105c4-20 16-30 37-32v32z" fill="#9BDAF7"/>'
-  '<g stroke="#fff" stroke-width="3"><circle cx="50" cy="64" r="11" fill="#002B72"/><circle cx="96" cy="50" r="11" fill="#E8553A"/><circle cx="122" cy="80" r="11" fill="#0A4FC0"/></g>'
-  '<g fill="#fff"><circle cx="50" cy="61.500" r="3.400"/><path d="M43.500 70.500a6.500 5.500 0 0 1 13 0z"/><circle cx="96" cy="47.500" r="3.400"/><path d="M89.500 56.500a6.500 5.500 0 0 1 13 0z"/><circle cx="122" cy="77.500" r="3.400"/><path d="M115.500 86.500a6.500 5.500 0 0 1 13 0z"/></g>'
-  '<path d="M176 134V38a4 4 0 0 1 4-4h40a4 4 0 0 1 4 4v96z" fill="#002B72"/><rect x="184" y="43" width="32" height="34" rx="2" fill="#FFD257"/><circle cx="215" cy="92" r="3.500" fill="#fff"/>',
- # letter blocks on the rug
- "learning": '<rect width="240" height="160" fill="#FFD257"/><rect y="134" width="240" height="26" fill="#EDB42E"/><ellipse cx="92" cy="146" rx="78" ry="9" fill="#fff" opacity=".700"/>'
-  '<g font-family="Red Hat Display,sans-serif" font-weight="800" font-size="34" text-anchor="middle" fill="#fff"><rect x="34" y="92" width="50" height="50" rx="6" fill="#E8553A"/><text x="59" y="129">A</text>'
-  '<rect x="90" y="92" width="50" height="50" rx="6" fill="#0A4FC0"/><text x="115" y="129">B</text><g transform="rotate(-7 87 66)"><rect x="62" y="41" width="50" height="50" rx="6" fill="#1D8A5F"/><text x="87" y="78">1</text></g></g>'
-  '<path d="m172 142 12-92m36 92-12-92" stroke="#002B72" stroke-width="6" stroke-linecap="round"/><rect x="160" y="28" width="70" height="72" rx="4" fill="#fff" stroke="#002B72" stroke-width="5"/>'
-  '<path d="M208 57a14 13 0 1 0 0 15m0-22v29" fill="none" stroke="#E8553A" stroke-width="6.500" stroke-linecap="round" stroke-linejoin="round"/>',
- # a jigsaw on the table under the lamp
- "puzzles": '<rect width="240" height="160" fill="#FFB5A3"/><rect y="134" width="240" height="26" fill="#F08D76"/><path d="M120 0v22" stroke="#002B72" stroke-width="4"/>'
-  '<path d="M92 44a28 24 0 0 1 56 0z" fill="#002B72"/><path d="m94 44-40 56h132l-40-56z" fill="#fff" opacity=".350"/>'
-  '<path d="M48 104h144v8H48zM60 112h8v34h-8zM172 112h8v34h-8z" fill="#002B72"/>'
-  '<path d="M80 60h22a6 6 0 1 1 11 0h20v13a6 6 0 1 1 0 11v20H80z" fill="#0A4FC0"/><path d="M136 60h21v44h-24V87a7 7 0 0 0 3-13z" fill="#1D8A5F" transform="rotate(12 146 82) translate(12 0)"/>'
-  '<rect x="16" y="30" width="46" height="46" rx="4" fill="#fff"/><path d="M31.300 30v46M46.700 30v46M16 45.300h46M16 60.700h46" stroke="#002B72" stroke-width="2.500"/><rect x="32.500" y="46.500" width="13" height="13" fill="#FFD257"/><rect x="48" y="31" width="13" height="13" fill="#FFD257"/>',
- # a screen with a lock on it
- "safer-web": '<rect width="240" height="160" fill="#A9E3CB"/><rect y="134" width="240" height="26" fill="#6FC7A4"/>'
-  '<path d="M24 108h192v8H24zM38 116h8v30h-8zM194 116h8v30h-8z" fill="#002B72"/><rect x="58" y="30" width="104" height="68" rx="6" fill="#002B72"/><rect x="65" y="37" width="90" height="54" rx="2" fill="#fff"/>'
-  '<path d="M104 98h12v10h-12z" fill="#002B72"/><path d="M110 41c7 5 13 6 20 6 0 20-6 32-20 40-14-8-20-20-20-40 7 0 13-1 20-6z" fill="#1D8A5F"/><path d="m101 64 7 7 12-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
-  '<path d="M178 108v-9h28v9z" fill="#fff"/><path d="M192 99V82m-10-2a14 14 0 0 1 20 0m-27-8a24 24 0 0 1 34 0" fill="none" stroke="#002B72" stroke-width="4" stroke-linecap="round"/><path d="M26 108V90h20v18zM30 90c-6-16 2-24 6-30 5 8 12 16 6 30z" fill="#1D8A5F"/>',
-}
+PROMISE = [
+ ("No advertising", "Not a banner, not an interstitial, not a rewarded video. Nothing in any of our apps is trying to sell you something else."),
+ ("Your data stays yours", "Our games, Kindergarten, SafeNet and Ad Blocker collect no data. FamilyGuard needs a location to put you on the map, and shows it only to your own groups."),
+ ("Everyone agrees", "Nobody appears on a FamilyGuard map until they join themselves. They can stop sharing whenever they like."),
+ ("Nothing that hurries you", "No lives, no energy meters, no countdowns pushing you to pay. Our games wait for you, however long you take."),
+]
 
 
 def page_index():
-    rooms = "".join(f'<a class="room" href="#{g["id"]}"><svg viewBox="0 0 240 160" aria-hidden="true">{ROOMS[g["id"]]}</svg><span>{g["name"]}</span></a>'
-                    for g in GROUPS if g["id"] in ROOMS)
-    phone = lambda src, w, h, alt: f'<img class="phone" src="{src}" width="{w}" height="{h}" alt="{alt}" loading="lazy">'
-    title = lambda a: f'<p class="name">{icon(a, 56)}{a["name"]}</p>'
-    board = lambda name, img, alt: (
-        f'<div class="board"><img src="img/{img}.webp" width="560" height="560" alt="{alt}" loading="lazy"><h3>{name}</h3>'
-        f'<p>{app_named(name)["tagline"]}</p><p style="margin-top:10px;">{app_links(app_named(name), short=True)}</p></div>')
-    soon = [a for g in GROUPS if g["id"] == "puzzles" for a in g["apps"] if not a.get("appstore")]
-    web = "".join(f'<div>{icon(a, 88)}<h3>{a["name"]}</h3><p>{a["tagline"]}</p>{app_links(a)}</div>'
-                  for g in GROUPS if g["id"] == "safer-web" for a in g["apps"])
-    guard, school = app_named("FamilyGuard"), app_named("Kindergarten")
-    return head("Smart Daddy | Apps for parents and children",
-                "Smart Daddy makes apps for families: location sharing that everyone agrees to, early learning, puzzle games and a safer web.",
-                HOME_CSS) + header("index.html") + f"""
-<main>
-<section class="hero"><div class="wrap">
-<div class="say"><h1>Apps for parents, and for their children</h1>
-<p>Smart Daddy makes the apps a family uses every day: to see that everyone is safe, to learn the first letters, to play a good
-puzzle, and to keep the web clean.</p>
-<div class="btns"><a class="btn" href="apps.html">See all apps</a><a class="btn plain" href="about.html">About Smart Daddy</a></div></div>
-<div class="house">
-<svg class="hat" viewBox="-18 -11.500 36 22" aria-hidden="true"><path fill="{INK}" d="M-9-1.500C-6 2 4 2.500 8.500-1.500L8 6-8 6z"/><path fill="{SKY}" transform="rotate(43) translate(-12 -12)" d="{HAT}"/></svg>
-<nav class="walls" aria-label="Kinds of apps">{rooms}</nav><div class="ground"></div></div>
+    cards = lambda kind: '<div class="grid">' + "".join(app_card(a) for a in APPS[kind]) + "</div>"
+    kinder = APPS["learning"][0]
+    promise = "".join(
+        f'<div class="card reveal"><h3 style="font-size:18px;margin-bottom:8px;">{t}</h3>'
+        f'<p style="margin:0;font-size:15px;">{d}</p></div>' for t, d in PROMISE)
+    tiles = "".join(f'<div style="animation:none;">{mark(a, 62, 16)}</div>' for a in ALL)
+    learning = f"""<div class="card reveal" style="display:flex;gap:28px 36px;align-items:center;flex-wrap:wrap;max-width:860px;margin:0 auto;padding:34px;">
+{mark(kinder, 132, 30)}
+<div style="flex:1 1 min(18rem,100%);min-width:0;"><h3 style="font-size:26px;margin-bottom:8px;">{kinder["name"]}</h3>
+<p style="margin:0 0 14px;font-size:17px;">Children trace their first letters and numbers, hear every word read aloud, and learn with small games. For ages 2 to 6. Ad-free, and always will be.</p>
+<div style="display:flex;gap:8px 18px;flex-wrap:wrap;"><a href="{SITE(kinder)}" style="color:{kinder["color"]};font-weight:700;font-size:15px;">Site &rarr;</a>
+<a href="{kinder["appstore"]}" target="_blank" rel="noopener noreferrer" style="color:{kinder["color"]};font-weight:700;font-size:15px;">On the App Store &rarr;</a></div></div></div>"""
+    return head("SMART DADDY — Apps for parents and children",
+                "SMART DADDY makes apps for parents and children: family location sharing, a safer web, "
+                "early learning and puzzle games.") + header("index.html") + f"""
+<section><div style="max-width:1180px;margin:0 auto;padding:80px 24px 56px;text-align:center;">
+<div class="reveal">
+<h1 style="font-size:46px;line-height:1.12;max-width:18ch;margin:0 auto 18px;">Apps for parents and their children.</h1>
+<p style="font-size:19px;max-width:56ch;margin:0 auto 30px;">See that your family is safe, keep the bad parts of the internet away, give small
+children a place to learn, and relax with a good puzzle. No advertising in any of them.</p>
+<div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+<a href="apps.html" style="background:{BLUE};color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;padding:15px 30px;border-radius:16px;box-shadow:0 16px 30px -14px rgba(46,107,230,.8);">Browse the apps</a>
+<a href="about.html" style="border:1px solid {LINE};background:#fff;color:{INK};font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;padding:15px 30px;border-radius:16px;">Why we build this way</a>
+</div></div>
+<div class="reveal" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:52px;">{tiles}</div>
 </div></section>
-
-<section class="part" id="family-safety"><div class="wrap two">
-<div>{title(guard)}<h2>See that your family is safe</h2>
-<p class="lead">Parents, children, grandparents: everyone shares their location with each other, on one map. You see who has arrived, and who is still on the way.</p>
-<ul class="facts">
-<li><strong>Everyone agrees first.</strong> Nobody appears on the map until they join themselves.</li>
-<li><strong>Ask where someone is.</strong> Their phone answers with its place, and a notification says who asked.</li>
-<li><strong>Follow someone on the way home.</strong> They see it in the app, and can stop it at any time.</li>
-</ul>
-<div class="btns"><a class="btn" href="familyguard/">See FamilyGuard</a><a class="btn plain" href="familyguard/plus">Plans and prices</a></div></div>
-<div class="stage safety">{phone("familyguard/img/map.webp", 600, 1304, "The FamilyGuard map with six people on it, and a list of where each one is")}</div>
-</div></section>
-
-<section class="part learn" id="learning"><div class="wrap two">
-<div class="cut"><div class="stage">{phone("img/kindergarten-balloons.webp", 540, 1178, "A Kindergarten game: pop the balloons with the number 18")}{phone("img/kindergarten-trail.webp", 540, 1178, "A trail of lessons with a bear in a top hat")}</div></div>
-<div>{title(school)}<h2>Their first letters, numbers and words</h2>
-<p class="lead">For children from 2 to 6. Every card is read aloud, so a child can start long before they can read.</p>
-<ul class="facts">
-<li><strong>Trace to write.</strong> An arrow leads the finger through A to Z and 0 to 9, in the right order.</li>
-<li><strong>Learn by playing.</strong> Pop the right balloon, feed the bear, build a word.</li>
-<li><strong>Nothing else on the screen.</strong> No ads, and no links that lead out of the app.</li>
-</ul>
-<div class="btns"><a class="btn" href="{school["appstore"]}">Get it on the App Store</a><a class="btn plain" href="{school["site"]}">See Kindergarten</a></div></div>
-</div></section>
-
-<section class="part" id="puzzles"><div class="wrap">
-<h2>Puzzle games for a quiet mind</h2>
-<p class="lead">For older children and grown-ups. Logic, numbers and pictures, with no ads between the levels and nothing that hurries you.</p>
-<div class="boards">
-{board("Sudoku Zen", "board-sudoku", "A sudoku that has just been started")}
-{board("Tile Match", "board-tile", "Tiles with waves, snow and leaves on them, laid out in a diamond")}
-{board("Orchard", "board-orchard", "A grid of coloured plots with two trees planted")}
-{board("Jigsaw Grove", "board-jigsaw", "Loose jigsaw pieces of a night sky")}
-</div>
-<p class="soon">Coming next: {", ".join(f'<a style="color:{BLUE};" href="{a["site"]}">{a["name"]}</a>' for a in soon[:-1])} and <a style="color:{BLUE};" href="{soon[-1]["site"]}">{soon[-1]["name"]}</a>.</p>
-</div></section>
-
-<section class="part web" id="safer-web"><div class="wrap">
-<h2>A safer web for the whole house</h2>
-<p class="lead">Two apps for iPhone and iPad: one keeps adult sites away from children, the other takes out ads and trackers.</p>
-<div class="two">{web}</div>
-</div></section>
-
-<section class="part" style="padding-bottom:20px;"><div class="wrap count">
-<h2>What you can count on from us</h2>
-<dl>
-<dt>No ads in our apps</dt><dd>Our apps are paid for by the people who choose to subscribe, not by advertisers.</dd>
-<dt>We say what an app needs to know</dt><dd>FamilyGuard needs a location to put you on the map, and only your groups see it. Every other app on this page
-that is out now collects no data at all, as its App Store page shows.</dd>
-<dt>Money back within 14 days</dt><dd>That holds for everything you will buy from us for Android. On iPhone and iPad, Apple handles purchases and refunds.
-<a class="go" href="pricing.html">Prices and refunds</a></dd>
-</dl></div></section>
-</main>
+{section("Family safety", "For parents", cards("family"), "background:#fff;")}
+{section("Learning", "For children", learning)}
+{section("Puzzle games", "For everyone", cards("games"), "background:#fff;")}
+{section("What we promise", "The standard", f'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));">{promise}</div>')}
 """ + footer()
-
-
-def app_links(a, short=False):
-    links = []
-    if a.get("appstore"):
-        links.append(f'<a class="go" href="{a["appstore"]}" aria-label="{a["name"]} on the App Store">App Store</a>')
-    if a.get("android"):
-        links.append(f'<a class="go" href="{a["android"]}" aria-label="{a["name"]} for Android">Android</a>')
-    if a.get("site") and not short:
-        links.append(f'<a class="go" href="{a["site"]}" aria-label="More about {a["name"]}">Learn more</a>')
-    return "".join(links)
 
 
 def page_apps():
-    css = f"""<style>
-  .group {{ display: grid; grid-template-columns: 1fr 2fr; gap: 20px 60px; padding: 46px 0; border-top: 1px solid {LINE}; scroll-margin-top: 84px; }}
-  .group h2 {{ font-size: 1.800rem; line-height: 1.150; }}
-  .group > div > p {{ margin: 8px 0 0; }}
-  .app {{ display: flex; gap: 20px; margin-bottom: 30px; }}
-  .app:last-child {{ margin-bottom: 0; }}
-  .app h3 {{ font-size: 1.250rem; font-weight: 700; }}
-  .app p {{ margin: 2px 0 8px; }}
-  .go {{ display: inline-block; color: {BLUE}; font-weight: 700; text-decoration: underline; text-underline-offset: .180em; margin-right: 22px; }}
-  @media (max-width: 760px) {{ .group {{ grid-template-columns: 1fr; }} }}
-</style>
-"""
-    row = lambda a: (f'<div class="app">{icon(a, 72)}<div><h3>{a["name"]}</h3><p>{a["tagline"]}'
-                     f'{"" if a.get("appstore") or a.get("android") else " Coming soon."}</p>{app_links(a)}</div></div>')
-    groups = "".join(f'<section class="group" id="{g["id"]}"><div><h2>{g["name"]}</h2><p>{g["line"]}</p></div>'
-                     f'<div>{"".join(row(a) for a in g["apps"])}</div></section>' for g in GROUPS)
-    return head("Apps | Smart Daddy", "Smart Daddy apps for family safety, learning, puzzle games and a safer web.", css) + header("apps.html") + f"""
-<main class="wrap" style="padding-top:64px;">
-<h1 style="font-size:clamp(2.200rem,4vw,3.200rem);line-height:1.080;">Our apps</h1>
-<p style="font-size:1.180rem;max-width:36em;margin:14px 0 48px;">For iPhone and iPad. FamilyGuard is on Android too, and more of our apps will follow.</p>
-{groups}
-</main>
+    rows = []
+    for i, a in enumerate(ALL):
+        cta = (f'<a href="{a["appstore"]}" target="_blank" rel="noopener noreferrer" '
+               f'style="display:inline-block;background:{a["color"]};color:#fff;font-family:Fredoka,sans-serif;'
+               f'font-weight:600;font-size:16px;padding:14px 26px;border-radius:15px;">Download on the App Store &rarr;</a>'
+               if a["appstore"] else
+               f'<a href="{a["site"]}" style="display:inline-block;background:{a["color"]};color:#fff;font-family:Fredoka,sans-serif;'
+               f'font-weight:600;font-size:16px;padding:14px 26px;border-radius:15px;">Get FamilyGuard &rarr;</a>' if a.get("android") else
+               f'<span style="display:inline-block;border:1px dashed {LINE};color:#8A93A6;font-family:Fredoka,sans-serif;'
+               f'font-weight:600;font-size:16px;padding:14px 26px;border-radius:15px;">Coming soon</span>')
+        text = f"""<div style="flex:1.2;min-width:16rem;">
+<h2 style="font-size:30px;margin-bottom:10px;">{a['full']}</h2>
+<p style="font-size:17px;">{a['tagline']}</p>
+<div style="margin-top:20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;">{cta}
+<a href="{SITE(a)}" style="color:{a['color']};font-weight:700;">Visit the site &rarr;</a></div></div>"""
+        art = f'<div style="flex:1;display:flex;justify-content:center;min-width:12rem;">{mark(a, 168, 38)}</div>'
+        order = [art, text] if i % 2 else [text, art]
+        rows.append('<div class="reveal" style="display:flex;gap:44px;align-items:center;'
+                    'flex-wrap:wrap;padding:38px 0;">' + "".join(order) + '</div>')
+    return head("Apps — SMART DADDY", "SMART DADDY's apps for family safety, learning and puzzles.") + header("apps.html") + f"""
+<section><div style="max-width:1180px;margin:0 auto;padding:72px 24px 24px;text-align:center;">
+<div class="reveal"><h1 style="font-size:40px;margin-bottom:14px;">Our apps</h1>
+<p style="font-size:18px;max-width:56ch;margin:0 auto;">For parents, for children and for a quiet half hour. No advertising in any of them.</p></div>
+</div></section>
+<section style="background:#fff;"><div style="max-width:1180px;margin:0 auto;padding:20px 24px 72px;">
+{''.join(rows)}
+</div></section>
 """ + footer()
 
 
-TEXT = 'class="wrap" style="max-width:760px;padding-top:64px;font-size:1.060rem;"'
-H1 = 'style="font-size:clamp(2.200rem,4vw,3rem);line-height:1.080;margin-bottom:18px;"'
-H2 = 'style="font-size:1.600rem;line-height:1.200;margin:38px 0 8px;"'
-
-
 def page_about():
-    a = lambda href, text: f'<a href="{href}" style="color:{BLUE};font-weight:700;">{text}</a>'
-    return head("About | Smart Daddy", "Who makes Smart Daddy's apps, and how we think about children, privacy and money.") + header("about.html") + f"""
-<main {TEXT}>
-<h1 {H1}>Apps we would give our own children</h1>
-<p>Smart Daddy is a small software company. We make apps for parents and for their children: to know that everyone is
-safe, to learn, to play, and to keep the worst of the web out of the house. Before we release one, we ask whether we would
-hand it to our own family.</p>
-<h2 {H2}>For parents</h2>
-<p>{a("familyguard/", "FamilyGuard")} puts the family on one map, with everyone's agreement. It isn't an app for watching someone
-in secret. SafeNet blocks adult sites, and Ad Blocker stops ads and trackers.</p>
-<h2 {H2}>For children</h2>
-<p>Kindergarten teaches letters, numbers and first words to children from 2 to 6. Older children, and their parents, will like
-our puzzle games. There are no ads in any of them.</p>
-<h2 {H2}>How we earn money</h2>
-<p>Our apps have a free part that is worth using. If you want more, you pay for it, and you can cancel whenever you like.
-See {a("pricing.html", "prices and refunds")}.</p>
-<h2 {H2}>The company</h2>
-<p>SMART DADDY (SMC-PRIVATE) LIMITED, Pakistan. Write to {a("mailto:support@smart-daddy.com", "support@smart-daddy.com")}. A person reads every
-message.</p>
-</main>
+    return head("About — SMART DADDY", "Why SMART DADDY builds apps for families without advertising.") + header("about.html") + f"""
+<section><div style="max-width:760px;margin:0 auto;padding:72px 24px;">
+<div class="reveal">
+<h1 style="font-size:40px;margin-bottom:18px;">Why we build this way</h1>
+<p style="font-size:18px;">SMART DADDY (SMC-PRIVATE) LIMITED makes apps we are happy to hand to
+our own families. That single test decides most of what we do.</p>
+<h2 style="font-size:24px;margin:34px 0 10px;">The economics most apps use are ugly</h2>
+<p>A free puzzle game usually pays for itself with advertising, an energy meter that runs out,
+or both. Both work by making the app worse until you pay — the advert interrupts you, the
+meter stops you. We do not want to build that, so our apps are free in a part that is
+genuinely worth playing, and the rest is bought outright, once or by subscription.</p>
+<h2 style="font-size:24px;margin:34px 0 10px;">Privacy is not a feature</h2>
+<p>Our games, Kindergarten, SafeNet and Ad Blocker collect no data about you. There is nothing to switch off, because there is
+nothing there. FamilyGuard has to know where you are to put you on the map: it shows that only to your own groups, after you
+have agreed, and you can stop sharing or delete it whenever you like.</p>
+<h2 style="font-size:24px;margin:34px 0 10px;">What we make</h2>
+<p>FamilyGuard puts a family on one map, with everyone's agreement. SafeNet and Ad Blocker do the unglamorous work of keeping
+the rest of the web out of the way. Kindergarten teaches letters and numbers without a single advert. Our puzzle games have a
+free part that stays free, and no timers pushing you anywhere.</p>
+<h2 style="font-size:24px;margin:34px 0 10px;">Talk to us</h2>
+<p>A person reads every message sent to
+<a href="mailto:support@smart-daddy.com" style="color:{BLUE};font-weight:700;">support@smart-daddy.com</a>,
+usually within two working days.</p>
+</div></div></section>
 """ + footer()
 
 
 def page_contact():
-    a = lambda href, text: f'<a href="{href}" style="color:{BLUE};font-weight:700;">{text}</a>'
-    return head("Contact | Smart Daddy", "Write to Smart Daddy about an app, a purchase or a refund.") + header("contact.html") + f"""
-<main {TEXT}>
-<h1 {H1}>Write to us</h1>
-<p style="font-size:1.500rem;margin:0 0 6px;">{a("mailto:support@smart-daddy.com", "support@smart-daddy.com")}</p>
-<p style="margin-top:0;">A person reads every message, and usually answers within two working days.</p>
-<h2 {H2}>Help with an app</h2>
-<p>Tell us which app it is, which phone or tablet you have, its system version, and what you see. Then we can help you sooner.</p>
-<h2 {H2}>A purchase or a refund</h2>
-<p>Bought on iPhone or iPad: Apple took the payment. Cancel in Settings, under your name and Subscriptions, and ask for a refund at
-{a("https://reportaproblem.apple.com", "reportaproblem.apple.com")}. For Android, see {a("pricing.html", "prices and refunds")}.</p>
-<h2 {H2}>Your data</h2>
-<p>Read our {a("privacy.html", "privacy policy")}. For FamilyGuard, here is {a("familyguard/privacy#delete", "how to be deleted")}.</p>
-<h2 {H2}>Company</h2>
-<p>SMART DADDY (SMC-PRIVATE) LIMITED, Pakistan</p>
-</main>
+    return head("Contact — SMART DADDY", "Get in touch with SMART DADDY.") + header("contact.html") + f"""
+<section><div style="max-width:760px;margin:0 auto;padding:72px 24px;">
+<div class="reveal" style="text-align:center;">
+<h1 style="font-size:40px;margin-bottom:14px;">Get in touch</h1>
+<p style="font-size:18px;">A person reads every message, usually within two working days.</p>
+<div class="card" style="margin-top:28px;text-align:left;">
+<h3 style="font-size:19px;margin-bottom:8px;">Support</h3>
+<p>Trouble with an app, a purchase that did not unlock, or a bug to report:
+<a href="mailto:support@smart-daddy.com" style="color:{BLUE};font-weight:700;">support@smart-daddy.com</a>.
+Telling us your device and its system version makes it much quicker to help.</p>
+<h3 style="font-size:19px;margin:24px 0 8px;">Purchases and refunds</h3>
+<p>For iPhone and iPad, Apple handles the billing. Cancel a subscription in <strong>Settings &rarr; your name &rarr;
+Subscriptions</strong>, and request refunds at
+<a href="https://reportaproblem.apple.com" style="color:{BLUE};font-weight:700;">reportaproblem.apple.com</a>.
+For Android, see <a href="pricing.html" style="color:{BLUE};font-weight:700;">prices and refunds</a>.</p>
+<h3 style="font-size:19px;margin:24px 0 8px;">Company</h3>
+<p>SMART DADDY (SMC-PRIVATE) LIMITED</p>
+</div></div></div></section>
 """ + footer()
 
 
@@ -517,7 +396,7 @@ def page_pricing():
     link = lambda href, text: f'<a href="{href}" style="color:{BLUE};font-weight:700;">{text}</a>'
     h2 = lambda text, anchor: f'<h2 id="{anchor}" style="font-size:25px;margin:40px 0 10px;scroll-margin-top:90px;">{text}</h2>'
     mail = "support@smart-daddy.com"
-    return head("Prices and refunds | SMART DADDY", "What SMART DADDY's apps cost, how to cancel, and how to get your money back.") + header("pricing.html") + f"""
+    return head("Prices and refunds | SMART DADDY", "What SMART DADDY's apps cost, how to cancel, and how to get your money back.") + header("") + f"""
 <section><div style="max-width:760px;margin:0 auto;padding:56px 24px 64px;font-size:17px;overflow-wrap:break-word;">
 <h1 style="font-size:38px;line-height:1.2;margin-bottom:12px;">Prices and refunds</h1>
 <p style="font-size:19px;margin:0;">SMART DADDY (SMC-PRIVATE) LIMITED makes {link("apps.html", "apps for families, and quiet games")}. This page says
@@ -556,7 +435,7 @@ to the card or account you paid with, and the subscription ends.</p>
 
 FG_APP_ID = "7H4C752A95.com.familyaura.carer"
 FG_STORE = "https://apps.apple.com/app/id6450408337"
-FG_BLUE = BLUE
+FG_BLUE = "#2E6BE6"
 # When the policy as written here starts to apply: set it to the day it goes live.
 FG_PRIVACY_DATE = "27 December 2026"
 
@@ -582,18 +461,18 @@ FG_ANDROID_RELEASES = "https://github.com/paxha/website-smart-daddy.com/releases
 
 FG_STEPS_CSS = """<style>
   .steps { list-style:none; margin:0; padding:0; display:grid; gap:14px; text-align:left; }
-  .steps li { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:center; background:#E6F6FE; border-radius:18px; padding:16px; }
-  .steps .shot { flex:none; width:128px; max-width:100%; overflow-wrap:anywhere; background:#fff; border:1px solid #BFE0F2; border-radius:14px;
+  .steps li { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:center; background:#F4F7FE; border-radius:18px; padding:16px; }
+  .steps .shot { flex:none; width:128px; max-width:100%; overflow-wrap:anywhere; background:#fff; border:1px solid #D9E2F5; border-radius:14px;
     padding:12px; font-size:11px; line-height:1.35; color:#3D485E; }
   .steps .row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
-  .steps .key { display:inline-block; background:#002B72; color:#fff; font-weight:700; border-radius:99px; padding:4px 12px; }
-  .steps .switch { flex:none; width:32px; height:19px; border-radius:99px; background:#002B72; position:relative; }
+  .steps .key { display:inline-block; background:#2E6BE6; color:#fff; font-weight:700; border-radius:99px; padding:4px 12px; }
+  .steps .switch { flex:none; width:32px; height:19px; border-radius:99px; background:#2E6BE6; position:relative; }
   .steps .switch::after { content:""; position:absolute; right:3px; top:3px; width:13px; height:13px; border-radius:50%; background:#fff; }
-  .steps b { display:block; font-family:Red Hat Display,sans-serif; font-weight:600; font-size:17px; color:#002B72; }
+  .steps b { display:block; font-family:Fredoka,sans-serif; font-weight:600; font-size:17px; color:#16233F; }
   .steps .say { flex:1 1 8rem; min-width:0; overflow-wrap:anywhere; font-size:15px; line-height:1.45; color:#5A6376; }
-  .big { display:block; background:#002B72; color:#fff; font-family:Red Hat Display,sans-serif; font-weight:600; font-size:20px;
+  .big { display:block; background:#2E6BE6; color:#fff; font-family:Fredoka,sans-serif; font-weight:600; font-size:20px;
     padding:18px 20px; border-radius:18px; }
-  .big:focus-visible, .steps a:focus-visible { outline:3px solid #002B72; outline-offset:3px; }
+  .big:focus-visible, .steps a:focus-visible { outline:3px solid #16233F; outline-offset:3px; }
   [hidden] { display:none !important; }
 </style>
 """
@@ -699,8 +578,8 @@ def page_fg_join():
 <p id="lead" style="font-size:17px;margin:0 0 26px;">Someone wants to share locations with you on
 <strong>FamilyGuard</strong>. You see each other on one map. No account, no password.</p>
 <div id="actions">
-<a id="open" href="#" style="display:block;background:{INK};color:#fff;font-family:Red Hat Display,sans-serif;font-weight:700;font-size:18px;padding:15px 20px;border-radius:10px;margin-bottom:12px;">Open in FamilyGuard</a>
-<a id="get" href="{FG_STORE}" style="display:block;border:1px solid {LINE};background:#fff;color:{INK};font-family:Red Hat Display,sans-serif;font-weight:700;font-size:18px;padding:15px 20px;border-radius:10px;">Get FamilyGuard</a>
+<a id="open" href="#" style="display:block;background:{FG_BLUE};color:#fff;font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;margin-bottom:12px;">Open in FamilyGuard</a>
+<a id="get" href="{FG_STORE}" style="display:block;border:1px solid {LINE};background:#fff;color:{INK};font-family:Fredoka,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;">Get FamilyGuard</a>
 <p id="how" style="font-size:14px;margin:22px 0 0;">Don't have FamilyGuard yet? Get it from the App Store, but don't open it there.
 <strong>Come back to this page</strong> and tap <strong>Open in FamilyGuard</strong>, or scan the code or tap the link again.
 The invite works for 24 hours.</p>
@@ -761,8 +640,8 @@ def page_fg_home():
     img = "familyguard/img"
     shot = lambda name, alt: (
         f'<img src="{img}/{name}.webp" width="600" height="1304" alt="{alt}" loading="lazy" '
-        f'style="display:block;width:100%;max-width:270px;height:auto;margin:0 auto;border-radius:13%/6%;border:7px solid {INK};background:{INK};'
-        f'">')
+        f'style="display:block;width:100%;max-width:270px;height:auto;margin:0 auto;border-radius:32px;border:1px solid {LINE};'
+        f'box-shadow:0 26px 50px -30px rgba(22,35,63,.5);">')
     card = lambda t, d: (f'<div class="card reveal"><h3 style="font-size:19px;margin-bottom:8px;">{t}</h3>'
                          f'<p style="margin:0;font-size:16px;">{d}</p></div>')
     cards = lambda items: '<div class="grid">' + "".join(card(t, d) for t, d in items) + '</div>'
@@ -770,7 +649,7 @@ def page_fg_home():
         f'<div class="card reveal"><h3 style="font-size:22px;margin-bottom:10px;">{t}</h3>'
         f'<ul style="margin:0;padding-left:20px;color:{INK_SOFT};font-size:16px;">'
         + "".join(f'<li style="margin:7px 0;">{i}</li>' for i in items) + '</ul></div>')
-    button = "display:inline-block;font-family:Red Hat Display,sans-serif;font-weight:700;font-size:17px;padding:15px 28px;border-radius:10px;"
+    button = "display:inline-block;font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;padding:15px 28px;border-radius:16px;"
 
     does = cards([
         ("One map", "See where each person is, how far away, and how long ago their phone last said so."),
@@ -796,12 +675,12 @@ def page_fg_home():
         ("When a location is late", "A phone that is off, offline or saving battery may not answer. You then see its last "
                                     "known place and how old it is. Don't rely on FamilyGuard in an emergency."),
     ])
-    plans = f"""<div class="grid">
+    plans = f"""<div class="grid" style="max-width:900px;margin:0 auto;">
 {plan("Free", ["Join as many groups as you are invited to", "Invite one person with your own link", "One answered ping an hour",
                "The map, phone check and directions"])}
 {plan("Plus", ["Invite more people: up to 50 in a group", "Follow people live, once they have agreed", "Pings without the hourly limit",
                "One person's Plus covers everyone in their groups"])}
-</div><p style="max-width:60ch;margin:26px 0 0;">Plus is a monthly or yearly subscription, bought in the iPhone and iPad
+</div><p style="text-align:center;max-width:60ch;margin:26px auto 0;">Plus is a monthly or yearly subscription, bought in the iPhone and iPad
 app. The price is shown there before you buy. It renews until you cancel it in your App Store settings. The people in your
 groups on Android are covered too, but Plus can't be bought in the Android app yet: see the
 {fg_link("familyguard/plus", "planned prices")}.</p>"""
@@ -809,15 +688,15 @@ groups on Android are covered too, but Plus can't be bought in the Android app y
                 "and there is no account or password. For iPhone, iPad and Android.",
                 '<base href="/">\n<link rel="canonical" href="https://smart-daddy.com/familyguard/">\n'
                 '<meta name="apple-itunes-app" content="app-id=6450408337">\n') + header("") + f"""
-<section><div style="max-width:1160px;margin:0 auto;padding:56px 24px 64px;display:flex;gap:44px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
-<div style="flex:1 1 min(20rem,100%);min-width:0;max-width:560px;">
+<section><div style="max-width:1180px;margin:0 auto;padding:56px 24px 64px;display:flex;gap:44px;align-items:center;justify-content:center;flex-wrap:wrap;">
+<div style="flex:1 1 20rem;max-width:560px;">
 <img src="{img}/icon.webp" width="88" height="88" alt="FamilyGuard app icon" style="display:block;border-radius:20px;margin-bottom:20px;">
 <h1 style="font-size:42px;line-height:1.12;margin-bottom:14px;">FamilyGuard: Live Family Map</h1>
 <p style="font-size:19px;margin:0 0 26px;">See your family and friends on one map. Type your name, send a link or show a
 QR code, and everyone who joins sees each other. No account, no password, no ads.</p>
 <div style="display:flex;gap:14px;flex-wrap:wrap;">
-<a href="{FG_STORE}" style="{button}background:{INK};color:#fff;">Get it on the App Store</a>
-<a href="familyguard/android/" style="{button}background:transparent;color:{INK};border:2px solid {INK};">Get it for Android</a>
+<a href="{FG_STORE}" style="{button}background:{FG_BLUE};color:#fff;">Get it on the App Store</a>
+<a href="familyguard/android/" style="{button}border:1px solid {LINE};background:#fff;color:{INK};">Get it for Android</a>
 </div>
 <p style="font-size:14px;margin:18px 0 0;">For iPhone and iPad with iOS 26 or later, and Android 10 or later. Free, with an
 optional Plus subscription.</p>
@@ -883,13 +762,13 @@ def page_fg_plus():
 <h1 style="font-size:38px;line-height:1.2;margin-bottom:12px;">FamilyGuard Plus</h1>
 <p style="font-size:19px;margin:0 0 22px;">FamilyGuard shows your family and friends on one map. Everyone agrees first, and it is free to use.
 Plus is a subscription for people who want more from it.</p>
-<div class="card" style="background:#E6F6FE;border-color:#BFE0F2;padding:18px 22px;"><p style="margin:0;color:{INK};"><strong>Plus for Android isn't on sale yet.</strong>
+<div class="card" style="background:#F4F7FE;border-color:#D9E2F5;padding:18px 22px;"><p style="margin:0;color:{INK};"><strong>Plus for Android isn't on sale yet.</strong>
 These are the prices it will have. On iPhone and iPad you buy Plus in the app, where the App Store shows its price.</p></div>
 {h2("What you get", "what")}
 <ul style="margin:0;padding-left:22px;color:{INK_SOFT};">{points}</ul>
 {h2("Prices for Android", "prices")}
 <div class="card" tabindex="0" role="region" aria-label="Prices for Android" style="padding:6px 10px 2px;overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:16px;">
-<thead><tr style="color:{INK};font-family:Red Hat Display,sans-serif;"><th scope="col" style="padding:12px;text-align:left;font-weight:600;">Where you live</th>
+<thead><tr style="color:{INK};font-family:Fredoka,sans-serif;"><th scope="col" style="padding:12px;text-align:left;font-weight:600;">Where you live</th>
 <th scope="col" style="padding:12px;text-align:left;font-weight:600;">A year</th><th scope="col" style="padding:12px;text-align:left;font-weight:600;">A month</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
 <p style="font-size:15px;">In US dollars. You see the exact price for your country, in its currency where we can, and any tax before you pay.

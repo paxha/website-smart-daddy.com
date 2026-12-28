@@ -1,43 +1,100 @@
 {
- "groups": [
+ "family": [
   {
-   "id": "family-safety",
-   "name": "Family safety",
-   "line": "Know that everyone got there.",
-   "apps": [
-    {"name": "FamilyGuard", "icon": "familyguard/img/icon.webp", "site": "familyguard/", "android": "familyguard/android/", "tagline": "Parents, children and the whole family on one map. Everyone agrees before they appear on it."}
-   ]
+   "name": "FamilyGuard",
+   "full": "FamilyGuard: Live Family Map",
+   "sub": null,
+   "site": "familyguard/",
+   "tagline": "Parents, children and the whole family on one map, so you know everyone is safe. Everyone agrees first.",
+   "color": "#2E6BE6",
+   "appstore": null,
+   "android": "familyguard/android/",
+   "icon": "familyguard/img/icon.webp"
   },
   {
-   "id": "learning",
-   "name": "Learning",
-   "line": "First letters, numbers and words.",
-   "apps": [
-    {"name": "Kindergarten", "icon": "img/icon-kindergarten.webp", "site": "https://kindergarten.smart-daddy.com", "appstore": "https://apps.apple.com/app/id6785229252", "tagline": "Spoken lessons, tracing and small games for children from 2 to 6."}
-   ]
+   "name": "SafeNet",
+   "full": "SafeNet: Parental Web Filter",
+   "sub": "safenet",
+   "tagline": "A parental web filter that blocks adult sites across every app, with a subscription.",
+   "color": "#2FBF9A",
+   "appstore": "https://apps.apple.com/app/id6504500993",
+   "glyph": "shield"
   },
   {
-   "id": "puzzles",
-   "name": "Puzzle games",
-   "line": "Something good to think about.",
-   "apps": [
-    {"name": "Sudoku Zen", "icon": "img/icon-sudokuzen.webp", "site": "https://sudokuzen.smart-daddy.com", "appstore": "https://apps.apple.com/app/id6806456065", "tagline": "Number puzzles in five grades, from Gentle to Master. You never have to guess."},
-    {"name": "Tile Match", "icon": "img/icon-tilematch.webp", "site": "https://tilematch.smart-daddy.com", "appstore": "https://apps.apple.com/app/id6806113390", "tagline": "Join two tiles with the same face. The line between them may bend twice."},
-    {"name": "Orchard", "icon": "img/icon-orchard.webp", "appstore": "https://apps.apple.com/app/id6808965564", "tagline": "One tree in every row, column and plot, and no two may touch."},
-    {"name": "Jigsaw Grove", "icon": "img/icon-jigsawgrove.webp", "site": "https://jigsawgrove.smart-daddy.com", "appstore": "https://apps.apple.com/app/id6806566437", "tagline": "Pick a picture and how many pieces to cut it into, and take as long as you like."},
-    {"name": "Crossword Daily", "glyph": "crossword", "color": "#2457c4", "site": "https://crossworddaily.smart-daddy.com", "tagline": "One hand-checked crossword every morning."},
-    {"name": "Word Trail", "glyph": "word", "color": "#a35f12", "site": "https://wordtrail.smart-daddy.com", "tagline": "Trace a trail through the letters and find every hidden word."},
-    {"name": "Trivia Quest", "glyph": "trivia", "color": "#5b4bd6", "site": "https://triviaquest.smart-daddy.com", "tagline": "Six categories, and an explanation with every answer."}
-   ]
+   "name": "Ad Blocker",
+   "full": "Ad Blocker: No Ads & Trackers",
+   "sub": "adblock",
+   "tagline": "Blocks ads and trackers in Safari for free, and in every app with Premium.",
+   "color": "#FF7A59",
+   "appstore": "https://apps.apple.com/app/id6504636980",
+   "glyph": "block"
+  }
+ ],
+ "learning": [
+  {
+   "name": "Kindergarten",
+   "full": "Kindergarten: ABC 123 Tracing",
+   "sub": "kindergarten",
+   "tagline": "Letters, numbers and first words for children from 2 to 6. Ad-free, and always will be.",
+   "color": "#2E6BE6",
+   "appstore": "https://apps.apple.com/app/id6785229252",
+   "glyph": "abc"
+  }
+ ],
+ "games": [
+  {
+   "name": "Tile Match",
+   "full": "Tile Match - Zen Paths",
+   "sub": "tilematch",
+   "tagline": "Join two tiles that carry the same face. The line may bend twice, and nothing hurries you.",
+   "color": "#22738f",
+   "appstore": "https://apps.apple.com/app/id6806113390",
+   "glyph": "tile"
   },
   {
-   "id": "safer-web",
-   "name": "Safer web",
-   "line": "Keep the bad parts of the internet out.",
-   "apps": [
-    {"name": "SafeNet", "icon": "img/icon-safenet.webp", "site": "https://safenet.smart-daddy.com", "appstore": "https://apps.apple.com/app/id6504500993", "tagline": "Blocks adult sites across every app and browser on a child's iPhone or iPad, with a subscription. No filter catches everything, but one tap turns it on."},
-    {"name": "Ad Blocker", "icon": "img/icon-adblock.webp", "site": "https://adblock.smart-daddy.com", "appstore": "https://apps.apple.com/app/id6504636980", "tagline": "Blocks ads and trackers in Safari for free, and in every app with Premium."}
-   ]
+   "name": "Sudoku Zen",
+   "full": "Sudoku Zen - Calm Numbers",
+   "sub": "sudokuzen",
+   "tagline": "Five grades from Gentle to Master, a daily puzzle shared by everyone, and no clock.",
+   "color": "#2f7d5f",
+   "appstore": "https://apps.apple.com/app/id6806456065",
+   "glyph": "sudoku"
+  },
+  {
+   "name": "Crossword Daily",
+   "full": "Crossword Daily - One a Day",
+   "sub": "crossworddaily",
+   "tagline": "One hand-checked crossword every morning, with the whole archive behind it.",
+   "color": "#2457c4",
+   "appstore": null,
+   "glyph": "crossword"
+  },
+  {
+   "name": "Word Trail",
+   "full": "Word Trail - Word Puzzles",
+   "sub": "wordtrail",
+   "tagline": "Trace a trail through the letters and find every word the board is hiding.",
+   "color": "#b5701f",
+   "appstore": null,
+   "glyph": "word"
+  },
+  {
+   "name": "Trivia Quest",
+   "full": "Trivia Quest - Quiz Daily",
+   "sub": "triviaquest",
+   "tagline": "Six categories, thousands of questions, and an explanation with every answer.",
+   "color": "#5b4bd6",
+   "appstore": null,
+   "glyph": "trivia"
+  },
+  {
+   "name": "Jigsaw Grove",
+   "full": "Jigsaw Grove - Puzzle Calm",
+   "sub": "jigsawgrove",
+   "tagline": "Pick a picture, pick how many pieces, and take as long as you like.",
+   "color": "#a3506a",
+   "appstore": "https://apps.apple.com/app/id6806566437",
+   "glyph": "jigsaw"
   }
  ]
 }
