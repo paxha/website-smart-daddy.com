@@ -34,8 +34,9 @@ HAT = ("m24,1c0-.552-.448-1-1-1s-.997.445-.999.996h0s-.009,2.069-.009,3.604c0,1.
 
 STYLE = f"""
   * {{ box-sizing: border-box; }}
-  html {{ scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }}
-  body {{ margin: 0; font-family: Red Hat Text,sans-serif; color: {INK}; background: {CREAM}; line-height: 1.6; overflow-x: hidden; }}
+  html {{ -webkit-text-size-adjust: 100%; }}
+  @media (prefers-reduced-motion: no-preference) {{ html {{ scroll-behavior: smooth; }} }}
+  body {{ margin: 0; font-family: Red Hat Text,sans-serif; color: {INK}; background: {CREAM}; line-height: 1.6; overflow-x: hidden; overflow-wrap: break-word; }}
   a {{ text-decoration: none; }}
   p a, li a {{ text-decoration: underline; text-underline-offset: .18em; }}
   :focus-visible {{ outline: 3px solid {INK}; outline-offset: 3px; border-radius: 4px; }}
@@ -53,10 +54,10 @@ STYLE = f"""
   .links {{ display: flex; gap: 30px; }}
   .links a {{ color: {INK}; font-weight: 500; padding: 8px 0; border-bottom: 3px solid transparent; }}
   .links a:hover, .links a[aria-current] {{ border-color: {SKY}; }}
-  .menu {{ display: none; font: 700 16px {FACE}; color: {INK}; background: none; border: 2px solid {INK}; border-radius: 8px; padding: 8px 14px; cursor: pointer; }}
+  .menu {{ display: none; font: 700 1rem {FACE}; color: {INK}; background: none; border: 2px solid {INK}; border-radius: 8px; padding: 8px 14px; cursor: pointer; }}
   @media (max-width: 760px) {{
     .top nav {{ flex-wrap: wrap; }}
-    .top .logo img {{ height: auto; width: min(199px,54vw); }}
+    .top .logo img {{ height: auto; width: min(199px,50vw); }}
     .js .menu {{ display: block; }}
     .links {{ flex-basis: 100%; flex-wrap: wrap; gap: 4px 24px; }}
     .js .links {{ display: none; flex-direction: column; gap: 0; }}
@@ -80,12 +81,13 @@ STYLE = f"""
   .foot::before {{ background: {SKY}; clip-path: polygon(0 100%,74% 26%,55% 100%); }}
   .foot::after {{ background: {INK}; clip-path: polygon(100% 0,100% 100%,60% 100%); }}
   .foot .cols {{ display: grid; gap: 34px; grid-template-columns: 1.6fr repeat(3,1fr); }}
+  .foot .cols > *, .two > *, .count > *, .boards > *, .group > *, .hero .wrap > *, .app > div {{ min-width: 0; }}
   .foot h2 {{ color: #fff; font-size: 17px; font-weight: 700; margin-bottom: 8px; letter-spacing: 0; }}
   .foot a {{ display: block; color: #D8E8FA; padding: 5px 0; }}
   .foot a:hover {{ color: #fff; text-decoration: underline; }}
   .foot p {{ color: #D8E8FA; margin: 16px 0 0; }}
   .foot p a {{ display: inline; }}
-  @media (max-width: 860px) {{ .foot .cols {{ grid-template-columns: 1fr 1fr; }} .foot .who {{ grid-column: 1/-1; }} }}
+  @media (max-width: 860px) {{ .foot .cols {{ grid-template-columns: repeat(auto-fit,minmax(min(9rem,100%),1fr)); }} .foot .who {{ grid-column: 1/-1; }} }}
 """
 
 # Only for the apps that have no icon in the App Store yet.
@@ -209,7 +211,7 @@ HOME_CSS = f"""<style>
   .part h2 {{ font-size: clamp(2rem,3.400vw,2.750rem); line-height: 1.100; letter-spacing: -.025em; }}
   .part .lead {{ font-size: 1.180rem; max-width: 34em; margin: 14px 0 0; }}
   .two {{ display: grid; grid-template-columns: 1fr 1fr; gap: 48px 72px; align-items: center; }}
-  .name {{ display: flex; align-items: center; gap: 14px; font: 700 1.300rem/1.300 {FACE}; color: {INK}; margin: 0 0 22px; }}
+  .name {{ display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font: 700 1.300rem/1.300 {FACE}; color: {INK}; margin: 0 0 22px; }}
   .facts {{ margin: 26px 0 0; padding: 0; list-style: none; }}
   .facts li {{ padding: 13px 0; border-top: 1px solid {LINE}; color: {INK_SOFT}; }}
   .facts strong {{ color: {INK}; }}
@@ -311,7 +313,7 @@ puzzle, and to keep the web clean.</p>
 <p class="lead">Parents, children, grandparents: everyone shares their location with each other, on one map. You see who has arrived, and who is still on the way.</p>
 <ul class="facts">
 <li><strong>Everyone agrees first.</strong> Nobody appears on the map until they join themselves.</li>
-<li><strong>Ask where someone is.</strong> Their phone answers with its place, and shows them who asked.</li>
+<li><strong>Ask where someone is.</strong> Their phone answers with its place, and a notification says who asked.</li>
 <li><strong>Follow someone on the way home.</strong> They see it in the app, and can stop it at any time.</li>
 </ul>
 <div class="btns"><a class="btn" href="familyguard/">See FamilyGuard</a><a class="btn plain" href="familyguard/plus">Plans and prices</a></div></div>
@@ -344,7 +346,7 @@ puzzle, and to keep the web clean.</p>
 
 <section class="part web" id="safer-web"><div class="wrap">
 <h2>A safer web for the whole house</h2>
-<p class="lead">Two apps for iPhone and iPad that stop pages before they open.</p>
+<p class="lead">Two apps for iPhone and iPad: one keeps adult sites away from children, the other takes out ads and trackers.</p>
 <div class="two">{web}</div>
 </div></section>
 
@@ -389,7 +391,7 @@ def page_apps():
                      f'{"" if a.get("appstore") else " Coming soon."}</p>{app_links(a)}</div></div>')
     groups = "".join(f'<section class="group" id="{g["id"]}"><div><h2>{g["name"]}</h2><p>{g["line"]}</p></div>'
                      f'<div>{"".join(row(a) for a in g["apps"])}</div></section>' for g in GROUPS)
-    return head("Apps | Smart Daddy", "Every Smart Daddy app: family safety, learning, puzzle games, a safer web and everyday tools.", css) + header("apps.html") + f"""
+    return head("Apps | Smart Daddy", "Every Smart Daddy app: family safety, learning, puzzle games and a safer web.", css) + header("apps.html") + f"""
 <main class="wrap" style="padding-top:64px;">
 <h1 style="font-size:clamp(2.200rem,4vw,3.200rem);line-height:1.080;">Our apps</h1>
 <p style="font-size:1.180rem;max-width:36em;margin:14px 0 48px;">For iPhone and iPad. FamilyGuard is on Android too, and more of our apps will follow.</p>
@@ -413,7 +415,7 @@ safe, to learn, to play, and to keep the worst of the web out of the house. Befo
 hand it to our own family.</p>
 <h2 {H2}>For parents</h2>
 <p>{a("familyguard/", "FamilyGuard")} puts the family on one map, with everyone's agreement. It isn't an app for watching someone
-in secret, and we won't make one. SafeNet blocks adult sites, and Ad Blocker stops ads and trackers.</p>
+in secret. SafeNet blocks adult sites, and Ad Blocker stops ads and trackers.</p>
 <h2 {H2}>For children</h2>
 <p>Kindergarten teaches letters, numbers and first words to children from 2 to 6. Older children, and their parents, will like
 our puzzle games. There are no ads in any of them.</p>
@@ -808,7 +810,7 @@ groups on Android are covered too, but Plus can't be bought in the Android app y
                 '<base href="/">\n<link rel="canonical" href="https://smart-daddy.com/familyguard/">\n'
                 '<meta name="apple-itunes-app" content="app-id=6450408337">\n') + header("") + f"""
 <section><div style="max-width:1160px;margin:0 auto;padding:56px 24px 64px;display:flex;gap:44px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
-<div style="flex:1 1 20rem;max-width:560px;">
+<div style="flex:1 1 min(20rem,100%);min-width:0;max-width:560px;">
 <img src="{img}/icon.webp" width="88" height="88" alt="FamilyGuard app icon" style="display:block;border-radius:20px;margin-bottom:20px;">
 <h1 style="font-size:42px;line-height:1.12;margin-bottom:14px;">FamilyGuard: Live Family Map</h1>
 <p style="font-size:19px;margin:0 0 26px;">See your family and friends on one map. Type your name, send a link or show a

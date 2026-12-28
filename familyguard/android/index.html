@@ -31,8 +31,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { margin: 0; font-family: Red Hat Text,sans-serif; color: #002B72; background: #F7FDFF; line-height: 1.6; overflow-x: hidden; }
+  html { -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { margin: 0; font-family: Red Hat Text,sans-serif; color: #002B72; background: #F7FDFF; line-height: 1.6; overflow-x: hidden; overflow-wrap: break-word; }
   a { text-decoration: none; }
   p a, li a { text-decoration: underline; text-underline-offset: .18em; }
   :focus-visible { outline: 3px solid #002B72; outline-offset: 3px; border-radius: 4px; }
@@ -50,10 +51,10 @@
   .links { display: flex; gap: 30px; }
   .links a { color: #002B72; font-weight: 500; padding: 8px 0; border-bottom: 3px solid transparent; }
   .links a:hover, .links a[aria-current] { border-color: #00B5F8; }
-  .menu { display: none; font: 700 16px Red Hat Display,sans-serif; color: #002B72; background: none; border: 2px solid #002B72; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  .menu { display: none; font: 700 1rem Red Hat Display,sans-serif; color: #002B72; background: none; border: 2px solid #002B72; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
   @media (max-width: 760px) {
     .top nav { flex-wrap: wrap; }
-    .top .logo img { height: auto; width: min(199px,54vw); }
+    .top .logo img { height: auto; width: min(199px,50vw); }
     .js .menu { display: block; }
     .links { flex-basis: 100%; flex-wrap: wrap; gap: 4px 24px; }
     .js .links { display: none; flex-direction: column; gap: 0; }
@@ -77,12 +78,13 @@
   .foot::before { background: #00B5F8; clip-path: polygon(0 100%,74% 26%,55% 100%); }
   .foot::after { background: #002B72; clip-path: polygon(100% 0,100% 100%,60% 100%); }
   .foot .cols { display: grid; gap: 34px; grid-template-columns: 1.6fr repeat(3,1fr); }
+  .foot .cols > *, .two > *, .count > *, .boards > *, .group > *, .hero .wrap > *, .app > div { min-width: 0; }
   .foot h2 { color: #fff; font-size: 17px; font-weight: 700; margin-bottom: 8px; letter-spacing: 0; }
   .foot a { display: block; color: #D8E8FA; padding: 5px 0; }
   .foot a:hover { color: #fff; text-decoration: underline; }
   .foot p { color: #D8E8FA; margin: 16px 0 0; }
   .foot p a { display: inline; }
-  @media (max-width: 860px) { .foot .cols { grid-template-columns: 1fr 1fr; } .foot .who { grid-column: 1/-1; } }
+  @media (max-width: 860px) { .foot .cols { grid-template-columns: repeat(auto-fit,minmax(min(9rem,100%),1fr)); } .foot .who { grid-column: 1/-1; } }
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -148,7 +150,7 @@ app that doesn't come from a store. After that, FamilyGuard tells you when there
 <div class="who"><img src="img/logo-white.svg" width="232" height="42" alt="Smart Daddy">
 <p>Apps for parents, children and the whole family.<br><a href="mailto:support@smart-daddy.com">support@smart-daddy.com</a></p></div>
 <div><h2>Family and learning</h2><a href="familyguard/">FamilyGuard</a><a href="https://kindergarten.smart-daddy.com">Kindergarten</a><a href="https://safenet.smart-daddy.com">SafeNet</a><a href="https://adblock.smart-daddy.com">Ad Blocker</a></div>
-<div><h2>Puzzle games</h2><a href="https://sudokuzen.smart-daddy.com">Sudoku Zen</a><a href="https://tilematch.smart-daddy.com">Tile Match</a><a href="https://orchard.smart-daddy.com">Orchard</a><a href="https://jigsawgrove.smart-daddy.com">Jigsaw Grove</a><a href="https://crossworddaily.smart-daddy.com">Crossword Daily</a><a href="https://wordtrail.smart-daddy.com">Word Trail</a><a href="https://triviaquest.smart-daddy.com">Trivia Quest</a></div>
+<div><h2>Puzzle games</h2><a href="https://sudokuzen.smart-daddy.com">Sudoku Zen</a><a href="https://tilematch.smart-daddy.com">Tile Match</a><a href="https://apps.apple.com/app/id6808965564">Orchard</a><a href="https://jigsawgrove.smart-daddy.com">Jigsaw Grove</a><a href="https://crossworddaily.smart-daddy.com">Crossword Daily</a><a href="https://wordtrail.smart-daddy.com">Word Trail</a><a href="https://triviaquest.smart-daddy.com">Trivia Quest</a></div>
 <div><h2>Company</h2><a href="about.html">About</a><a href="contact.html">Contact</a><a href="pricing.html">Prices and refunds</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
 </div><p style="margin-top:40px;font-size:15px;">&copy; 2026 SMART DADDY (SMC-PRIVATE) LIMITED</p></div></footer>
 </body>

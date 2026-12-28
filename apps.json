@@ -5,9 +5,7 @@
    "name": "Family safety",
    "line": "Know that everyone got there.",
    "apps": [
-    {"name": "FamilyGuard", "icon": "familyguard/img/icon.webp", "site": "familyguard/", "appstore": "https://apps.apple.com/app/id6450408337",
-     "android": "familyguard/android/",
-     "tagline": "Parents, children and the whole family on one map. Everyone agrees before they appear on it."}
+    {"name": "FamilyGuard", "icon": "familyguard/img/icon.webp", "site": "familyguard/", "android": "familyguard/android/", "tagline": "Parents, children and the whole family on one map. Everyone agrees before they appear on it."}
    ]
   },
   {
@@ -15,8 +13,7 @@
    "name": "Learning",
    "line": "First letters, numbers and words.",
    "apps": [
-    {"name": "Kindergarten", "icon": "img/icon-kindergarten.webp", "site": "https://kindergarten.smart-daddy.com", "appstore": "https://apps.apple.com/app/id6785229252",
-     "tagline": "Spoken lessons, tracing and small games for children from 2 to 6."}
+    {"name": "Kindergarten", "icon": "img/icon-kindergarten.webp", "site": "https://kindergarten.smart-daddy.com", "appstore": "https://apps.apple.com/app/id6785229252", "tagline": "Spoken lessons, tracing and small games for children from 2 to 6."}
    ]
   },
   {
@@ -24,20 +21,13 @@
    "name": "Puzzle games",
    "line": "Something good to think about.",
    "apps": [
-    {"name": "Sudoku Zen", "icon": "img/icon-sudokuzen.webp", "site": "https://sudokuzen.smart-daddy.com", "appstore": "https://apps.apple.com/app/id6806456065",
-     "tagline": "Number puzzles in five grades, from Gentle to Master. You never have to guess."},
-    {"name": "Tile Match", "icon": "img/icon-tilematch.webp", "site": "https://tilematch.smart-daddy.com", "appstore": "https://apps.apple.com/app/id6806113390",
-     "tagline": "Join two tiles with the same face. The line between them may bend twice."},
-    {"name": "Orchard", "icon": "img/icon-orchard.webp", "site": "https://orchard.smart-daddy.com", "appstore": "https://apps.apple.com/app/id6808965564",
-     "tagline": "One tree in every row, column and plot, and no two may touch."},
-    {"name": "Jigsaw Grove", "icon": "img/icon-jigsawgrove.webp", "site": "https://jigsawgrove.smart-daddy.com", "appstore": "https://apps.apple.com/app/id6806566437",
-     "tagline": "Pick a picture and how many pieces to cut it into, and take as long as you like."},
-    {"name": "Crossword Daily", "glyph": "crossword", "color": "#2457c4", "site": "https://crossworddaily.smart-daddy.com",
-     "tagline": "One hand-checked crossword every morning."},
-    {"name": "Word Trail", "glyph": "word", "color": "#a35f12", "site": "https://wordtrail.smart-daddy.com",
-     "tagline": "Trace a trail through the letters and find every hidden word."},
-    {"name": "Trivia Quest", "glyph": "trivia", "color": "#5b4bd6", "site": "https://triviaquest.smart-daddy.com",
-     "tagline": "Six categories, and an explanation with every answer."}
+    {"name": "Sudoku Zen", "icon": "img/icon-sudokuzen.webp", "site": "https://sudokuzen.smart-daddy.com", "appstore": "https://apps.apple.com/app/id6806456065", "tagline": "Number puzzles in five grades, from Gentle to Master. You never have to guess."},
+    {"name": "Tile Match", "icon": "img/icon-tilematch.webp", "site": "https://tilematch.smart-daddy.com", "appstore": "https://apps.apple.com/app/id6806113390", "tagline": "Join two tiles with the same face. The line between them may bend twice."},
+    {"name": "Orchard", "icon": "img/icon-orchard.webp", "appstore": "https://apps.apple.com/app/id6808965564", "tagline": "One tree in every row, column and plot, and no two may touch."},
+    {"name": "Jigsaw Grove", "icon": "img/icon-jigsawgrove.webp", "site": "https://jigsawgrove.smart-daddy.com", "appstore": "https://apps.apple.com/app/id6806566437", "tagline": "Pick a picture and how many pieces to cut it into, and take as long as you like."},
+    {"name": "Crossword Daily", "glyph": "crossword", "color": "#2457c4", "site": "https://crossworddaily.smart-daddy.com", "tagline": "One hand-checked crossword every morning."},
+    {"name": "Word Trail", "glyph": "word", "color": "#a35f12", "site": "https://wordtrail.smart-daddy.com", "tagline": "Trace a trail through the letters and find every hidden word."},
+    {"name": "Trivia Quest", "glyph": "trivia", "color": "#5b4bd6", "site": "https://triviaquest.smart-daddy.com", "tagline": "Six categories, and an explanation with every answer."}
    ]
   },
   {
@@ -45,23 +35,8 @@
    "name": "Safer web",
    "line": "Keep the bad parts of the internet out.",
    "apps": [
-    {"name": "SafeNet", "icon": "img/icon-safenet.webp", "site": "https://safenet.smart-daddy.com", "appstore": "https://apps.apple.com/app/id6504500993",
-     "tagline": "Blocks adult sites in every app and browser on a child's iPhone or iPad. You turn it on with one tap."},
-    {"name": "Ad Blocker", "icon": "img/icon-adblock.webp", "site": "https://adblock.smart-daddy.com", "appstore": "https://apps.apple.com/app/id6504636980",
-     "tagline": "Blocks ads and trackers in Safari for free, and in every app with Premium."}
-   ]
-  },
-  {
-   "id": "everyday",
-   "name": "Everyday tools",
-   "line": "For the grown-ups' to-do list.",
-   "apps": [
-    {"name": "Pixsift", "icon": "img/icon-pixsift.webp", "appstore": "https://apps.apple.com/app/id6837248978",
-     "tagline": "Finds the duplicate and blurry photos that fill your phone, and helps you clear them out."},
-    {"name": "Invocio", "icon": "img/icon-invocio.webp", "appstore": "https://apps.apple.com/app/id6837893424",
-     "tagline": "Makes invoices and estimates, sends them as PDFs and shows who has paid."},
-    {"name": "Dosebird", "icon": "img/icon-dosebird.webp", "appstore": "https://apps.apple.com/app/id6838307955",
-     "tagline": "Keeps track of GLP-1 doses, weight and how you feel, to show your doctor."}
+    {"name": "SafeNet", "icon": "img/icon-safenet.webp", "site": "https://safenet.smart-daddy.com", "appstore": "https://apps.apple.com/app/id6504500993", "tagline": "Blocks adult sites across every app and browser on a child's iPhone or iPad, with a subscription. No filter catches everything, but one tap turns it on."},
+    {"name": "Ad Blocker", "icon": "img/icon-adblock.webp", "site": "https://adblock.smart-daddy.com", "appstore": "https://apps.apple.com/app/id6504636980", "tagline": "Blocks ads and trackers in Safari for free, and in every app with Premium."}
    ]
   }
  ]

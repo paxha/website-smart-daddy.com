@@ -45,7 +45,7 @@
   .part h2 { font-size: clamp(2rem,3.400vw,2.750rem); line-height: 1.100; letter-spacing: -.025em; }
   .part .lead { font-size: 1.180rem; max-width: 34em; margin: 14px 0 0; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 72px; align-items: center; }
-  .name { display: flex; align-items: center; gap: 14px; font: 700 1.300rem/1.300 Red Hat Display,sans-serif; color: #002B72; margin: 0 0 22px; }
+  .name { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font: 700 1.300rem/1.300 Red Hat Display,sans-serif; color: #002B72; margin: 0 0 22px; }
   .facts { margin: 26px 0 0; padding: 0; list-style: none; }
   .facts li { padding: 13px 0; border-top: 1px solid #D3E3F0; color: #41557F; }
   .facts strong { color: #002B72; }
@@ -96,8 +96,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-  body { margin: 0; font-family: Red Hat Text,sans-serif; color: #002B72; background: #F7FDFF; line-height: 1.6; overflow-x: hidden; }
+  html { -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body { margin: 0; font-family: Red Hat Text,sans-serif; color: #002B72; background: #F7FDFF; line-height: 1.6; overflow-x: hidden; overflow-wrap: break-word; }
   a { text-decoration: none; }
   p a, li a { text-decoration: underline; text-underline-offset: .18em; }
   :focus-visible { outline: 3px solid #002B72; outline-offset: 3px; border-radius: 4px; }
@@ -115,10 +116,10 @@
   .links { display: flex; gap: 30px; }
   .links a { color: #002B72; font-weight: 500; padding: 8px 0; border-bottom: 3px solid transparent; }
   .links a:hover, .links a[aria-current] { border-color: #00B5F8; }
-  .menu { display: none; font: 700 16px Red Hat Display,sans-serif; color: #002B72; background: none; border: 2px solid #002B72; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  .menu { display: none; font: 700 1rem Red Hat Display,sans-serif; color: #002B72; background: none; border: 2px solid #002B72; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
   @media (max-width: 760px) {
     .top nav { flex-wrap: wrap; }
-    .top .logo img { height: auto; width: min(199px,54vw); }
+    .top .logo img { height: auto; width: min(199px,50vw); }
     .js .menu { display: block; }
     .links { flex-basis: 100%; flex-wrap: wrap; gap: 4px 24px; }
     .js .links { display: none; flex-direction: column; gap: 0; }
@@ -142,12 +143,13 @@
   .foot::before { background: #00B5F8; clip-path: polygon(0 100%,74% 26%,55% 100%); }
   .foot::after { background: #002B72; clip-path: polygon(100% 0,100% 100%,60% 100%); }
   .foot .cols { display: grid; gap: 34px; grid-template-columns: 1.6fr repeat(3,1fr); }
+  .foot .cols > *, .two > *, .count > *, .boards > *, .group > *, .hero .wrap > *, .app > div { min-width: 0; }
   .foot h2 { color: #fff; font-size: 17px; font-weight: 700; margin-bottom: 8px; letter-spacing: 0; }
   .foot a { display: block; color: #D8E8FA; padding: 5px 0; }
   .foot a:hover { color: #fff; text-decoration: underline; }
   .foot p { color: #D8E8FA; margin: 16px 0 0; }
   .foot p a { display: inline; }
-  @media (max-width: 860px) { .foot .cols { grid-template-columns: 1fr 1fr; } .foot .who { grid-column: 1/-1; } }
+  @media (max-width: 860px) { .foot .cols { grid-template-columns: repeat(auto-fit,minmax(min(9rem,100%),1fr)); } .foot .who { grid-column: 1/-1; } }
 </style>
 <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -179,7 +181,7 @@ puzzle, and to keep the web clean.</p>
 <p class="lead">Parents, children, grandparents: everyone shares their location with each other, on one map. You see who has arrived, and who is still on the way.</p>
 <ul class="facts">
 <li><strong>Everyone agrees first.</strong> Nobody appears on the map until they join themselves.</li>
-<li><strong>Ask where someone is.</strong> Their phone answers with its place, and shows them who asked.</li>
+<li><strong>Ask where someone is.</strong> Their phone answers with its place, and a notification says who asked.</li>
 <li><strong>Follow someone on the way home.</strong> They see it in the app, and can stop it at any time.</li>
 </ul>
 <div class="btns"><a class="btn" href="familyguard/">See FamilyGuard</a><a class="btn plain" href="familyguard/plus">Plans and prices</a></div></div>
@@ -212,8 +214,8 @@ puzzle, and to keep the web clean.</p>
 
 <section class="part web" id="safer-web"><div class="wrap">
 <h2>A safer web for the whole house</h2>
-<p class="lead">Two apps for iPhone and iPad that stop pages before they open.</p>
-<div class="two"><div><img class="icon" src="img/icon-safenet.webp" width="88" height="88" alt=""><h3>SafeNet</h3><p>Blocks adult sites in every app and browser on a child's iPhone or iPad. You turn it on with one tap.</p><a class="go" href="https://apps.apple.com/app/id6504500993" aria-label="SafeNet on the App Store">App Store</a><a class="go" href="https://safenet.smart-daddy.com" aria-label="More about SafeNet">Learn more</a></div><div><img class="icon" src="img/icon-adblock.webp" width="88" height="88" alt=""><h3>Ad Blocker</h3><p>Blocks ads and trackers in Safari for free, and in every app with Premium.</p><a class="go" href="https://apps.apple.com/app/id6504636980" aria-label="Ad Blocker on the App Store">App Store</a><a class="go" href="https://adblock.smart-daddy.com" aria-label="More about Ad Blocker">Learn more</a></div></div>
+<p class="lead">Two apps for iPhone and iPad: one keeps adult sites away from children, the other takes out ads and trackers.</p>
+<div class="two"><div><img class="icon" src="img/icon-safenet.webp" width="88" height="88" alt=""><h3>SafeNet</h3><p>Blocks adult sites across every app and browser on a child's iPhone or iPad, with a subscription. No filter catches everything, but one tap turns it on.</p><a class="go" href="https://apps.apple.com/app/id6504500993" aria-label="SafeNet on the App Store">App Store</a><a class="go" href="https://safenet.smart-daddy.com" aria-label="More about SafeNet">Learn more</a></div><div><img class="icon" src="img/icon-adblock.webp" width="88" height="88" alt=""><h3>Ad Blocker</h3><p>Blocks ads and trackers in Safari for free, and in every app with Premium.</p><a class="go" href="https://apps.apple.com/app/id6504636980" aria-label="Ad Blocker on the App Store">App Store</a><a class="go" href="https://adblock.smart-daddy.com" aria-label="More about Ad Blocker">Learn more</a></div></div>
 </div></section>
 
 <section class="part" style="padding-bottom:20px;"><div class="wrap count">
@@ -230,7 +232,7 @@ that is out now collects no data at all, as its App Store page shows.</dd>
 <div class="who"><img src="img/logo-white.svg" width="232" height="42" alt="Smart Daddy">
 <p>Apps for parents, children and the whole family.<br><a href="mailto:support@smart-daddy.com">support@smart-daddy.com</a></p></div>
 <div><h2>Family and learning</h2><a href="familyguard/">FamilyGuard</a><a href="https://kindergarten.smart-daddy.com">Kindergarten</a><a href="https://safenet.smart-daddy.com">SafeNet</a><a href="https://adblock.smart-daddy.com">Ad Blocker</a></div>
-<div><h2>Puzzle games</h2><a href="https://sudokuzen.smart-daddy.com">Sudoku Zen</a><a href="https://tilematch.smart-daddy.com">Tile Match</a><a href="https://orchard.smart-daddy.com">Orchard</a><a href="https://jigsawgrove.smart-daddy.com">Jigsaw Grove</a><a href="https://crossworddaily.smart-daddy.com">Crossword Daily</a><a href="https://wordtrail.smart-daddy.com">Word Trail</a><a href="https://triviaquest.smart-daddy.com">Trivia Quest</a></div>
+<div><h2>Puzzle games</h2><a href="https://sudokuzen.smart-daddy.com">Sudoku Zen</a><a href="https://tilematch.smart-daddy.com">Tile Match</a><a href="https://apps.apple.com/app/id6808965564">Orchard</a><a href="https://jigsawgrove.smart-daddy.com">Jigsaw Grove</a><a href="https://crossworddaily.smart-daddy.com">Crossword Daily</a><a href="https://wordtrail.smart-daddy.com">Word Trail</a><a href="https://triviaquest.smart-daddy.com">Trivia Quest</a></div>
 <div><h2>Company</h2><a href="about.html">About</a><a href="contact.html">Contact</a><a href="pricing.html">Prices and refunds</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
 </div><p style="margin-top:40px;font-size:15px;">&copy; 2026 SMART DADDY (SMC-PRIVATE) LIMITED</p></div></footer>
 </body>

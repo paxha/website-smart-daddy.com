@@ -10,8 +10,8 @@ The company site of **SMART DADDY (SMC-PRIVATE) LIMITED**: apps for parents, chi
 python3 build_dist_site.py
 ```
 
-- `apps.json`: the apps, by kind. An app added here is on the apps page and, unless it is
-  an everyday tool, in the footer.
+- `apps.json`: the apps, by kind. An app added here is on the apps page and in the footer.
+  Pixsift, Invocio and Dosebird are left out until the terms and privacy policy cover them.
 - `build_dist_site.py`: the generator, with the shared header, footer and styles, and the home page.
 - `img/`: `logo.svg` is traced from the company's letterhead, whose navy (#002B72) and
   sky blue (#00B5F8) are the site's colours. The app pictures come from their App Store pages.
