@@ -19,7 +19,8 @@
   body { margin: 0; font-family: Red Hat Text,sans-serif; color: #002B72; background: #F7FDFF; line-height: 1.6; overflow-x: hidden; }
   a { text-decoration: none; }
   p a, li a { text-decoration: underline; text-underline-offset: .18em; }
-  :focus-visible { outline: 3px solid #00B5F8; outline-offset: 3px; border-radius: 4px; }
+  :focus-visible { outline: 3px solid #002B72; outline-offset: 3px; border-radius: 4px; }
+  .foot :focus-visible { outline-color: #00B5F8; }
   h1,h2,h3 { font-family: Red Hat Display,sans-serif; font-weight: 800; color: #002B72; margin: 0; letter-spacing: -.015em; line-height: 1.200; text-wrap: balance; }
   p { color: #41557F; }
   img { max-width: 100%; }
@@ -55,11 +56,10 @@
   .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit,minmax(min(17rem,100%),1fr)); }
   .icon { display: block; flex: none; border-radius: 23%; }
 
-  .foot { position: relative; background: #002B72; color: #fff; margin-top: 90px; padding: 56px 0 34px; }
-  .foot::before { content: ""; position: absolute; left: 0; right: 0; bottom: 99%; height: 60px; background: #002B72;
-    clip-path: polygon(100% 0,100% 100%,58% 100%); }
-  .foot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 99.5%; height: 34px; background: #00B5F8;
-    clip-path: polygon(74% 0,56.5% 100%,34% 100%); }
+  .foot { position: relative; background: #002B72; color: #fff; margin-top: 150px; padding: 56px 0 34px; }
+  .foot::before, .foot::after { content: ""; position: absolute; right: 0; bottom: calc(100% - 1px); width: min(420px,64vw); height: 130px; }
+  .foot::before { background: #00B5F8; clip-path: polygon(0 100%,74% 26%,55% 100%); }
+  .foot::after { background: #002B72; clip-path: polygon(100% 0,100% 100%,60% 100%); }
   .foot .cols { display: grid; gap: 34px; grid-template-columns: 1.6fr repeat(3,1fr); }
   .foot h2 { color: #fff; font-size: 17px; font-weight: 700; margin-bottom: 8px; letter-spacing: 0; }
   .foot a { display: block; color: #D8E8FA; padding: 5px 0; }
@@ -92,18 +92,18 @@ battery level. In a group with Plus they can also follow you live, and your phon
 turned off its notifications: your location is shared then too. There is no account, no advertising, no analytics and no
 tracking for ads. We never sell your data. You can delete it in the app at any time. Removing the app does not
 delete it: your groups keep seeing your last location.</p></div>
-<p style="font-size:15px;margin-top:22px;"><a href="familyguard/privacy#keep" style="color:#2E6BE6;font-weight:700;">What we keep</a> &nbsp;·&nbsp; <a href="familyguard/privacy#who" style="color:#2E6BE6;font-weight:700;">Who sees it</a> &nbsp;·&nbsp; <a href="familyguard/privacy#asking" style="color:#2E6BE6;font-weight:700;">Pings and fresh locations</a> &nbsp;·&nbsp; <a href="familyguard/privacy#live" style="color:#2E6BE6;font-weight:700;">Live</a> &nbsp;·&nbsp; <a href="familyguard/privacy#services" style="color:#2E6BE6;font-weight:700;">Services we use</a> &nbsp;·&nbsp; <a href="familyguard/privacy#how-long" style="color:#2E6BE6;font-weight:700;">How long we keep it</a> &nbsp;·&nbsp; <a href="familyguard/privacy#delete" style="color:#2E6BE6;font-weight:700;">Deleting your data</a> &nbsp;·&nbsp; <a href="familyguard/privacy#choices" style="color:#2E6BE6;font-weight:700;">Your choices</a> &nbsp;·&nbsp; <a href="familyguard/privacy#children" style="color:#2E6BE6;font-weight:700;">Children</a> &nbsp;·&nbsp; <a href="familyguard/privacy#contact" style="color:#2E6BE6;font-weight:700;">Contact</a></p>
+<p style="font-size:15px;margin-top:22px;"><a href="familyguard/privacy#keep" style="color:#0A4FC0;font-weight:700;">What we keep</a> &nbsp;·&nbsp; <a href="familyguard/privacy#who" style="color:#0A4FC0;font-weight:700;">Who sees it</a> &nbsp;·&nbsp; <a href="familyguard/privacy#asking" style="color:#0A4FC0;font-weight:700;">Pings and fresh locations</a> &nbsp;·&nbsp; <a href="familyguard/privacy#live" style="color:#0A4FC0;font-weight:700;">Live</a> &nbsp;·&nbsp; <a href="familyguard/privacy#services" style="color:#0A4FC0;font-weight:700;">Services we use</a> &nbsp;·&nbsp; <a href="familyguard/privacy#how-long" style="color:#0A4FC0;font-weight:700;">How long we keep it</a> &nbsp;·&nbsp; <a href="familyguard/privacy#delete" style="color:#0A4FC0;font-weight:700;">Deleting your data</a> &nbsp;·&nbsp; <a href="familyguard/privacy#choices" style="color:#0A4FC0;font-weight:700;">Your choices</a> &nbsp;·&nbsp; <a href="familyguard/privacy#children" style="color:#0A4FC0;font-weight:700;">Children</a> &nbsp;·&nbsp; <a href="familyguard/privacy#contact" style="color:#0A4FC0;font-weight:700;">Contact</a></p>
 
 <h2 id="keep" style="font-size:24px;margin:34px 0 10px;scroll-margin-top:90px;">What we keep</h2>
 <p><strong>Your name</strong>, as you typed it, so people in your groups know who you are.</p>
 <p><strong>Your location</strong>: one pin per group, with its accuracy, its time and, if you stayed somewhere, since when.
 Each new pin replaces the last one; we keep no history of where you have been. Your phone sends it mostly when you move, also while the
 app is closed if you allowed that. In a group with Plus it can send it more often while someone has the app open, all the time if you agreed to that: see
-<a href="familyguard/privacy#asking" style="color:#2E6BE6;font-weight:700;">Pings and fresh locations</a>.</p>
+<a href="familyguard/privacy#asking" style="color:#0A4FC0;font-weight:700;">Pings and fresh locations</a>.</p>
 <p><strong>Your phone's battery</strong>: how full it is and whether it is charging, only if you agreed to it: see
-<a href="familyguard/privacy#choices" style="color:#2E6BE6;font-weight:700;">Your choices</a>. It is sent only together with your location and
+<a href="familyguard/privacy#choices" style="color:#0A4FC0;font-weight:700;">Your choices</a>. It is sent only together with your location and
 stored only with your latest pin and live position, so each new one replaces it. We keep no history of it.</p>
-<p><strong>Your live location</strong>, only while someone follows you. See <a href="familyguard/privacy#live" style="color:#2E6BE6;font-weight:700;">Live</a>.</p>
+<p><strong>Your live location</strong>, only while someone follows you. See <a href="familyguard/privacy#live" style="color:#0A4FC0;font-weight:700;">Live</a>.</p>
 <p><strong>Your groups</strong>: who is in each one, who started it, when you joined, whether you are sharing, when you agreed to Live,
 and which version of the agreement in the app you said yes to.</p>
 <p><strong>A random identifier</strong> that our sign-in service (Firebase) gives you instead of an account, and your phones' push
@@ -142,7 +142,7 @@ is getting old. In a group with Plus, it asks again from time to time while it i
 about 10 minutes, and longer while it moves, with a quiet notification that your group is checking where you are. You don't get a notification that says who opened the app.</p>
 <p><strong>While someone has the app open, in a group with Plus, and only if you agreed to it,</strong> your phone may keep sending its location
 by itself, several times a minute while you move. All your groups then see your pin move. This is part of the one agreement in the app: see
-<a href="familyguard/privacy#choices" style="color:#2E6BE6;font-weight:700;">Your choices</a>.</p>
+<a href="familyguard/privacy#choices" style="color:#0A4FC0;font-weight:700;">Your choices</a>.</p>
 <ul style="color:#41557F;padding-left:22px;">
 <li style="margin:9px 0;"><strong>Your phone shows it</strong> if FamilyGuard isn't open there: an iPhone with the location indicator of iOS, an
 Android phone with the quiet notification, unless you turned notifications off. Neither says who is looking. An iPhone does this in the background only if location access is set to
@@ -190,17 +190,17 @@ clean-up, normally within about half an hour. The note is normally deleted withi
 <p>These companies process data so that FamilyGuard can work, under their own terms and privacy policies:</p>
 <ul style="color:#41557F;padding-left:22px;">
 <li style="margin:9px 0;"><strong>Google Firebase and Google Cloud</strong> store the data above on our behalf, in the United States, and run our
-server. <a href="https://firebase.google.com/support/privacy" style="color:#2E6BE6;font-weight:700;">Firebase privacy</a></li>
+server. <a href="https://firebase.google.com/support/privacy" style="color:#0A4FC0;font-weight:700;">Firebase privacy</a></li>
 <li style="margin:9px 0;"><strong>Apple's and Google's push services</strong> carry pings, Live requests and notifications to phones. A
 notification can contain the name of the person who asks or joins.</li>
 <li style="margin:9px 0;"><strong>Maps</strong>: Apple Maps on iPhone, Google Maps on Android. To draw the map and turn a pin into an address, your app
 sends them the area you look at and the positions of the people you see.
-<a href="https://www.apple.com/legal/privacy/" style="color:#2E6BE6;font-weight:700;">Apple privacy</a> · <a href="https://policies.google.com/privacy" style="color:#2E6BE6;font-weight:700;">Google privacy</a></li>
+<a href="https://www.apple.com/legal/privacy/" style="color:#0A4FC0;font-weight:700;">Apple privacy</a> · <a href="https://policies.google.com/privacy" style="color:#0A4FC0;font-weight:700;">Google privacy</a></li>
 <li style="margin:9px 0;"><strong>Apple App Attest and Google Play Integrity</strong> help our server tell the real app from a fake one.</li>
 <li style="margin:9px 0;"><strong>The App Store and Google Play</strong> confirm Plus subscriptions.</li>
 <li style="margin:9px 0;"><strong>GitHub</strong> hosts this website and the Android app's download and updates, so it sees the internet
 address of a phone that looks for an update.
-<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" style="color:#2E6BE6;font-weight:700;">GitHub privacy</a></li>
+<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" style="color:#0A4FC0;font-weight:700;">GitHub privacy</a></li>
 </ul>
 <p>We don't sell your data or give it to advertisers.</p>
 
@@ -221,7 +221,7 @@ when you delete your data in the app or remove the app. A copy that you shared s
 <p><strong>In the app:</strong> open the settings from your picture or initials on the map and choose <strong>Delete My Data</strong>. This takes you
 out of every group and deletes your name, pins and live positions with their battery levels, push tokens, phone setup, counters and sign-in identifier from our database
 straight away. It also clears the Activity Log on that phone. Do this before you remove the app. A subscription is separate: cancel it in the App Store or Google Play.</p>
-<p><strong>Without the app:</strong> write to <a href="mailto:support@smart-daddy.com?subject=Delete%20my%20FamilyGuard%20data" style="color:#2E6BE6;font-weight:700;">support@smart-daddy.com</a> and ask us to delete your
+<p><strong>Without the app:</strong> write to <a href="mailto:support@smart-daddy.com?subject=Delete%20my%20FamilyGuard%20data" style="color:#0A4FC0;font-weight:700;">support@smart-daddy.com</a> and ask us to delete your
 FamilyGuard data. As there is no account, tell us the name you used and the names of the people in your groups, so that we can find
 you. We may ask a question to make sure that it is you. You can also ask the person who started the group to remove you, which deletes
 your pin there. Installing the app again may not bring your old entry back, so write to us if you can't find your groups in it.</p>
@@ -240,7 +240,7 @@ about sending while someone has the app open, neither happens until you agree.</
 <li style="margin:9px 0;"><strong>Turn off sharing with a group.</strong> Its people then no longer see your location or battery level, and can't ping you
 or follow you live. If you turn sharing on again, your agreement applies again.</li>
 <li style="margin:9px 0;"><strong>Leave the group.</strong></li>
-<li style="margin:9px 0;"><strong>Delete your data</strong>, which takes you out of every group: see <a href="familyguard/privacy#delete" style="color:#2E6BE6;font-weight:700;">Deleting your data</a>.</li>
+<li style="margin:9px 0;"><strong>Delete your data</strong>, which takes you out of every group: see <a href="familyguard/privacy#delete" style="color:#0A4FC0;font-weight:700;">Deleting your data</a>.</li>
 </ul>
 <p>In your phone's settings you can turn off location access for FamilyGuard; then your pin and any battery level are no longer updated, but the last ones stay until you
 stop sharing or delete them.</p>
@@ -252,9 +252,9 @@ should install it on a child's phone and decide who the child shares with.</p>
 
 <h2 id="contact" style="font-size:24px;margin:34px 0 10px;scroll-margin-top:90px;">Contact</h2>
 <p>SMART DADDY (SMC-PRIVATE) LIMITED ·
-<a href="mailto:support@smart-daddy.com" style="color:#2E6BE6;font-weight:700;">support@smart-daddy.com</a></p>
+<a href="mailto:support@smart-daddy.com" style="color:#0A4FC0;font-weight:700;">support@smart-daddy.com</a></p>
 <p>If this policy changes, the new version appears on this page with a new date.
-<a href="familyguard/" style="color:#2E6BE6;font-weight:700;">About FamilyGuard</a> · <a href="terms" style="color:#2E6BE6;font-weight:700;">Terms of Use</a></p>
+<a href="familyguard/" style="color:#0A4FC0;font-weight:700;">About FamilyGuard</a> · <a href="terms" style="color:#0A4FC0;font-weight:700;">Terms of Use</a></p>
 </div></section>
 <footer class="foot"><div class="wrap"><div class="cols">
 <div class="who"><img src="img/logo-white.svg" width="232" height="42" alt="Smart Daddy">

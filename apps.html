@@ -29,7 +29,8 @@
   body { margin: 0; font-family: Red Hat Text,sans-serif; color: #002B72; background: #F7FDFF; line-height: 1.6; overflow-x: hidden; }
   a { text-decoration: none; }
   p a, li a { text-decoration: underline; text-underline-offset: .18em; }
-  :focus-visible { outline: 3px solid #00B5F8; outline-offset: 3px; border-radius: 4px; }
+  :focus-visible { outline: 3px solid #002B72; outline-offset: 3px; border-radius: 4px; }
+  .foot :focus-visible { outline-color: #00B5F8; }
   h1,h2,h3 { font-family: Red Hat Display,sans-serif; font-weight: 800; color: #002B72; margin: 0; letter-spacing: -.015em; line-height: 1.200; text-wrap: balance; }
   p { color: #41557F; }
   img { max-width: 100%; }
@@ -65,11 +66,10 @@
   .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit,minmax(min(17rem,100%),1fr)); }
   .icon { display: block; flex: none; border-radius: 23%; }
 
-  .foot { position: relative; background: #002B72; color: #fff; margin-top: 90px; padding: 56px 0 34px; }
-  .foot::before { content: ""; position: absolute; left: 0; right: 0; bottom: 99%; height: 60px; background: #002B72;
-    clip-path: polygon(100% 0,100% 100%,58% 100%); }
-  .foot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 99.5%; height: 34px; background: #00B5F8;
-    clip-path: polygon(74% 0,56.5% 100%,34% 100%); }
+  .foot { position: relative; background: #002B72; color: #fff; margin-top: 150px; padding: 56px 0 34px; }
+  .foot::before, .foot::after { content: ""; position: absolute; right: 0; bottom: calc(100% - 1px); width: min(420px,64vw); height: 130px; }
+  .foot::before { background: #00B5F8; clip-path: polygon(0 100%,74% 26%,55% 100%); }
+  .foot::after { background: #002B72; clip-path: polygon(100% 0,100% 100%,60% 100%); }
   .foot .cols { display: grid; gap: 34px; grid-template-columns: 1.6fr repeat(3,1fr); }
   .foot h2 { color: #fff; font-size: 17px; font-weight: 700; margin-bottom: 8px; letter-spacing: 0; }
   .foot a { display: block; color: #D8E8FA; padding: 5px 0; }

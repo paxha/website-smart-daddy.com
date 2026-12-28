@@ -20,7 +20,8 @@
   body { margin: 0; font-family: Red Hat Text,sans-serif; color: #002B72; background: #F7FDFF; line-height: 1.6; overflow-x: hidden; }
   a { text-decoration: none; }
   p a, li a { text-decoration: underline; text-underline-offset: .18em; }
-  :focus-visible { outline: 3px solid #00B5F8; outline-offset: 3px; border-radius: 4px; }
+  :focus-visible { outline: 3px solid #002B72; outline-offset: 3px; border-radius: 4px; }
+  .foot :focus-visible { outline-color: #00B5F8; }
   h1,h2,h3 { font-family: Red Hat Display,sans-serif; font-weight: 800; color: #002B72; margin: 0; letter-spacing: -.015em; line-height: 1.200; text-wrap: balance; }
   p { color: #41557F; }
   img { max-width: 100%; }
@@ -56,11 +57,10 @@
   .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit,minmax(min(17rem,100%),1fr)); }
   .icon { display: block; flex: none; border-radius: 23%; }
 
-  .foot { position: relative; background: #002B72; color: #fff; margin-top: 90px; padding: 56px 0 34px; }
-  .foot::before { content: ""; position: absolute; left: 0; right: 0; bottom: 99%; height: 60px; background: #002B72;
-    clip-path: polygon(100% 0,100% 100%,58% 100%); }
-  .foot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 99.5%; height: 34px; background: #00B5F8;
-    clip-path: polygon(74% 0,56.5% 100%,34% 100%); }
+  .foot { position: relative; background: #002B72; color: #fff; margin-top: 150px; padding: 56px 0 34px; }
+  .foot::before, .foot::after { content: ""; position: absolute; right: 0; bottom: calc(100% - 1px); width: min(420px,64vw); height: 130px; }
+  .foot::before { background: #00B5F8; clip-path: polygon(0 100%,74% 26%,55% 100%); }
+  .foot::after { background: #002B72; clip-path: polygon(100% 0,100% 100%,60% 100%); }
   .foot .cols { display: grid; gap: 34px; grid-template-columns: 1.6fr repeat(3,1fr); }
   .foot h2 { color: #fff; font-size: 17px; font-weight: 700; margin-bottom: 8px; letter-spacing: 0; }
   .foot a { display: block; color: #D8E8FA; padding: 5px 0; }
@@ -87,7 +87,7 @@ document.querySelector('.menu').onclick = function () {
 <h1 style="font-size:38px;line-height:1.2;margin-bottom:12px;">FamilyGuard Plus</h1>
 <p style="font-size:19px;margin:0 0 22px;">FamilyGuard shows your family and friends on one map. Everyone agrees first, and it is free to use.
 Plus is a subscription for people who want more from it.</p>
-<div class="card" style="background:#F4F7FE;border-color:#D9E2F5;padding:18px 22px;"><p style="margin:0;color:#002B72;"><strong>Plus for Android isn't on sale yet.</strong>
+<div class="card" style="background:#E6F6FE;border-color:#BFE0F2;padding:18px 22px;"><p style="margin:0;color:#002B72;"><strong>Plus for Android isn't on sale yet.</strong>
 These are the prices it will have. On iPhone and iPad you buy Plus in the app, where the App Store shows its price.</p></div>
 <h2 id="what" style="font-size:25px;margin:40px 0 10px;scroll-margin-top:90px;">What you get</h2>
 <ul style="margin:0;padding-left:22px;color:#41557F;"><li style="margin:7px 0;">Invite more people: up to 50 in a group. Without Plus you can invite 1.</li><li style="margin:7px 0;">Ping without waiting an hour in between. Without Plus, one answered ping an hour. A fair limit protects everyone's battery: up to 30 pings an hour and 90 a day to one person.</li><li style="margin:7px 0;">Live: follow someone on the map while they are on their way, for up to 8 hours at a time, once they have agreed. They see in the app who follows them, also with notifications off, and can stop it there.</li><li style="margin:7px 0;">How many people you can follow live at once, and for how long in a day, can have a fair limit. The app tells you when you reach it.</li><li style="margin:7px 0;">One person's Plus covers everyone in their groups, on iPhone and on Android.</li></ul>
@@ -105,15 +105,15 @@ free app, which covers one person you invited. The groups you started beyond tha
 someone in the group has Plus again.</p>
 <h2 id="refunds" style="font-size:25px;margin:40px 0 10px;scroll-margin-top:90px;">Refunds</h2>
 <p><strong style="color:#002B72;">Bought for Android:</strong> if you ask within 14 days of buying Plus, you get all of your money back. You don't need
-to give a reason. Write to <a href="mailto:support@smart-daddy.com?subject=FamilyGuard%20Plus%20refund" style="color:#2E6BE6;font-weight:700;">support@smart-daddy.com</a> with the email address on your receipt.
+to give a reason. Write to <a href="mailto:support@smart-daddy.com?subject=FamilyGuard%20Plus%20refund" style="color:#0A4FC0;font-weight:700;">support@smart-daddy.com</a> with the email address on your receipt.
 The money goes back to the card or account you paid with, and Plus ends.</p>
-<p>The same <a href="pricing.html#refunds" style="color:#2E6BE6;font-weight:700;">refund policy</a> holds for everything SMART DADDY sells for Android.</p>
+<p>The same <a href="pricing.html#refunds" style="color:#0A4FC0;font-weight:700;">refund policy</a> holds for everything SMART DADDY sells for Android.</p>
 <p><strong style="color:#002B72;">Bought on iPhone or iPad:</strong> Apple took the payment, so Apple decides on the refund. Ask at
-<a href="https://reportaproblem.apple.com" style="color:#2E6BE6;font-weight:700;">reportaproblem.apple.com</a>.</p>
+<a href="https://reportaproblem.apple.com" style="color:#0A4FC0;font-weight:700;">reportaproblem.apple.com</a>.</p>
 <p>None of this takes away rights that the law of your country gives you.</p>
 <h2 id="seller" style="font-size:25px;margin:40px 0 10px;scroll-margin-top:90px;">Who you buy from</h2>
-<p>FamilyGuard is made by SMART DADDY (SMC-PRIVATE) LIMITED. Questions: <a href="mailto:support@smart-daddy.com" style="color:#2E6BE6;font-weight:700;">support@smart-daddy.com</a>.
-Read also the <a href="terms.html" style="color:#2E6BE6;font-weight:700;">terms</a> and FamilyGuard's <a href="familyguard/privacy" style="color:#2E6BE6;font-weight:700;">privacy policy</a>.</p>
+<p>FamilyGuard is made by SMART DADDY (SMC-PRIVATE) LIMITED. Questions: <a href="mailto:support@smart-daddy.com" style="color:#0A4FC0;font-weight:700;">support@smart-daddy.com</a>.
+Read also the <a href="terms.html" style="color:#0A4FC0;font-weight:700;">terms</a> and FamilyGuard's <a href="familyguard/privacy" style="color:#0A4FC0;font-weight:700;">privacy policy</a>.</p>
 <p style="font-size:14px;color:#41557F;">Last updated 28 December 2026</p>
 </div></section>
 <footer class="foot"><div class="wrap"><div class="cols">

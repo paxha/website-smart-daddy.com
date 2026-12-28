@@ -21,7 +21,8 @@
   body { margin: 0; font-family: Red Hat Text,sans-serif; color: #002B72; background: #F7FDFF; line-height: 1.6; overflow-x: hidden; }
   a { text-decoration: none; }
   p a, li a { text-decoration: underline; text-underline-offset: .18em; }
-  :focus-visible { outline: 3px solid #00B5F8; outline-offset: 3px; border-radius: 4px; }
+  :focus-visible { outline: 3px solid #002B72; outline-offset: 3px; border-radius: 4px; }
+  .foot :focus-visible { outline-color: #00B5F8; }
   h1,h2,h3 { font-family: Red Hat Display,sans-serif; font-weight: 800; color: #002B72; margin: 0; letter-spacing: -.015em; line-height: 1.200; text-wrap: balance; }
   p { color: #41557F; }
   img { max-width: 100%; }
@@ -57,11 +58,10 @@
   .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit,minmax(min(17rem,100%),1fr)); }
   .icon { display: block; flex: none; border-radius: 23%; }
 
-  .foot { position: relative; background: #002B72; color: #fff; margin-top: 90px; padding: 56px 0 34px; }
-  .foot::before { content: ""; position: absolute; left: 0; right: 0; bottom: 99%; height: 60px; background: #002B72;
-    clip-path: polygon(100% 0,100% 100%,58% 100%); }
-  .foot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 99.5%; height: 34px; background: #00B5F8;
-    clip-path: polygon(74% 0,56.5% 100%,34% 100%); }
+  .foot { position: relative; background: #002B72; color: #fff; margin-top: 150px; padding: 56px 0 34px; }
+  .foot::before, .foot::after { content: ""; position: absolute; right: 0; bottom: calc(100% - 1px); width: min(420px,64vw); height: 130px; }
+  .foot::before { background: #00B5F8; clip-path: polygon(0 100%,74% 26%,55% 100%); }
+  .foot::after { background: #002B72; clip-path: polygon(100% 0,100% 100%,60% 100%); }
   .foot .cols { display: grid; gap: 34px; grid-template-columns: 1.6fr repeat(3,1fr); }
   .foot h2 { color: #fff; font-size: 17px; font-weight: 700; margin-bottom: 8px; letter-spacing: 0; }
   .foot a { display: block; color: #D8E8FA; padding: 5px 0; }
@@ -84,20 +84,20 @@ document.querySelector('.menu').onclick = function () {
 };
 </script>
 
-<section><div style="max-width:1180px;margin:0 auto;padding:56px 24px 64px;display:flex;gap:44px;align-items:center;justify-content:center;flex-wrap:wrap;">
+<section><div style="max-width:1160px;margin:0 auto;padding:56px 24px 64px;display:flex;gap:44px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
 <div style="flex:1 1 20rem;max-width:560px;">
 <img src="familyguard/img/icon.webp" width="88" height="88" alt="FamilyGuard app icon" style="display:block;border-radius:20px;margin-bottom:20px;">
 <h1 style="font-size:42px;line-height:1.12;margin-bottom:14px;">FamilyGuard: Live Family Map</h1>
 <p style="font-size:19px;margin:0 0 26px;">See your family and friends on one map. Type your name, send a link or show a
 QR code, and everyone who joins sees each other. No account, no password, no ads.</p>
 <div style="display:flex;gap:14px;flex-wrap:wrap;">
-<a href="https://apps.apple.com/app/id6450408337" style="display:inline-block;font-family:Red Hat Display,sans-serif;font-weight:600;font-size:17px;padding:15px 28px;border-radius:16px;background:#2E6BE6;color:#fff;">Get it on the App Store</a>
-<a href="familyguard/android/" style="display:inline-block;font-family:Red Hat Display,sans-serif;font-weight:600;font-size:17px;padding:15px 28px;border-radius:16px;border:1px solid #D3E3F0;background:#fff;color:#002B72;">Get it for Android</a>
+<a href="https://apps.apple.com/app/id6450408337" style="display:inline-block;font-family:Red Hat Display,sans-serif;font-weight:700;font-size:17px;padding:15px 28px;border-radius:10px;background:#002B72;color:#fff;">Get it on the App Store</a>
+<a href="familyguard/android/" style="display:inline-block;font-family:Red Hat Display,sans-serif;font-weight:700;font-size:17px;padding:15px 28px;border-radius:10px;background:transparent;color:#002B72;border:2px solid #002B72;">Get it for Android</a>
 </div>
 <p style="font-size:14px;margin:18px 0 0;">For iPhone and iPad with iOS 26 or later, and Android 10 or later. Free, with an
 optional Plus subscription.</p>
 </div>
-<div style="flex:0 1 270px;"><img src="familyguard/img/map.webp" width="600" height="1304" alt="The map in FamilyGuard with six people on it, and a list below that shows where each one is, how far away and how long ago" loading="lazy" style="display:block;width:100%;max-width:270px;height:auto;margin:0 auto;border-radius:32px;border:1px solid #D3E3F0;box-shadow:0 26px 50px -30px rgba(22,35,63,.5);"></div>
+<div style="flex:0 1 270px;"><img src="familyguard/img/map.webp" width="600" height="1304" alt="The map in FamilyGuard with six people on it, and a list below that shows where each one is, how far away and how long ago" loading="lazy" style="display:block;width:100%;max-width:270px;height:auto;margin:0 auto;border-radius:13%/6%;border:7px solid #002B72;background:#002B72;"></div>
 </div></section>
 <section style="background:#fff;"><div class="wrap" style="padding-top:72px;padding-bottom:72px;">
 <h2 style="font-size:34px;margin-bottom:32px;">What it does</h2>
@@ -106,23 +106,23 @@ optional Plus subscription.</p>
 <h2 style="font-size:34px;margin-bottom:32px;">Sharing is by agreement</h2>
 <div class="grid"><div class="card reveal"><h3 style="font-size:19px;margin-bottom:8px;">Everyone agrees first</h3><p style="margin:0;font-size:16px;">Nobody is on your map until they open your invite, read what the group will see, and agree. Everyone in a group sees each other.</p></div><div class="card reveal"><h3 style="font-size:19px;margin-bottom:8px;">Not for secret tracking</h3><p style="margin:0;font-size:16px;">FamilyGuard is an ordinary app with its own icon, not one that hides. Pings say who asked. While someone is followed live, or their phone keeps sending its location in the background, the phone shows it. If its notifications are off, sharing goes on, and the app still shows who follows them. Please don't put it on a phone without its owner knowing.</p></div><div class="card reveal"><h3 style="font-size:19px;margin-bottom:8px;">Why it asks for location all the time</h3><p style="margin:0;font-size:16px;">To keep you on the map while the app is closed, it needs location access set to Always on iPhone, or Allow all the time on Android. You can say no; then your place updates only while the app is open. Your phone sends it mostly when you move, when someone asks, and every few seconds while someone follows you live. If you agree, it may also keep sending it while someone in a group with Plus has the app open.</p></div><div class="card reveal"><h3 style="font-size:19px;margin-bottom:8px;">You can always stop</h3><p style="margin:0;font-size:16px;">Hide from a group, stop Live, leave, or delete all your data in the app, whenever you like. Stopping Live ends only Live: to stop everything, turn off sharing with the group.</p></div><div class="card reveal"><h3 style="font-size:19px;margin-bottom:8px;">When a location is late</h3><p style="margin:0;font-size:16px;">A phone that is off, offline or saving battery may not answer. You then see its last known place and how old it is. Don't rely on FamilyGuard in an emergency.</p></div></div></div></section>
 <section style="background:#fff;"><div style="max-width:900px;margin:0 auto;padding:72px 24px;display:flex;gap:44px 60px;justify-content:center;flex-wrap:wrap;">
-<figure style="margin:0;flex:0 1 270px;"><img src="familyguard/img/welcome.webp" width="600" height="1304" alt="The first screen of FamilyGuard: Your people, on one map. It asks only for your name" loading="lazy" style="display:block;width:100%;max-width:270px;height:auto;margin:0 auto;border-radius:32px;border:1px solid #D3E3F0;box-shadow:0 26px 50px -30px rgba(22,35,63,.5);">
+<figure style="margin:0;flex:0 1 270px;"><img src="familyguard/img/welcome.webp" width="600" height="1304" alt="The first screen of FamilyGuard: Your people, on one map. It asks only for your name" loading="lazy" style="display:block;width:100%;max-width:270px;height:auto;margin:0 auto;border-radius:13%/6%;border:7px solid #002B72;background:#002B72;">
 <figcaption style="text-align:center;margin-top:16px;font-weight:700;">Start with your name</figcaption></figure>
-<figure style="margin:0;flex:0 1 270px;"><img src="familyguard/img/invite.webp" width="600" height="1304" alt="The Add People screen with a QR code to scan and a Send Link button" loading="lazy" style="display:block;width:100%;max-width:270px;height:auto;margin:0 auto;border-radius:32px;border:1px solid #D3E3F0;box-shadow:0 26px 50px -30px rgba(22,35,63,.5);">
+<figure style="margin:0;flex:0 1 270px;"><img src="familyguard/img/invite.webp" width="600" height="1304" alt="The Add People screen with a QR code to scan and a Send Link button" loading="lazy" style="display:block;width:100%;max-width:270px;height:auto;margin:0 auto;border-radius:13%/6%;border:7px solid #002B72;background:#002B72;">
 <figcaption style="text-align:center;margin-top:16px;font-weight:700;">Invite with a code or a link</figcaption></figure>
 </div></section>
 <section style=""><div class="wrap" style="padding-top:72px;padding-bottom:72px;">
 <h2 style="font-size:34px;margin-bottom:32px;">Free and Plus</h2>
-<div class="grid" style="max-width:900px;margin:0 auto;">
+<div class="grid">
 <div class="card reveal"><h3 style="font-size:22px;margin-bottom:10px;">Free</h3><ul style="margin:0;padding-left:20px;color:#41557F;font-size:16px;"><li style="margin:7px 0;">Join as many groups as you are invited to</li><li style="margin:7px 0;">Invite one person with your own link</li><li style="margin:7px 0;">One answered ping an hour</li><li style="margin:7px 0;">The map, phone check and directions</li></ul></div>
 <div class="card reveal"><h3 style="font-size:22px;margin-bottom:10px;">Plus</h3><ul style="margin:0;padding-left:20px;color:#41557F;font-size:16px;"><li style="margin:7px 0;">Invite more people: up to 50 in a group</li><li style="margin:7px 0;">Follow people live, once they have agreed</li><li style="margin:7px 0;">Pings without the hourly limit</li><li style="margin:7px 0;">One person's Plus covers everyone in their groups</li></ul></div>
-</div><p style="text-align:center;max-width:60ch;margin:26px auto 0;">Plus is a monthly or yearly subscription, bought in the iPhone and iPad
+</div><p style="max-width:60ch;margin:26px 0 0;">Plus is a monthly or yearly subscription, bought in the iPhone and iPad
 app. The price is shown there before you buy. It renews until you cancel it in your App Store settings. The people in your
 groups on Android are covered too, but Plus can't be bought in the Android app yet: see the
-<a href="familyguard/plus" style="color:#2E6BE6;font-weight:700;">planned prices</a>.</p></div></section>
+<a href="familyguard/plus" style="color:#0A4FC0;font-weight:700;">planned prices</a>.</p></div></section>
 <section id="support" style="background:#fff;"><div style="max-width:760px;margin:0 auto;padding:72px 24px;">
 <h2 style="font-size:32px;margin-bottom:14px;">Help</h2>
-<p>Write to <a href="mailto:support@smart-daddy.com" style="color:#2E6BE6;font-weight:700;">support@smart-daddy.com</a>. Tell us your phone and its system version, and what you see. If a location is late, it helps to
+<p>Write to <a href="mailto:support@smart-daddy.com" style="color:#0A4FC0;font-weight:700;">support@smart-daddy.com</a>. Tell us your phone and its system version, and what you see. If a location is late, it helps to
 share the Activity Log from the app's settings: it holds no coordinates or names, and stays on your phone unless you share it.</p>
 <h3 style="font-size:19px;margin:26px 0 6px;">Someone's place is old</h3>
 <p>Open them on the map. Under Phone you see what to turn on. On an iPhone, Location should be Always with Precise Location on; on
@@ -131,9 +131,9 @@ Android, Allow all the time.</p>
 <p>Invites work for 24 hours. Ask for a new one.</p>
 <h3 style="font-size:19px;margin:26px 0 6px;">I want to stop, or be deleted</h3>
 <p>Turn off sharing for a group, or choose Delete My Data, in the app's settings. Do this before you remove the app: removing it
-doesn't delete your last location. <a href="familyguard/privacy#delete" style="color:#2E6BE6;font-weight:700;">How to be deleted without the app</a>.</p>
-<p style="margin-top:34px;"><a href="familyguard/privacy" style="color:#2E6BE6;font-weight:700;">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms" style="color:#2E6BE6;font-weight:700;">Terms of Use</a> &nbsp;·&nbsp;
-<a href="contact" style="color:#2E6BE6;font-weight:700;">Contact</a></p>
+doesn't delete your last location. <a href="familyguard/privacy#delete" style="color:#0A4FC0;font-weight:700;">How to be deleted without the app</a>.</p>
+<p style="margin-top:34px;"><a href="familyguard/privacy" style="color:#0A4FC0;font-weight:700;">Privacy Policy</a> &nbsp;·&nbsp; <a href="terms" style="color:#0A4FC0;font-weight:700;">Terms of Use</a> &nbsp;·&nbsp;
+<a href="contact" style="color:#0A4FC0;font-weight:700;">Contact</a></p>
 </div></section>
 <footer class="foot"><div class="wrap"><div class="cols">
 <div class="who"><img src="img/logo-white.svg" width="232" height="42" alt="Smart Daddy">

@@ -38,7 +38,8 @@ STYLE = f"""
   body {{ margin: 0; font-family: Red Hat Text,sans-serif; color: {INK}; background: {CREAM}; line-height: 1.6; overflow-x: hidden; }}
   a {{ text-decoration: none; }}
   p a, li a {{ text-decoration: underline; text-underline-offset: .18em; }}
-  :focus-visible {{ outline: 3px solid {SKY}; outline-offset: 3px; border-radius: 4px; }}
+  :focus-visible {{ outline: 3px solid {INK}; outline-offset: 3px; border-radius: 4px; }}
+  .foot :focus-visible {{ outline-color: {SKY}; }}
   h1,h2,h3 {{ font-family: {FACE}; font-weight: 800; color: {INK}; margin: 0; letter-spacing: -.015em; line-height: 1.200; text-wrap: balance; }}
   p {{ color: {INK_SOFT}; }}
   img {{ max-width: 100%; }}
@@ -74,11 +75,10 @@ STYLE = f"""
   .grid {{ display: grid; gap: 20px; grid-template-columns: repeat(auto-fit,minmax(min(17rem,100%),1fr)); }}
   .icon {{ display: block; flex: none; border-radius: 23%; }}
 
-  .foot {{ position: relative; background: {INK}; color: #fff; margin-top: 90px; padding: 56px 0 34px; }}
-  .foot::before {{ content: ""; position: absolute; left: 0; right: 0; bottom: 99%; height: 60px; background: {INK};
-    clip-path: polygon(100% 0,100% 100%,58% 100%); }}
-  .foot::after {{ content: ""; position: absolute; left: 0; right: 0; bottom: 99.5%; height: 34px; background: {SKY};
-    clip-path: polygon(74% 0,56.5% 100%,34% 100%); }}
+  .foot {{ position: relative; background: {INK}; color: #fff; margin-top: 150px; padding: 56px 0 34px; }}
+  .foot::before, .foot::after {{ content: ""; position: absolute; right: 0; bottom: calc(100% - 1px); width: min(420px,64vw); height: 130px; }}
+  .foot::before {{ background: {SKY}; clip-path: polygon(0 100%,74% 26%,55% 100%); }}
+  .foot::after {{ background: {INK}; clip-path: polygon(100% 0,100% 100%,60% 100%); }}
   .foot .cols {{ display: grid; gap: 34px; grid-template-columns: 1.6fr repeat(3,1fr); }}
   .foot h2 {{ color: #fff; font-size: 17px; font-weight: 700; margin-bottom: 8px; letter-spacing: 0; }}
   .foot a {{ display: block; color: #D8E8FA; padding: 5px 0; }}
@@ -175,11 +175,11 @@ HOME_CSS = f"""<style>
   .hero .wrap {{ position: relative; z-index: 1; display: grid; grid-template-columns: 5fr 7fr; gap: 28px; align-items: end; }}
   .hero .say {{ align-self: center; padding: 56px 0; }}
   .hero h1 {{ font-size: clamp(2.5rem,4.700vw,3.700rem); line-height: 1.040; letter-spacing: -.030em; }}
-  .hero .say p {{ font-size: 1.200rem; margin: 22px 0 0; max-width: 27em; }}
+  .hero .say p {{ font-size: 1.200rem; margin: 22px 0 0; max-width: 23em; }}
 
   .house {{ width: min(100%,530px,42vw); margin: 0 0 0 auto; padding-top: 34px; }}
-  .hat {{ display: block; width: 100%; height: auto; position: relative; z-index: 2; margin-bottom: -20%; pointer-events: none; }}
-  .walls {{ width: 82%; margin: 0 auto; background: #fff; padding: 19.500% 12px 0; border-radius: 6px 6px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }}
+  .hat {{ display: block; width: 100%; height: auto; position: relative; z-index: 2; margin-bottom: -14.500%; pointer-events: none; }}
+  .walls {{ width: 82%; margin: 0 auto; background: #fff; padding: 14% 12px 0; border-radius: 6px 6px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }}
   .room {{ display: block; color: {INK}; font: 700 clamp(.950rem,1.500vw,1.150rem)/1.250 {FACE}; }}
   .room svg {{ display: block; width: 100%; height: auto; border-radius: 4px; }}
   .room span {{ display: block; padding: 8px 2px 14px; }}
@@ -302,7 +302,7 @@ def page_index():
 puzzle, and to keep the web clean.</p>
 <div class="btns"><a class="btn" href="apps.html">See all apps</a><a class="btn plain" href="about.html">About Smart Daddy</a></div></div>
 <div class="house">
-<svg class="hat" viewBox="-18 -11.500 36 22" aria-hidden="true"><path fill="{SKY}" transform="rotate(43) translate(-12 -12)" d="{HAT}"/></svg>
+<svg class="hat" viewBox="-18 -11.500 36 22" aria-hidden="true"><path fill="{INK}" d="M-9-1.500C-6 2 4 2.500 8.500-1.500L8 6-8 6z"/><path fill="{SKY}" transform="rotate(43) translate(-12 -12)" d="{HAT}"/></svg>
 <nav class="walls" aria-label="Kinds of apps">{rooms}</nav><div class="ground"></div></div>
 </div></section>
 
@@ -337,7 +337,7 @@ puzzle, and to keep the web clean.</p>
 {board("Sudoku Zen", "board-sudoku", "A sudoku that has just been started")}
 {board("Tile Match", "board-tile", "Tiles with waves, snow and leaves on them, laid out in a diamond")}
 {board("Orchard", "board-orchard", "A grid of coloured plots with two trees planted")}
-{board("Jigsaw Grove", "board-jigsaw", "Loose jigsaw pieces of a green meadow under a blue sky")}
+{board("Jigsaw Grove", "board-jigsaw", "Loose jigsaw pieces of a night sky")}
 </div>
 <p class="soon">Coming next: {", ".join(f'<a style="color:{BLUE};" href="{a["site"]}">{a["name"]}</a>' for a in soon[:-1])} and <a style="color:{BLUE};" href="{soon[-1]["site"]}">{soon[-1]["name"]}</a>.</p>
 </div></section>
@@ -515,7 +515,7 @@ def page_pricing():
     link = lambda href, text: f'<a href="{href}" style="color:{BLUE};font-weight:700;">{text}</a>'
     h2 = lambda text, anchor: f'<h2 id="{anchor}" style="font-size:25px;margin:40px 0 10px;scroll-margin-top:90px;">{text}</h2>'
     mail = "support@smart-daddy.com"
-    return head("Prices and refunds | SMART DADDY", "What SMART DADDY's apps cost, how to cancel, and how to get your money back.") + header("") + f"""
+    return head("Prices and refunds | SMART DADDY", "What SMART DADDY's apps cost, how to cancel, and how to get your money back.") + header("pricing.html") + f"""
 <section><div style="max-width:760px;margin:0 auto;padding:56px 24px 64px;font-size:17px;overflow-wrap:break-word;">
 <h1 style="font-size:38px;line-height:1.2;margin-bottom:12px;">Prices and refunds</h1>
 <p style="font-size:19px;margin:0;">SMART DADDY (SMC-PRIVATE) LIMITED makes {link("apps.html", "apps for families, and quiet games")}. This page says
@@ -554,7 +554,7 @@ to the card or account you paid with, and the subscription ends.</p>
 
 FG_APP_ID = "7H4C752A95.com.familyaura.carer"
 FG_STORE = "https://apps.apple.com/app/id6450408337"
-FG_BLUE = "#2E6BE6"
+FG_BLUE = BLUE
 # When the policy as written here starts to apply: set it to the day it goes live.
 FG_PRIVACY_DATE = "27 December 2026"
 
@@ -580,18 +580,18 @@ FG_ANDROID_RELEASES = "https://github.com/paxha/website-smart-daddy.com/releases
 
 FG_STEPS_CSS = """<style>
   .steps { list-style:none; margin:0; padding:0; display:grid; gap:14px; text-align:left; }
-  .steps li { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:center; background:#F4F7FE; border-radius:18px; padding:16px; }
-  .steps .shot { flex:none; width:128px; max-width:100%; overflow-wrap:anywhere; background:#fff; border:1px solid #D9E2F5; border-radius:14px;
+  .steps li { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:center; background:#E6F6FE; border-radius:18px; padding:16px; }
+  .steps .shot { flex:none; width:128px; max-width:100%; overflow-wrap:anywhere; background:#fff; border:1px solid #BFE0F2; border-radius:14px;
     padding:12px; font-size:11px; line-height:1.35; color:#3D485E; }
   .steps .row { display:flex; align-items:center; justify-content:space-between; gap:8px; }
-  .steps .key { display:inline-block; background:#2E6BE6; color:#fff; font-weight:700; border-radius:99px; padding:4px 12px; }
-  .steps .switch { flex:none; width:32px; height:19px; border-radius:99px; background:#2E6BE6; position:relative; }
+  .steps .key { display:inline-block; background:#002B72; color:#fff; font-weight:700; border-radius:99px; padding:4px 12px; }
+  .steps .switch { flex:none; width:32px; height:19px; border-radius:99px; background:#002B72; position:relative; }
   .steps .switch::after { content:""; position:absolute; right:3px; top:3px; width:13px; height:13px; border-radius:50%; background:#fff; }
-  .steps b { display:block; font-family:Red Hat Display,sans-serif; font-weight:600; font-size:17px; color:#16233F; }
+  .steps b { display:block; font-family:Red Hat Display,sans-serif; font-weight:600; font-size:17px; color:#002B72; }
   .steps .say { flex:1 1 8rem; min-width:0; overflow-wrap:anywhere; font-size:15px; line-height:1.45; color:#5A6376; }
-  .big { display:block; background:#2E6BE6; color:#fff; font-family:Red Hat Display,sans-serif; font-weight:600; font-size:20px;
+  .big { display:block; background:#002B72; color:#fff; font-family:Red Hat Display,sans-serif; font-weight:600; font-size:20px;
     padding:18px 20px; border-radius:18px; }
-  .big:focus-visible, .steps a:focus-visible { outline:3px solid #16233F; outline-offset:3px; }
+  .big:focus-visible, .steps a:focus-visible { outline:3px solid #002B72; outline-offset:3px; }
   [hidden] { display:none !important; }
 </style>
 """
@@ -697,8 +697,8 @@ def page_fg_join():
 <p id="lead" style="font-size:17px;margin:0 0 26px;">Someone wants to share locations with you on
 <strong>FamilyGuard</strong>. You see each other on one map. No account, no password.</p>
 <div id="actions">
-<a id="open" href="#" style="display:block;background:{FG_BLUE};color:#fff;font-family:Red Hat Display,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;margin-bottom:12px;">Open in FamilyGuard</a>
-<a id="get" href="{FG_STORE}" style="display:block;border:1px solid {LINE};background:#fff;color:{INK};font-family:Red Hat Display,sans-serif;font-weight:600;font-size:18px;padding:15px 20px;border-radius:16px;">Get FamilyGuard</a>
+<a id="open" href="#" style="display:block;background:{INK};color:#fff;font-family:Red Hat Display,sans-serif;font-weight:700;font-size:18px;padding:15px 20px;border-radius:10px;margin-bottom:12px;">Open in FamilyGuard</a>
+<a id="get" href="{FG_STORE}" style="display:block;border:1px solid {LINE};background:#fff;color:{INK};font-family:Red Hat Display,sans-serif;font-weight:700;font-size:18px;padding:15px 20px;border-radius:10px;">Get FamilyGuard</a>
 <p id="how" style="font-size:14px;margin:22px 0 0;">Don't have FamilyGuard yet? Get it from the App Store, but don't open it there.
 <strong>Come back to this page</strong> and tap <strong>Open in FamilyGuard</strong>, or scan the code or tap the link again.
 The invite works for 24 hours.</p>
@@ -759,8 +759,8 @@ def page_fg_home():
     img = "familyguard/img"
     shot = lambda name, alt: (
         f'<img src="{img}/{name}.webp" width="600" height="1304" alt="{alt}" loading="lazy" '
-        f'style="display:block;width:100%;max-width:270px;height:auto;margin:0 auto;border-radius:32px;border:1px solid {LINE};'
-        f'box-shadow:0 26px 50px -30px rgba(22,35,63,.5);">')
+        f'style="display:block;width:100%;max-width:270px;height:auto;margin:0 auto;border-radius:13%/6%;border:7px solid {INK};background:{INK};'
+        f'">')
     card = lambda t, d: (f'<div class="card reveal"><h3 style="font-size:19px;margin-bottom:8px;">{t}</h3>'
                          f'<p style="margin:0;font-size:16px;">{d}</p></div>')
     cards = lambda items: '<div class="grid">' + "".join(card(t, d) for t, d in items) + '</div>'
@@ -768,7 +768,7 @@ def page_fg_home():
         f'<div class="card reveal"><h3 style="font-size:22px;margin-bottom:10px;">{t}</h3>'
         f'<ul style="margin:0;padding-left:20px;color:{INK_SOFT};font-size:16px;">'
         + "".join(f'<li style="margin:7px 0;">{i}</li>' for i in items) + '</ul></div>')
-    button = "display:inline-block;font-family:Red Hat Display,sans-serif;font-weight:600;font-size:17px;padding:15px 28px;border-radius:16px;"
+    button = "display:inline-block;font-family:Red Hat Display,sans-serif;font-weight:700;font-size:17px;padding:15px 28px;border-radius:10px;"
 
     does = cards([
         ("One map", "See where each person is, how far away, and how long ago their phone last said so."),
@@ -794,12 +794,12 @@ def page_fg_home():
         ("When a location is late", "A phone that is off, offline or saving battery may not answer. You then see its last "
                                     "known place and how old it is. Don't rely on FamilyGuard in an emergency."),
     ])
-    plans = f"""<div class="grid" style="max-width:900px;margin:0 auto;">
+    plans = f"""<div class="grid">
 {plan("Free", ["Join as many groups as you are invited to", "Invite one person with your own link", "One answered ping an hour",
                "The map, phone check and directions"])}
 {plan("Plus", ["Invite more people: up to 50 in a group", "Follow people live, once they have agreed", "Pings without the hourly limit",
                "One person's Plus covers everyone in their groups"])}
-</div><p style="text-align:center;max-width:60ch;margin:26px auto 0;">Plus is a monthly or yearly subscription, bought in the iPhone and iPad
+</div><p style="max-width:60ch;margin:26px 0 0;">Plus is a monthly or yearly subscription, bought in the iPhone and iPad
 app. The price is shown there before you buy. It renews until you cancel it in your App Store settings. The people in your
 groups on Android are covered too, but Plus can't be bought in the Android app yet: see the
 {fg_link("familyguard/plus", "planned prices")}.</p>"""
@@ -807,15 +807,15 @@ groups on Android are covered too, but Plus can't be bought in the Android app y
                 "and there is no account or password. For iPhone, iPad and Android.",
                 '<base href="/">\n<link rel="canonical" href="https://smart-daddy.com/familyguard/">\n'
                 '<meta name="apple-itunes-app" content="app-id=6450408337">\n') + header("") + f"""
-<section><div style="max-width:1180px;margin:0 auto;padding:56px 24px 64px;display:flex;gap:44px;align-items:center;justify-content:center;flex-wrap:wrap;">
+<section><div style="max-width:1160px;margin:0 auto;padding:56px 24px 64px;display:flex;gap:44px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
 <div style="flex:1 1 20rem;max-width:560px;">
 <img src="{img}/icon.webp" width="88" height="88" alt="FamilyGuard app icon" style="display:block;border-radius:20px;margin-bottom:20px;">
 <h1 style="font-size:42px;line-height:1.12;margin-bottom:14px;">FamilyGuard: Live Family Map</h1>
 <p style="font-size:19px;margin:0 0 26px;">See your family and friends on one map. Type your name, send a link or show a
 QR code, and everyone who joins sees each other. No account, no password, no ads.</p>
 <div style="display:flex;gap:14px;flex-wrap:wrap;">
-<a href="{FG_STORE}" style="{button}background:{FG_BLUE};color:#fff;">Get it on the App Store</a>
-<a href="familyguard/android/" style="{button}border:1px solid {LINE};background:#fff;color:{INK};">Get it for Android</a>
+<a href="{FG_STORE}" style="{button}background:{INK};color:#fff;">Get it on the App Store</a>
+<a href="familyguard/android/" style="{button}background:transparent;color:{INK};border:2px solid {INK};">Get it for Android</a>
 </div>
 <p style="font-size:14px;margin:18px 0 0;">For iPhone and iPad with iOS 26 or later, and Android 10 or later. Free, with an
 optional Plus subscription.</p>
@@ -881,7 +881,7 @@ def page_fg_plus():
 <h1 style="font-size:38px;line-height:1.2;margin-bottom:12px;">FamilyGuard Plus</h1>
 <p style="font-size:19px;margin:0 0 22px;">FamilyGuard shows your family and friends on one map. Everyone agrees first, and it is free to use.
 Plus is a subscription for people who want more from it.</p>
-<div class="card" style="background:#F4F7FE;border-color:#D9E2F5;padding:18px 22px;"><p style="margin:0;color:{INK};"><strong>Plus for Android isn't on sale yet.</strong>
+<div class="card" style="background:#E6F6FE;border-color:#BFE0F2;padding:18px 22px;"><p style="margin:0;color:{INK};"><strong>Plus for Android isn't on sale yet.</strong>
 These are the prices it will have. On iPhone and iPad you buy Plus in the app, where the App Store shows its price.</p></div>
 {h2("What you get", "what")}
 <ul style="margin:0;padding-left:22px;color:{INK_SOFT};">{points}</ul>
