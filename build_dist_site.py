@@ -817,7 +817,12 @@ Nothing is shared until you say yes in the app.</p>
 (function () {{
   // Another invite opened in this tab changes only the part after the #, which loads nothing.
   addEventListener('hashchange', function () {{ location.reload(); }});
-  var token = location.hash.slice(1);
+  var token = location.hash.slice(1), isMissing = location.search === '?get';
+  // Android found no FamilyGuard and opened this page again. The invite waited in this tab: an address with it would reach our host's logs.
+  if (isMissing && !token) {{
+    try {{ token = sessionStorage.getItem('invite') || ''; sessionStorage.removeItem('invite'); }} catch (e) {{}}
+    if (token) history.replaceState(null, '', location.pathname + '#' + token);
+  }}
   if (!/^[A-Za-z0-9_-]{{22}}$/.test(token)) {{
     document.getElementById('title').textContent = 'This link is incomplete';
     document.getElementById('lead').textContent = 'Ask the person who sent it for a new invite link, and open it straight from their message.';
@@ -826,12 +831,23 @@ Nothing is shared until you say yes in the app.</p>
     if (/Android/i.test(navigator.userAgent)) {{
       document.getElementById('get').href = 'https://smart-daddy.com/familyguard/android/';
       document.getElementById('fine').textContent = 'For Android 10 or later.';
+      if (isMissing) {{
+        document.getElementById('title').textContent = 'Get FamilyGuard first';
+        document.getElementById('lead').textContent = 'It isn\\'t on this phone yet. Install it, then open your invite link again.';
+      }}
     }}
     return;
   }}
-  document.getElementById('open').href = 'familyguard://join#' + token;
+  var open = document.getElementById('open');
+  open.href = 'familyguard://join#' + token;
   var ua = navigator.userAgent;
   if (!/Android/i.test(ua)) return;
+  // Names our package, so that no other app can take the invite. Android reads what is before the last # as
+  // familyguard://join#token. Without the app, the browser opens the fallback, which must not hold the token.
+  open.href = 'intent://join#' + token + '#Intent;scheme=familyguard;package=com.smart_daddy.familyguard;S.browser_fallback_url='
+    + encodeURIComponent('https://smart-daddy.com/familyguard/join?get') + ';end';
+  open.addEventListener('click', function () {{ try {{ sessionStorage.setItem('invite', token); }} catch (e) {{}} }});
+  if (isMissing) document.getElementById('lead').innerHTML = '<strong>FamilyGuard isn\\'t on this phone yet.</strong> Download it here to accept the invite.';
   // Android: the app comes from here, not a store. Downloading copies the invite,
   // and FamilyGuard picks it up the first time it opens.
   var get = document.getElementById('get');
