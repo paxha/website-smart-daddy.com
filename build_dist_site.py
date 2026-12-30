@@ -518,8 +518,6 @@ PLUS_ON_SALE = False
 
 # When the texts for FamilyGuard 4.1 start to apply (its policy, the plans, the terms): set it to the day they go live.
 FG_41_DATE = "30 December 2026"
-# What a free trial in the App Store has, with any plan. Not decided yet, nor built into the server.
-FG_TRIAL_HOURS, FG_TRIAL_AT_ONCE = 4, 3
 
 
 def on_sale(after, before):
@@ -601,7 +599,7 @@ Work we do to order is agreed with each customer in writing.</p>
 <li style="margin:9px 0;"><strong>Max:</strong> up to 12 devices in up to 15 groups, 12 hours of Live a day, with up to 5 people at once.</li>
 <li style="margin:9px 0;"><strong>Ultra:</strong> up to 25 devices in up to 25 groups, 16 hours of Live a day, with up to 8 people at once.</li>
 </ul>
-<p>The buyer's devices count too, and everyone the plan covers shares its Live time. Days are counted in UTC. During a free trial, each plan has {FG_TRIAL_HOURS} hours of Live a day, with up to {FG_TRIAL_AT_ONCE} people at once.
+<p>The buyer's devices count too, and everyone the plan covers shares its Live time. Days are counted in UTC.
 Pings have a fair limit. With very heavy use, Live updates less often, and can pause until the next month.</p>
 <p>A larger plan starts at once, a smaller one when the time you paid for ends. Whoever has no place in it is put on hold until there is room. When a plan ends, groups beyond the free plan are paused, and nobody is removed.</p>
 <p>A location can be late, wrong or missing. Don't rely on FamilyGuard in an emergency.</p>
@@ -1063,8 +1061,8 @@ someone in the group has Plus again.</p>
 <p><strong style="color:{INK};">Galaxy Store:</strong> if you bought there, open the store's menu, then Subscriptions, choose FamilyGuard and unsubscribe. In some countries the store asks you before it renews.</p>
 <p>Deleting the app or your data doesn't cancel a subscription.</p>
 {h2("Free trial", "trial")}
-<p>In the App Store, the yearly plans can start with 7 days free, if you haven't had a trial before. The App Store shows it before you buy. During the trial you have up to {FG_TRIAL_HOURS} hours of Live a day, with
-{FG_TRIAL_AT_ONCE} people at once, whichever plan you choose. It turns into a paid year unless you cancel at least 24 hours before the trial ends. The monthly plans have no trial.</p>
+<p>In the App Store, the yearly plans can start with 7 days free, if you haven't had a trial before. The App Store shows it before you buy. During the trial you have everything in the plan you choose.
+It turns into a paid year unless you cancel at least 24 hours before the trial ends. The monthly plans have no trial.</p>
 {h2("Changing to another plan", "change")}
 <p>A larger plan starts at once. A smaller one starts when the time you paid for ends.</p>
 <p>If the smaller plan doesn't have room for everyone, you choose in the app who stays. If you don't, your own devices and the people who started the groups come first, then those who were covered the longest.
