@@ -1365,8 +1365,8 @@ your pin there. Installing the app again may not bring your old entry back, so w
 <li style="margin:9px 0;"><strong>Until about 3 days after the end of the month:</strong> the counters of your Plus, and if nobody else used the purchase as their own, a code made from the store's number together with
 the random code of your Plus. So a new start doesn't bring new Live time. Whoever knows the store's number could find this entry.</li>
 <li style="margin:9px 0;"><strong>As long as others use it:</strong> the record of a purchase that is also in use on someone else's device, without your identifier.</li>
-<li style="margin:9px 0;"><strong>For 426 days, about 14 months, after you delete your data or the store last tells us about it:</strong> the record of a purchase that was refunded, or in the App Store replaced by a larger plan, without your identifier but with the store's numbers, the plan and its dates, so that it can't
-be used again. The store can still link these numbers to you.</li>
+<li style="margin:9px 0;"><strong>For 426 days, about 14 months, after we last heard about it:</strong> the record of a refunded purchase, without your identifier but with the store's numbers, the plan and its dates, so that it can't
+be used again. If the store sends us more news about it, the time starts again. The store can still link these numbers to you.</li>
 
 <li style="margin:9px 0;"><strong>With people who asked for your location:</strong> a code in their own counters that was made from your identifier. It shows no name or place.</li>
 <li style="margin:9px 0;"><strong>With Google:</strong> it says that deleted sign-in data is gone from its backups within 180 days.</li>
