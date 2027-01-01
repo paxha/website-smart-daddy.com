@@ -1107,6 +1107,8 @@ us.</p>
 people typed, who is in which group, the kind of device, when the app was last used, and the plan. It never shows locations, pictures or phone numbers. Only we can
 open this list. We keep the latest copy in our private workspace on Claude, a service of Anthropic, and each new copy replaces the one before. We also count
 users, groups and subscriptions in total. We use no outside analytics service and no tracking for ads.</p>
+<p>The list also shows how often a person's app asked our server for something. If someone uses far more than the app's limits, we can block their access to keep
+the service running for everyone.</p>
 
 {sec("asking")}
 <p><strong>Pings.</strong> Someone in your group can ping you: your phone then sends a fresh location, even if the app is closed. You get
@@ -1268,7 +1270,8 @@ sharing or delete the data in the app on the child's phone, or write to us to se
 {sec("changes")}
 <p>The newest version is always on this page, with its date and what changed. If your groups would see more about you, or could do more, than you agreed to, the app asks
 you first, and it doesn't happen until you agree.</p>
-<p><strong>What changed on {FG_PRIVACY_DATE}:</strong> the private list of users and groups that we can open, and where we keep it. See {fg_link("familyguard/privacy#our-list", "Who sees it")}.</p>
+<p><strong>What changed on {FG_PRIVACY_DATE}:</strong> the private list of users and groups that we can open, and where we keep it; and that we can block
+someone who uses far more than the app's limits. See {fg_link("familyguard/privacy#our-list", "Who sees it")}.</p>
 <p><strong>What changed on 29 December 2026:</strong> what we store about Plus, its counters and refunds, and about purchases in the Galaxy Store; what happens without notifications, on iPhone and on
 Android; who sees internet addresses; the rules for children; and what stays after deletion.</p>
 
