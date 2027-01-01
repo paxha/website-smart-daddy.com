@@ -59,7 +59,7 @@
   .big:focus-visible, .steps a:focus-visible { outline:3px solid #16233F; outline-offset:3px; }
   [hidden] { display:none !important; }
 }
-.page{--under:96px}.bar{position:sticky;top:0;z-index:60;background:#16233F;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}.bar p{margin:0 0 8px;color:#fff;font-size:14px}.bar div{display:flex;gap:8px;overflow-x:auto}
+.bar{position:sticky;top:0;z-index:60;background:#16233F;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}.bar p{margin:0 0 8px;color:#fff;font-size:14px}.bar div{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
 .bar button{flex:none;min-height:40px;padding:6px 14px;border-radius:12px;border:1px solid #ffffff66;background:none;color:#fff;font:700 15px Nunito,sans-serif;cursor:pointer}.bar [aria-pressed=true]{background:#fff;color:#16233F}[hidden]{display:none!important}</style></head>
 <body style="width:375px;border-right:2px solid red;font-family:Nunito,sans-serif;color:#16233F;background:#FCFAF6;line-height:1.6;"><div class="bar"><p>Preview of release day. Nothing here is live yet.</p><div><button data-p="home">App page</button><button data-p="plans">Plans</button><button data-p="privacy">Privacy</button><button data-p="terms">Terms</button><button data-p="prices">Prices</button><button data-p="android">Android</button></div></div>
 <div class="page" id="p-home" hidden>
@@ -147,8 +147,6 @@ doesn't delete your last location. <a href="familyguard/privacy#delete" style="c
 <h1 style="font-size:38px;line-height:1.2;margin-bottom:12px;">Plus, Max and Ultra</h1>
 <p style="font-size:19px;margin:0 0 22px;">FamilyGuard shows your family and friends on one map. Everyone agrees first, and it is free to use.
 Plus, Max and Ultra are subscriptions for people who want more from it.</p>
-<div class="card" style="background:#F4F7FE;border-color:#D9E2F5;padding:18px 22px;"><p style="margin:0;color:#16233F;"><strong>Plus isn't on sale yet in the Android app from this website.</strong> Below is the price it will have.
-On iPhone and iPad you buy in the app, where the App Store shows the price. In the app from the Galaxy Store you buy in the app too, and the Galaxy Store shows the price.</p></div>
 <h2 id="plans-what" style="font-size:25px;margin:40px 0 10px;scroll-margin-top:90px;">Compare the plans</h2>
 <style>
 .compare{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #EFE8DC;border-radius:22px;font-size:16px;line-height:1.3;color:#16233F;}
@@ -170,6 +168,9 @@ On iPhone and iPad you buy in the app, where the App Store shows the price. In t
 <tr><th scope="row">One shared map</th><td class="free"><svg viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M5 13l4.5 4.5L19 7"/></svg></td><td class="plus"><svg viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M5 13l4.5 4.5L19 7"/></svg></td><td><svg viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M5 13l4.5 4.5L19 7"/></svg></td><td><svg viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M5 13l4.5 4.5L19 7"/></svg></td></tr>
 <tr><th scope="row">Groups you can be in</th><td class="free">3</td><td class="plus">10</td><td>15</td><td>25</td></tr>
 </tbody></table>
+<div class="card" style="background:#F4F7FE;border-color:#D9E2F5;padding:18px 22px;margin-top:22px;"><p style="margin:0;color:#16233F;"><strong>You buy in the app.</strong>
+On iPhone and iPad the App Store shows the price, in the app from the Galaxy Store that store does.
+Plus isn't on sale yet in the Android app from this website. Below is the price it will have.</p></div>
 <p style="margin-top:22px;">Good to know:</p>
 <ul style="margin:0;padding-left:22px;color:#5A6376;"><li style="margin:7px 0;">Your own devices count too. Each phone or tablet counts once, over all your groups together. You can be in up to 10 groups in all without a plan, if someone's plan covers the others.</li><li style="margin:7px 0;">Nobody else has to pay: a group with room in your plan is covered as a whole, on iPhone and on Android, also if someone else started it.</li><li style="margin:7px 0;">Live: see someone move on the map while they are on their way, once they have agreed. Their phone shows it, and they can stop it in the app.</li><li style="margin:7px 0;">All devices share the Live time. Live with 2 people for an hour uses 2 hours. When the day's time is used up, you can ping until Live is back the next day. Days begin at midnight UTC.</li><li style="margin:7px 0;">With very heavy use, Live updates less often, and can pause until next month. The app then says when Live is back.</li><li style="margin:7px 0;">Without a plan you have one answered ping an hour. With one you don't wait for the next hour. A fair limit protects everyone's battery.</li><li style="margin:7px 0;">Map that keeps up: while you have the app open, phones that move can send their new place by themselves, if their owner agreed.</li></ul>
 <p>A group with Plus that had more than 6 devices before this limit keeps them all, but nobody new can join until fewer than 6 are left.</p>
@@ -583,4 +584,4 @@ app that doesn't come from a store. After that, FamilyGuard tells you when there
 </div>
 <script>const own={'familyguard/':'home','familyguard':'home','familyguard/plus':'plans','familyguard/privacy':'privacy','terms':'terms','terms.html':'terms','pricing.html':'prices','familyguard/android/':'android','/familyguard/android/':'android'};
 const show=(k,id)=>{for(const p of document.querySelectorAll('.page'))p.hidden=p.id!=='p-'+k;for(const b of document.querySelectorAll('.bar button'))b.setAttribute('aria-pressed',b.dataset.p===k);const t=id&&document.getElementById(k+'-'+id);t?t.scrollIntoView():scrollTo(0,0)};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)return show(b.dataset.p);const a=e.target.closest('a');if(!a)return;e.preventDefault();const [u,id]=a.getAttribute('href').split('#');if(own[u])show(own[u],id)});show('android');</script></body></html>
+document.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b)return show(b.dataset.p);const a=e.target.closest('a');if(!a)return;e.preventDefault();const [u,id]=a.getAttribute('href').split('#');if(own[u])show(own[u],id)});const under=()=>document.body.style.setProperty('--under',document.querySelector('.bar').offsetHeight-1+'px');under();addEventListener('resize',under);show('android');</script></body></html>
