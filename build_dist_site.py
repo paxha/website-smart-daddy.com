@@ -525,9 +525,7 @@ FG_41_DATE = "1 January 2027"
 FG_41_OUT = os.environ.get("FG_41") == "1"
 # FamilyGuard is public in the Galaxy Store, and its plans can be bought there.
 GALAXY_OUT = os.environ.get("GALAXY") == "1"
-# The server counts the free ping for each person pinged, as both apps say. Until then it allows one an hour in all.
-FG_PING_EACH = os.environ.get("PING_EACH") == "1"
-FG_FREE_PING = "one answered ping an hour to each person" if FG_PING_EACH else "one answered ping an hour"
+FG_FREE_PING = "one answered ping an hour to each person"
 FG_GALAXY = "https://galaxystore.samsung.com/detail/com.smart_daddy.familyguard"
 
 
