@@ -516,6 +516,21 @@ or write to us at the same address.</p>
 # who takes the payment and what happens to the buyer's data. Set FG_PRIVACY_DATE and "Last updated" that day too.
 PLUS_ON_SALE = False
 
+# When the privacy policy, the terms and the prices page as written here start to apply: set it to the day they go live.
+# They are true before and after 4.1 is out, so they go first: Apple and Samsung read the policy while they review the app.
+FG_41_DATE = "1 January 2027"
+
+# Each goes on the day it is true, and never sooner. FG_41=1 or GALAXY=1 before the command shows the pages as they will be.
+# FamilyGuard 4.1 is in the App Store: Max and Ultra, widgets and the new pictures.
+FG_41_OUT = os.environ.get("FG_41") == "1"
+# FamilyGuard is public in the Galaxy Store, and its plans can be bought there.
+GALAXY_OUT = os.environ.get("GALAXY") == "1"
+FG_GALAXY = "https://galaxystore.samsung.com/detail/com.smart_daddy.familyguard"
+
+
+def when(is_so, after, before=""):
+    return after if is_so else before
+
 
 def on_sale(after, before):
     return after if PLUS_ON_SALE else before
@@ -590,10 +605,17 @@ within 14 days of buying. See <a href="pricing.html#refunds" style="color:{BLUE}
 Work we do to order is agreed with each customer in writing.</p>
 <h2 id="familyguard" style="font-size:24px;margin:34px 0 10px;scroll-margin-top:90px;">FamilyGuard</h2>
 <p>FamilyGuard is for people who agree to share their location. Don't put it on someone's phone without their knowledge. For a child, a parent or guardian agrees and decides.</p>
-<p>One FamilyGuard Plus covers up to 6 devices in all, the buyer's among them, in up to 10 groups. Those devices share up to 8 hours of Live a day, counted in UTC, with up to 3 people followed at once.
-Pings have a fair limit. With very heavy use, Live updates less often, and can pause until the next month. When Plus ends, groups beyond the free plan are paused, and nobody is removed.</p>
+<p>Without a plan you can invite one person, be in 3 groups that no plan covers, and have one answered ping an hour. {when(FG_41_OUT, 'The paid plans are', 'The paid plan is')}:</p>
+<ul style="color:{INK_SOFT};padding-left:22px;">
+<li style="margin:9px 0;"><strong>Plus:</strong> up to 6 devices in up to 10 groups, 8 hours of Live a day, with up to 3 people at once.</li>
+{when(FG_41_OUT, """<li style="margin:9px 0;"><strong>Max:</strong> up to 12 devices in up to 15 groups, 12 hours of Live a day, with up to 5 people at once.</li>
+<li style="margin:9px 0;"><strong>Ultra:</strong> up to 25 devices in up to 25 groups, 16 hours of Live a day, with up to 8 people at once.</li>
+""")}</ul>
+<p>The buyer's devices count too, and everyone the plan covers shares its Live time. Days are counted in UTC.
+Pings have a fair limit. With very heavy use, Live updates less often, and can pause until the next month.</p>
+<p>A larger plan starts at once, a smaller one when the time you paid for ends. Whoever has no place in it is put on hold until there is room. When a plan ends, groups beyond the free plan are paused, and nobody is removed.</p>
 <p>A location can be late, wrong or missing. Don't rely on FamilyGuard in an emergency.</p>
-<p>More: <a href="familyguard/plus" style="color:{BLUE};font-weight:700;">what Plus includes</a> and the
+<p>More: <a href="familyguard/plus" style="color:{BLUE};font-weight:700;">what the plans include</a> and the
 <a href="familyguard/privacy" style="color:{BLUE};font-weight:700;">FamilyGuard privacy policy</a>.</p>
 <h2 style="font-size:24px;margin:34px 0 10px;">Trade marks</h2>
 <p>SMART DADDY and the app names on this site are trade marks of SMART DADDY (SMC-PRIVATE) LIMITED.</p>
@@ -602,7 +624,7 @@ Pings have a fair limit. With very heavy use, Live updates less often, and can p
     return head(title, "What smart-daddy.com and SMART DADDY's apps do with your data." if kind == "privacy" else "The terms for smart-daddy.com, SMART DADDY's apps and subscriptions.") + header(f"{kind}.html") + f"""
 <section><div style="max-width:760px;margin:0 auto;padding:72px 24px;overflow-wrap:break-word;"><div class="reveal">
 <h1 style="font-size:40px;margin-bottom:6px;">{h1}</h1>
-<p style="font-size:14px;color:{INK_SOFT};">Last updated 29 December 2026</p>
+<p style="font-size:14px;color:{INK_SOFT};">Last updated {"29 December 2026" if kind == "privacy" else FG_41_DATE}</p>
 {body}
 </div></div></section>
 """ + footer()
@@ -629,8 +651,9 @@ what they cost, how to cancel and how to get your money back.</p>
 <p>When another of our apps comes to Android, its price is shown here before you can buy it.</p>
 {h2("iPhone, iPad and Mac", "apple")}
 <p>There you buy in the app, from Apple. The App Store shows the price for your country before you pay.</p>
+{when(FG_41_OUT, '<p>FamilyGuard has three plans there: Plus, Max and Ultra. A yearly one can start with a free trial: the App Store shows how long it is before you buy. ' + link("familyguard/plus#what", "Compare the plans") + '</p>')}
 {h2("Galaxy Store", "galaxy")}
-<p>If you buy in Samsung's Galaxy Store, Samsung takes the payment. The store shows the price for your country before you pay.</p>
+<p>If you buy in Samsung's Galaxy Store, Samsung takes the payment. The store shows the price for your country before you pay.{when(GALAXY_OUT, ' FamilyGuard has the same three plans there.')}</p>
 {h2("Paying", "paying")}
 <p>For our Android apps from this website, our payment partner takes the payment and sends you the receipt. You see any tax before you
 pay. We never see your card.</p>
@@ -651,7 +674,7 @@ write to us and we will help.</p>
 <p>None of this takes away rights that the law of your country gives you.</p>
 {h2("Questions", "questions")}
 <p>Write to {link("mailto:" + mail, mail)}. Read also our {link("terms.html", "terms")} and {link("privacy.html", "privacy policy")}.</p>
-<p style="font-size:14px;color:{INK_SOFT};">Last updated 29 December 2026</p>
+<p style="font-size:14px;color:{INK_SOFT};">Last updated {FG_41_DATE}</p>
 </div></section>
 """ + footer()
 
@@ -661,8 +684,8 @@ write to us and we will help.</p>
 FG_APP_ID = "7H4C752A95.com.familyaura.carer"
 FG_STORE = "https://apps.apple.com/app/id6450408337"
 FG_BLUE = "#2E6BE6"
-# When the policy as written here starts to apply: set it to the day it goes live.
-FG_PRIVACY_DATE = "1 January 2027"
+FG_PRIVACY_DATE = FG_41_DATE
+
 
 
 def aasa():
@@ -738,6 +761,7 @@ def page_fg_android():
 <p style="font-size:16px;margin:0 0 24px;"><strong style="color:{INK};">Scan this with your phone's camera</strong> to get FamilyGuard there.</p>
 </div>
 <div id="android">
+{when(GALAXY_OUT, f'<p style="margin:0 0 14px;">On a Samsung Galaxy phone, {fg_link(FG_GALAXY, "get it in the Galaxy Store")} instead. There you can also buy a plan.</p>')}
 <a id="get" class="big" href="{FG_ANDROID_RELEASES}">Download</a>
 <p id="version" role="status" style="font-size:14px;margin:12px 0 0;">For Android 10 or later. About 7 MB.</p>
 <h2 id="steps" style="font-size:21px;margin:30px 0 14px;scroll-margin-top:90px;">Then, three small steps</h2>
@@ -817,7 +841,12 @@ Nothing is shared until you say yes in the app.</p>
 (function () {{
   // Another invite opened in this tab changes only the part after the #, which loads nothing.
   addEventListener('hashchange', function () {{ location.reload(); }});
-  var token = location.hash.slice(1);
+  var token = location.hash.slice(1), isMissing = location.search === '?get';
+  // Android found no FamilyGuard and opened this page again. The invite waited in this tab: an address with it would reach our host's logs.
+  if (isMissing && !token) {{
+    try {{ token = sessionStorage.getItem('invite') || ''; sessionStorage.removeItem('invite'); }} catch (e) {{}}
+    if (token) history.replaceState(null, '', location.pathname + '#' + token);
+  }}
   if (!/^[A-Za-z0-9_-]{{22}}$/.test(token)) {{
     document.getElementById('title').textContent = 'This link is incomplete';
     document.getElementById('lead').textContent = 'Ask the person who sent it for a new invite link, and open it straight from their message.';
@@ -826,12 +855,23 @@ Nothing is shared until you say yes in the app.</p>
     if (/Android/i.test(navigator.userAgent)) {{
       document.getElementById('get').href = 'https://smart-daddy.com/familyguard/android/';
       document.getElementById('fine').textContent = 'For Android 10 or later.';
+      if (isMissing) {{
+        document.getElementById('title').textContent = 'Get FamilyGuard first';
+        document.getElementById('lead').textContent = 'It isn\\'t on this phone yet. Install it, then open your invite link again.';
+      }}
     }}
     return;
   }}
-  document.getElementById('open').href = 'familyguard://join#' + token;
+  var open = document.getElementById('open');
+  open.href = 'familyguard://join#' + token;
   var ua = navigator.userAgent;
   if (!/Android/i.test(ua)) return;
+  // Names our package, so that no other app can take the invite. Android reads what is before the last # as
+  // familyguard://join#token. Without the app, the browser opens the fallback, which must not hold the token.
+  open.href = 'intent://join#' + token + '#Intent;scheme=familyguard;package=com.smart_daddy.familyguard;S.browser_fallback_url='
+    + encodeURIComponent('https://smart-daddy.com/familyguard/join?get') + ';end';
+  open.addEventListener('click', function () {{ try {{ sessionStorage.setItem('invite', token); }} catch (e) {{}} }});
+  if (isMissing) document.getElementById('lead').innerHTML = '<strong>FamilyGuard isn\\'t on this phone yet.</strong> Download it here to accept the invite.';
   // Android: the app comes from here, not a store. Downloading copies the invite,
   // and FamilyGuard picks it up the first time it opens.
   var get = document.getElementById('get');
@@ -910,36 +950,52 @@ def page_fg_home():
     does = cards([
         ("One map", "See where each person is, how far away, and how long ago their phone last said so."),
         ("Ping", "Ask someone's phone where it is right now. They get a notification with your name."),
-        ("Live, with Plus", "Follow someone on the map while they move, once they have agreed. Their phone shows it, "
+        (when(FG_41_OUT, "Live, with a plan", "Live, with Plus"), "See someone move on the map as it happens, once they have agreed. Their phone shows it, "
                             "and they can stop it in the app."),
         ("Phone check", "See what on someone's phone keeps their location from reaching you, such as location being "
                         "turned off, or that the app was removed. If they agreed, you also see how full its battery was when it last sent its location."),
+        *when(FG_41_OUT, [
+            ("Widgets", "Your people as a list, on a map or by battery, or one person with a Ping button, without opening the app. My Sharing shows who can see you, and lets you hide. "
+                        "The map, the Lock Screen and Control Center are on iPhone."),
+            ("Colors that say how fresh", "Blue: their phone is being asked. Yellow: it hasn't answered yet. Red: no contact, so you see the last known place. The words are always there too."),
+        ], []),
         ("Groups that stay apart", "Family, friends and work can each have a group. People in one don't see the others."),
         ("Directions", "Open the way to someone in your maps app."),
     ])
     honest = cards([
         ("Everyone agrees first", "Nobody is on your map until they open your invite, read what the group will see, and "
                                   "agree. Everyone in a group sees each other."),
-        ("Not for secret tracking", "FamilyGuard is an ordinary app with its own icon, not one that hides. Pings say who asked. While someone is followed live, or their "
-                                    "phone keeps sending its location in the background, the phone shows it, and the app says who follows them. Turning off notifications doesn't stop sharing. Please don't put it on a phone without its owner knowing."),
+        ("Not for secret tracking", "FamilyGuard is an ordinary app with its own icon, not one that hides. Pings say who asked. While someone's live location is on, or their "
+                                    "phone keeps sending its location in the background, the phone shows it, and the app says who sees them live. Turning off notifications doesn't stop sharing. Please don't put it on a phone without its owner knowing."),
         ("Why it asks for location all the time", "To keep you on the map while the app is closed, it needs location "
             "access set to Always on iPhone, or Allow all the time on Android. You can say no; then your place updates only "
             "while the app is open. Your phone sends it mostly when you move, when someone asks, and every few seconds while "
-            "someone follows you live. If you agree, it may also keep sending it while someone in a group with Plus has the app open."),
+            "someone sees you live. If you agree, it may also keep sending it while someone in a group with Plus has the app open."),
         ("You can always stop", "Hide from a group, stop Live, leave, or delete all your data in the app, whenever you like. "
                                 "Stopping Live ends only Live: to stop everything, turn off sharing with the group."),
         ("When a location is late", "A phone that is off, offline or saving battery may not answer. You then see its last "
                                     "known place and how old it is. Don't rely on FamilyGuard in an emergency."),
     ])
     plans = f"""<div class="grid" style="max-width:900px;margin:0 auto;">
-{plan("Free", ["Join as many groups as you are invited to", "Invite one person with your own link", "One answered ping an hour",
+{plan("Free", ["Invite one person with your own link", "Be in 3 groups, and in more if someone's plan covers them", "One answered ping an hour",
                "The map, phone check and directions"])}
-{plan("Plus", ["Up to 6 devices in all, yours included, over all your groups", "Follow people live, once they have agreed: up to 8 hours a day, shared by those devices, and 3 people at once",
+{plan("Plus", ["Up to 6 devices in all, yours included, in up to 10 groups", "Live with people who agreed: up to 8 hours a day, shared by those devices, with 3 people at once",
                "Pings without the hour's wait, within a fair limit", "Nobody else has to pay"])}
-</div><p style="text-align:center;max-width:60ch;margin:26px auto 0;">Plus is a monthly or yearly subscription, bought in the iPhone and iPad
-app. The price is shown there before you buy. It renews until you cancel it in your App Store settings. The people in your
-groups on Android are covered too, but Plus can't be bought yet in the Android app from this website: see the
-{fg_link("familyguard/plus", "planned prices")}.</p>"""
+{when(FG_41_OUT, plan("Max", ["Everything in Plus, for a larger family", "Up to 12 devices, in up to 15 groups", "Up to 12 hours of Live a day, with 5 people at once"])
+ + plan("Ultra", ["Everything in Plus, for the whole family", "Up to 25 devices, in up to 25 groups", "Up to 16 hours of Live a day, with 8 people at once"]))}
+</div><p style="text-align:center;max-width:60ch;margin:26px auto 0;">{when(FG_41_OUT, "The plans are monthly or yearly subscriptions", "Plus is a monthly or yearly subscription")}, bought in the {when(GALAXY_OUT, "app: on iPhone and iPad from the App Store, on Android from the Galaxy Store", "iPhone and iPad app")}.
+The price is shown there before you buy. A yearly plan can start with a free trial. It renews until you cancel in the store. The people in your
+groups on Android are covered too{when(GALAXY_OUT, ". The Android app from this website can't sell a plan yet: for one, take the app from the Galaxy Store", ", but Plus can't be bought yet in the Android app from this website: see the " + fg_link("familyguard/plus", "planned prices"))}.</p>"""
+    poster = lambda name, alt: (
+        f'<img src="{img}/{name}.webp" width="600" height="{1200 if name.startswith("galaxy") else 1304}" alt="{alt}" loading="lazy" '
+        'style="display:block;flex:0 0 min(64vw,240px);width:min(64vw,240px);height:auto;border-radius:24px;scroll-snap-align:center;">')
+    pictures = ('<section aria-label="Pictures of the app" style="background:#fff;"><div tabindex="0" role="group" aria-label="Pictures, scroll sideways" '
+                'style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;max-width:1180px;margin:0 auto;padding:0 24px 64px;">'
+                + poster("4.1-map", "The map on an iPhone with five people on it and a list of where each one is")
+                + poster("4.1-place", "One person on an iPhone: where she is, since when, her battery, and buttons for Live and Directions")
+                + poster("4.1-live", "Live on an iPhone: the person moves on the map, with a button to stop")
+                + poster("4.1-agree", "The page that says what the group can see, before you agree and join")
+                + poster("galaxy-map", "The map on an Android phone with the same list below") + '</div></section>')
     return head("FamilyGuard: Live Family Map", "See your family and friends on one map. Everyone agrees first, "
                 "and there is no account or password. For iPhone, iPad and Android.",
                 '<base href="/">\n<link rel="canonical" href="https://smart-daddy.com/familyguard/">\n'
@@ -952,14 +1008,16 @@ groups on Android are covered too, but Plus can't be bought yet in the Android a
 QR code, and everyone who joins sees each other. No account, no password, no ads.</p>
 <div style="display:flex;gap:14px;flex-wrap:wrap;">
 <a href="{FG_STORE}" style="{button}background:{FG_BLUE};color:#fff;">Get it on the App Store</a>
-<a href="familyguard/android/" style="{button}border:1px solid {LINE};background:#fff;color:{INK};">Get it for Android</a>
+{when(GALAXY_OUT, f'<a href="{FG_GALAXY}" style="{button}background:{INK};color:#fff;">Get it in the Galaxy Store</a>')}
+<a href="familyguard/android/" style="{button}border:1px solid {LINE};background:#fff;color:{INK};">{when(GALAXY_OUT, "Other Android phones", "Get it for Android")}</a>
 </div>
-<p style="font-size:14px;margin:18px 0 0;">For iPhone and iPad with iOS 26 or later, and Android 10 or later. Free, with an
-optional Plus subscription.</p>
+<p style="font-size:14px;margin:18px 0 0;">For iPhone and iPad with iOS 26 or later, and Android 10 or later. Free, with
+optional subscriptions.</p>
 </div>
 <div style="flex:0 1 270px;">{shot("map", "The map in FamilyGuard with six people on it, and a list below that shows where each one is, how far away and how long ago")}</div>
 </div></section>
 {section("What it does", "On the map", does, "background:#fff;")}
+{when(FG_41_OUT, pictures)}
 {section("Sharing is by agreement", "Your location", honest)}
 <section style="background:#fff;"><div style="max-width:900px;margin:0 auto;padding:72px 24px;display:flex;gap:44px 60px;justify-content:center;flex-wrap:wrap;">
 <figure style="margin:0;flex:0 1 270px;">{shot("welcome", "The first screen of FamilyGuard: Your people, on one map. It asks only for your name")}
@@ -967,7 +1025,7 @@ optional Plus subscription.</p>
 <figure style="margin:0;flex:0 1 270px;">{shot("invite", "The Add People screen with a QR code to scan and a Send Link button")}
 <figcaption style="text-align:center;margin-top:16px;font-weight:700;">Invite with a code or a link</figcaption></figure>
 </div></section>
-{section("Free and Plus", "Plans", plans)}
+{section(when(FG_41_OUT, "Free, Plus, Max and Ultra", "Free and Plus"), "Plans", plans)}
 <section id="support" style="background:#fff;"><div style="max-width:760px;margin:0 auto;padding:72px 24px;">
 <h2 style="font-size:32px;margin-bottom:14px;">Help</h2>
 <p>Write to {fg_link("mailto:" + FG_MAIL, FG_MAIL)}. Tell us your phone and its system version, and what you see. If a location is late, it helps to
@@ -995,24 +1053,32 @@ def page_fg_plus():
     h2 = lambda text, anchor: f'<h2 id="{anchor}" style="font-size:25px;margin:40px 0 10px;scroll-margin-top:90px;">{text}</h2>'
     year, month = FG_ANDROID_PRICE
     points = "".join(f'<li style="margin:7px 0;">{t}</li>' for t in [
-        "Up to 6 devices in all, yours included. Each phone or tablet counts as one, over all your groups together, up to 10 groups. Without Plus you can invite 1 person.",
-        "Nobody else has to pay: a group with room in your Plus is covered as a whole, on iPhone and on Android, also if someone else started it.",
-        "Live: follow someone on the map while they are on their way, once they have agreed. Their phone shows it, and they can stop it in the app.",
-        "Up to 8 hours of Live a day, shared by all those devices, and up to 3 people followed at once. Following 2 people for an hour uses 2 hours. When the time is used up, you can ping until Live is back the next day. Days begin at midnight UTC.",
+        "<strong>Plus:</strong> up to 6 devices, in up to 10 groups. Up to 8 hours of Live a day, with 3 people at once.",
+        *when(FG_41_OUT, [
+            "<strong>Max:</strong> up to 12 devices, in up to 15 groups. Up to 12 hours of Live a day, with 5 people at once.",
+            "<strong>Ultra:</strong> up to 25 devices, in up to 25 groups. Up to 16 hours of Live a day, with 8 people at once."], [])])
+    details = "".join(f'<li style="margin:7px 0;">{t}</li>' for t in [
+        "Your own devices count too. Each phone or tablet counts once, however many groups it is in.",
+        "Nobody else has to pay: a group with room in your plan is covered as a whole, on iPhone and on Android, also if someone else started it.",
+        "Live: see someone move on the map while they are on their way, once they have agreed. Their phone shows it, and they can stop it in the app.",
+        "All devices share the Live time. Live with 2 people for an hour uses 2 hours. When the day's time is used up, you can ping until Live is back the next day. Days begin at midnight UTC.",
         "With very heavy use, Live updates less often, and can pause until next month. The app then says when Live is back.",
-        "Ping without waiting an hour in between. Without Plus, one answered ping an hour. A fair limit protects everyone's battery."])
-    return head("FamilyGuard Plus: prices and refunds", "What FamilyGuard Plus gives you, what it costs, and how to get your money back.",
+        "Ping without waiting an hour in between. A fair limit protects everyone's battery."])
+    return head(when(FG_41_OUT, "FamilyGuard Plus, Max and Ultra", "FamilyGuard Plus: prices and refunds"), "What you get with a FamilyGuard plan, how to pay and cancel, and how to get your money back.",
                 '<base href="/">\n<link rel="canonical" href="https://smart-daddy.com/familyguard/plus">\n') + header("") + f"""
 <section><div style="max-width:760px;margin:0 auto;padding:56px 24px 64px;font-size:17px;overflow-wrap:break-word;">
-<h1 style="font-size:38px;line-height:1.2;margin-bottom:12px;">FamilyGuard Plus</h1>
+<h1 style="font-size:38px;line-height:1.2;margin-bottom:12px;">{when(FG_41_OUT, "Plus, Max and Ultra", "FamilyGuard Plus")}</h1>
 <p style="font-size:19px;margin:0 0 22px;">FamilyGuard shows your family and friends on one map. Everyone agrees first, and it is free to use.
-Plus is a subscription for people who want more from it.</p>
-<div class="card" style="background:#F4F7FE;border-color:#D9E2F5;padding:18px 22px;"><p style="margin:0;color:{INK};">{on_sale("<strong>On Android you buy Plus in the app.</strong>", "<strong>Plus isn't on sale yet in the Android app from this website.</strong> This is the price it will have.")}
-On iPhone and iPad you buy Plus in the app, where the App Store shows its price.</p></div>
+{when(FG_41_OUT, 'Plus, Max and Ultra are subscriptions', 'Plus is a subscription')} for people who want more from it.</p>
+<div class="card" style="background:#F4F7FE;border-color:#D9E2F5;padding:18px 22px;"><p style="margin:0;color:{INK};">{on_sale("<strong>On Android you buy Plus in the app.</strong>", "<strong>Plus isn't on sale yet in the Android app from this website.</strong> Below is the price it will have.")}
+On iPhone and iPad you buy in the app, where the App Store shows the price.{when(GALAXY_OUT, " In the app from the Galaxy Store you buy in the app too, and the Galaxy Store shows the price.")}</p></div>
 {h2("What you get", "what")}
 <ul style="margin:0;padding-left:22px;color:{INK_SOFT};">{points}</ul>
+<p>Every plan has this:</p>
+<ul style="margin:0;padding-left:22px;color:{INK_SOFT};">{details}</ul>
+<p><strong style="color:{INK};">Without a plan</strong> you can invite one person, be in 3 groups, and in more if someone's plan covers them. You have one answered ping an hour, and no Live.</p>
 <p>A group with Plus that had more than 6 devices before this limit keeps them all, but nobody new can join until fewer than 6 are left.</p>
-{h2("Prices for Android", "prices")}
+{h2("Price of Plus in the Android app from this website", "prices")}
 <div class="card" style="padding:20px 24px;"><p style="margin:0;color:{INK};font-size:19px;"><strong>{year} a year</strong>, or <strong>{month} a month</strong></p></div>
 <p style="font-size:15px;">In US dollars, the same in every country. You see any tax before you pay.
 Our payment partner handles the payment: we never see your card. These prices are for the app from this website. A store shows its own price before you pay.</p>
@@ -1021,10 +1087,17 @@ Our payment partner handles the payment: we never see your card. These prices ar
 keep Plus until the end of the time you have paid for. After that FamilyGuard goes on as the
 free app, which covers one person you invited. The groups you started beyond that are paused, and nobody in them is on the map, until
 someone in the group has Plus again.</p>
-<p><strong style="color:{INK};">iPhone and iPad:</strong> cancel in Settings &rarr; your name &rarr; Subscriptions, at least 24 hours before the period ends. The yearly plan can start with a
-free trial, which the App Store shows before you buy. It turns into a paid year unless you cancel at least 24 hours before the trial ends.</p>
+<p><strong style="color:{INK};">iPhone and iPad:</strong> cancel in Settings &rarr; your name &rarr; Subscriptions, at least 24 hours before the period ends.</p>
 <p><strong style="color:{INK};">Galaxy Store:</strong> if you bought there, open the store's menu, then Subscriptions, choose FamilyGuard and unsubscribe. In some countries the store asks you before it renews.</p>
 <p>Deleting the app or your data doesn't cancel a subscription.</p>
+{h2("Free trial", "trial")}
+<p>A yearly plan can start with a free trial, if you haven't had one before. The store shows how long it is before you buy. During the trial you have everything in the plan you choose.
+It turns into a paid year unless you cancel in time, on iPhone and iPad at least 24 hours before the trial ends. The monthly plans have no trial.</p>
+{when(FG_41_OUT, h2("Changing to another plan", "change") + """
+<p>A larger plan starts at once. A smaller one starts when the time you paid for ends.</p>
+<p>If the smaller plan doesn't have room for everyone, you choose in the app who stays. If you don't, your own devices and the people who started the groups come first, then those who were covered the longest.
+Whoever has no place is put on hold. They aren't removed for good, but until they are back, they and the group don't see each other. They come back once there is room, without a new link.
+A group that the smaller plan doesn't cover goes on as a free group, or is paused.</p>""")}
 {h2("Refunds", "refunds")}
 <p><strong style="color:{INK};">Bought in the Android app from this website:</strong> if you ask within 14 days of buying Plus, you get all of your money back. You don't need
 to give a reason. Write to {fg_link("mailto:" + FG_MAIL + "?subject=FamilyGuard%20Plus%20refund", FG_MAIL)} with the email address on your receipt.
@@ -1039,13 +1112,13 @@ write to us and we will help.</p>
 {h2("Who you buy from", "seller")}
 <p>FamilyGuard is made by SMART DADDY (SMC-PRIVATE) LIMITED. Questions: {fg_link("mailto:" + FG_MAIL, FG_MAIL)}.
 Read also the {fg_link("terms.html", "terms")} and FamilyGuard's {fg_link("familyguard/privacy", "privacy policy")}.</p>
-<p style="font-size:14px;color:{INK_SOFT};">Last updated 29 December 2026</p>
+<p style="font-size:14px;color:{INK_SOFT};">Last updated {FG_41_DATE}</p>
 </div></section>
 """ + footer()
 
 
 def page_fg_privacy():
-    parts = [("keep", "What we keep"), ("who", "Who sees it"), ("asking", "Pings and fresh locations"), ("live", "Live"),
+    parts = [("keep", "What we keep"), ("who", "Who sees it"), ("asking", "Pings and fresh locations"), ("live", "Live"), ("widgets", "Widgets"),
              ("plus", "Plus and payments"), ("services", "Services we use"), ("how-long", "How long we keep it"), ("delete", "Deleting your data"),
              ("choices", "Your choices"), ("children", "Children"), ("changes", "Changes to this policy"), ("contact", "Contact")]
     names = dict(parts)
@@ -1058,11 +1131,11 @@ def page_fg_privacy():
 <section><div style="max-width:760px;margin:0 auto;padding:72px 24px;">
 <h1 style="font-size:40px;line-height:1.15;margin-bottom:6px;">FamilyGuard Privacy Policy</h1>
 <p style="font-size:14px;color:#6B7487;">Effective {FG_PRIVACY_DATE}. It describes the newest version of the app. Older versions can do
-less, and may show Live in another way.</p>
+less, and may show Live in another way. {when(FG_41_OUT, 'There are three plans, Plus, Max and Ultra', 'From version 4.1 there are three plans, Plus, Max and Ultra')}: where this policy says Plus, it means all three.</p>
 
 <div class="card"><p style="margin:0;"><strong>The short version.</strong> FamilyGuard shows your
 location only to the people in the groups you join or start, and only while you share with them. If you agree, they also see your phone's
-battery level. In a group with Plus they can also follow you live, and your phone shows it when they do. Turning off notifications
+battery level. In a group with Plus they can also see you live, and your phone shows it when they do. Turning off notifications
 doesn't stop sharing. There is no account, no advertising, no outside analytics service and no
 tracking for ads. We never sell your data. You can delete it in the app at any time. Removing the app does not
 delete it: your groups keep seeing your last location.</p></div>
@@ -1074,10 +1147,11 @@ delete it: your groups keep seeing your last location.</p></div>
 Each new pin replaces the last one; we keep no history of where you have been. Your phone sends it mostly when you move, also while the
 app is closed if you allowed that. In a group with Plus it can send it more often while someone has the app open, all the time if you agreed to that: see
 {fg_link("familyguard/privacy#asking", "Pings and fresh locations")}.</p>
+<p><strong>When your phone was last asked for its location</strong>, for each group, so that the group sees if it doesn't answer. It doesn't say who asked.</p>
 <p><strong>Your phone's battery</strong>: how full it is and whether it is charging, only if you agreed to it: see
 {fg_link("familyguard/privacy#choices", "Your choices")}. It is sent only together with your location and
 stored only with your latest pin and live position, so each new one replaces it. We keep no history of it.</p>
-<p><strong>Your live location</strong>, only while someone follows you. See {fg_link("familyguard/privacy#live", "Live")}.</p>
+<p><strong>Your live location</strong>, only while someone sees you live. See {fg_link("familyguard/privacy#live", "Live")}.</p>
 <p><strong>Your groups</strong>: who is in each one, who started it, when you joined, whether you are sharing, when you agreed to Live,
 and which version of the agreement in the app you said yes to.</p>
 <p><strong>A random identifier</strong> that our sign-in service (Firebase) gives you instead of an account, and your phones' push
@@ -1087,20 +1161,21 @@ your groups, with the time it was checked. The list can say that location is off
 approximate; that notifications, Background App Refresh or Live Activities are off; that Low Power Mode, Battery Saver or battery optimization is on; that
 background use is restricted; that Google Play services are missing; or that Android may take permissions away. Each new check replaces the last one.</p>
 <p><strong>Plus</strong>: a record of the purchase, and counters of how much of it is used. See {fg_link("familyguard/privacy#plus", "Plus and payments")}.</p>
-<p><strong>Counters that prevent misuse</strong>: when and how often you asked for people's locations or followed them live, how often your phone was asked, and
+<p><strong>Counters that prevent misuse</strong>: when and how often you asked for people's locations or saw them live, how often your phone was asked, and
 what your app's use has cost us. The people you asked appear there as codes, not names.</p>
 <p><strong>Whether someone is looking</strong>: a time until which your phone may keep sending its location, because someone in a group
 with Plus has the app open, and since when that has been so. It doesn't say who. It is kept only if you agreed to this, and is normally deleted within about a day.</p>
 <p><strong>Not sent to us: the Activity Log.</strong> The app keeps a log on your phone of what it did, such as when it woke up, when it sent
 your location and why, and your battery level. It helps to find out why a location is late. It holds no coordinates, place names or names of
 people. It leaves your phone only if you share it yourself.</p>
+<p><strong>Not sent to us either: the copy for {fg_link("familyguard/privacy#widgets", "widgets")}</strong> on your phone.</p>
 <p>The app doesn't collect your contacts, photos, messages or an advertising identifier.</p>
 
 {sec("who")}
-<p>The people in a group see your name and your pin. If you agreed to it, they also see your phone's battery level and whether it is charging. Other users who aren't in a group with you don't. Before joining,
+<p>The people in a group see your name and your last place, as a pin on the map, while you share with that group. If you agreed to it, they also see your phone's battery level and whether it is charging. Other users who aren't in a group with you don't. Before joining,
 anyone who has a group's invite link can see the names of the people in it, and can then join, for as long as the link works. So send it
 only to people you trust.</p>
-<p>The people in a group also see your phone's setup, so they know why your location may be late, and whether FamilyGuard is still on your
+<p>The people in a group also see your phone's setup, so they know why your location may be late, whether it has answered since it was last asked, and whether FamilyGuard is still on your
 phone. When Apple or Google tells us that the app was removed, your groups see that until you install it again and it reaches
 us.</p>
 <p id="our-list" style="scroll-margin-top:90px;">To run FamilyGuard and answer people who write to us, we, its developer, can open a private list of users and groups. It shows the names
@@ -1117,10 +1192,10 @@ are off for FamilyGuard, your phone still answers but you don't see who asked. W
 <p id="notifications" style="scroll-margin-top:90px;"><strong>Turning off notifications doesn't stop sharing.</strong> Your groups keep seeing your pin, your phone keeps updating it when you move,
 and it still answers pings. What changes is this:</p>
 <ul style="color:{INK_SOFT};padding-left:22px;">
-<li style="margin:9px 0;"><strong>iPhone:</strong> everything goes on, Live too. You aren't told who pings or follows you, but iOS shows its own location sign while
-your phone shares in the background, and the app shows who follows you live.</li>
+<li style="margin:9px 0;"><strong>iPhone:</strong> everything goes on, Live too. You aren't told who pings you or sees you live, but iOS shows its own location sign while
+your phone shares in the background, and the app shows who sees you live.</li>
 <li style="margin:9px 0;"><strong>Android:</strong> with the app closed, your phone answers a ping or a request with a single location and doesn't keep sending. Live and
-frequent updates work only while you have the app open, where you see who follows you. They go on once notifications are back on.</li>
+frequent updates work only while you have the app open, where you see who it is. They go on once notifications are back on.</li>
 </ul>
 <p>To stop sharing, turn it off for the group in the app.</p>
 <p><strong>Without a ping.</strong> While someone in your group has the app open, their app can ask your phone for a fresh location if yours
@@ -1140,16 +1215,16 @@ FamilyGuard isn't open on your phone. After 8 hours without a break it rests for
 <p>On Android, a small notification can also show for a few seconds while your phone answers a ping or a request.</p>
 
 {sec("live")}
-<p>In a group with Plus, someone can follow you live: they see you move on the map, with a new position every few seconds. If Plus is used very heavily, it comes less often.</p>
+<p>In a group with Plus, someone can see you live: they see you move on the map, with a new position every few seconds. If Plus is used very heavily, it comes less often.</p>
 <ul style="color:{INK_SOFT};padding-left:22px;">
 <li style="margin:9px 0;"><strong>You agree once.</strong> Live is part of the one agreement that the app asks for before you join or start a group.
 After that, Live can start without asking you each time.</li>
-<li style="margin:9px 0;"><strong>Only the person who follows you</strong> sees your live position. Everyone else in the group keeps seeing your
-normal pin.</li>
+<li style="margin:9px 0;"><strong>Only the people who started Live with you</strong> see your live position. Everyone else in the group keeps seeing your
+normal pin, which your phone also updates every few minutes while you move.</li>
 <li style="margin:9px 0;"><strong>Your phone shows it.</strong> On an iPhone, a short notice can say who it is when Live starts. Then iOS shows its own location sign for as
 long as you share, and the app shows the name. An Android phone shows a quiet notification with the name. If you swipe it away, sharing goes on and the
 notification comes back. If your phone can't start by itself, you first get a request to tap.</li>
-<li style="margin:9px 0;"><strong>If you turn off notifications, you can still be followed live</strong>: on an iPhone as before, with the sign of iOS; on Android only while
+<li style="margin:9px 0;"><strong>If you turn off notifications, you can still be seen live</strong>: on an iPhone as before, with the sign of iOS; on Android only while
 you have the app open. See {fg_link("familyguard/privacy#notifications", "what changes without notifications")}. If you agreed to an earlier text that promised a notification every
 time, Live doesn't start while notifications are off until you agree to this in the app.</li>
 <li style="margin:9px 0;"><strong>You can stop at any time</strong> in the app. The same person
@@ -1161,28 +1236,53 @@ and requests for a fresh location. It doesn't keep sending its location by itsel
 Live again, but it may do so when someone else in a group with Plus has the app open. To stop all of it, turn off sharing with that group.</li>
 <li style="margin:9px 0;"><strong>You can take your agreement back</strong>: turn off sharing with the group in the app, or leave it. That ends Live
 there, and nobody in that group can start it while you don't share with it.</li>
-<li style="margin:9px 0;"><strong>It ends by itself</strong> 15 minutes after the follower's app was last there, after 8 hours at most, and when the Live time of their Plus is
+<li style="margin:9px 0;"><strong>It ends by itself</strong> 15 minutes after the other person's app was last there, after 8 hours at most, and when the Live time of their Plus is
 used up. If you stay in one place for about 30 minutes, the app asks them whether to go on, and ends Live if they don't answer.</li>
 </ul>
-<p><strong>What we store while it lasts:</strong> your newest live position, with your battery level if you agreed to that, which each new one replaces, and a note of the
-session. The note says who follows whom, in which group, when it started, was last renewed and ended, who ended it, whether you were asked to share again and allowed it, and what on your phone kept
-it from working. It can also hold the time at which Live has to end, and the random code of the {fg_link("familyguard/privacy#plus", "Plus")} it counts for. Only you and the person who follows you can
-read the note, and only that person can read the position.</p>
+<p><strong>What we store while it lasts:</strong> your newest live position, with your battery level if you agreed to that, once for each person who sees you live. Each new one replaces it.
+Only that person can read it.</p>
+<p>For each of them we also keep a note of the session: who sees whom, in which group, when it started, was last renewed and ended, who ended it, whether you were asked to share again and allowed it, and what on your phone kept
+it from working. It can also hold the time at which Live has to end, and the random code of the {fg_link("familyguard/privacy#plus", "Plus")} it counts for. Only you and that person can
+read the note.</p>
 <p><strong>When it is deleted:</strong> the position goes when Live is stopped. If Live runs out by itself, nobody can see the position any more from that moment, and it is deleted at the next
 clean-up, normally within about half an hour. The note is normally deleted within about an hour of the end.</p>
 
+{sec("widgets")}
+<p>{when(FG_41_OUT, 'You', 'From version 4.1 you')} can put FamilyGuard's widgets on your phone's screens. They show people from your groups without opening the app.</p>
+<ul style="color:{INK_SOFT};padding-left:22px;">
+<li style="margin:9px 0;"><strong>What is on your phone:</strong> a small copy of what your groups show you: names, last places, the names of those places, battery levels and how the phones are set up. An iPhone also keeps
+pictures of the map for a widget with a map. We don't get this copy, and it isn't in your phone's backup.</li>
+<li style="margin:9px 0;"><strong>Widgets update by themselves,</strong> about every half hour or hour, and when you use the app. They only read what our server has. That asks nobody's phone for a location. Only a tap on Ping in a widget does.</li>
+<li style="margin:9px 0;"><strong>Whoever sees your screen sees the widget.</strong> On an iPhone's Lock Screen that can be anyone near it.</li>
+<li style="margin:9px 0;"><strong>You can be in other people's widgets too.</strong> If you stop sharing, your last place can still be shown there until their widget updates, for two hours at most.</li>
+<li style="margin:9px 0;"><strong>After two hours without news</strong> from our server, a widget shows no people or places any more, and the copy is emptied the next time the widget or the app runs.</li>
+<li style="margin:9px 0;"><strong>When it is deleted:</strong> with your data when you choose Delete My Data, and with the app when you remove it. If you take away the last widget, the copy goes too, on an iPhone the next time you open the app.</li>
+</ul>
+
 {sec("plus")}
-<p><strong>One Plus is one purchase.</strong> It covers up to 6 devices, the buyer's among them, counted over all the groups it covers. Each phone or tablet with the app is one
+<p><strong>One Plus is one purchase.</strong> It covers up to 6 devices, with Max 12 and with Ultra 25, the buyer's among them, counted over all the groups it covers. Each phone or tablet with the app is one
 device. These can also be groups that someone else started: if a person with Plus is in a group and there is room for everyone in it, the whole group has Plus. The buyer isn't asked each time.</p>
-<p><strong>What we store about a purchase:</strong> the numbers the store gave it, the plan, its dates, whether it was refunded or was a test, and the random identifiers of up to 3
+<p><strong>What we store about a purchase:</strong> the numbers the store gave it, the plan, a smaller plan that is coming, its dates, whether it was refunded or was a test, and the random identifiers of up to 3
 phones or tablets that use it as their own, such as your phone and your tablet. We don't store the price, your country or how you paid, and we never see your card.</p>
-<p><strong>What your groups see:</strong> that the group has Plus. Behind that, their apps get a random code that stands for the purchase, and the date it runs to, so that they can count the
+<p><strong>What your groups see:</strong> that the group has Plus, Max or Ultra. Behind that, their apps get a random code that stands for the purchase, and the date it runs to, so that they can count the
 devices. The code doesn't say who pays, but we can link it to the purchase, and in a small group people may guess. The buyer can see which devices in their own groups take a place.</p>
 <p><strong>Counters.</strong> Under the same random code we count how much Live time and how many pings were used today, what the use has cost us this month, and
 when the Lives that are running began. This keeps Plus within its limits. The counters name nobody. They are deleted about 3 days after the end of the month, also if you delete your data before that.</p>
+<p id="hold" style="scroll-margin-top:90px;"><strong>On hold.</strong> If the buyer changes to a smaller plan, some people may have no place in it. They are put on hold: they are out of the group for now, Live between them and the group ends, their pin for that group is deleted,
+and neither side sees the other any more.</p>
+<ul style="color:{INK_SOFT};padding-left:22px;">
+<li style="margin:9px 0;"><strong>What we keep:</strong> their name, whether they shared, the name of the person who started the group and since when they are on hold, so that they can come back without a new link.
+What they agreed to isn't kept: the app asks again.</li>
+<li style="margin:9px 0;"><strong>Who sees it:</strong> only they can read it. The buyer also sees who is on hold and since when, in the groups that both were in.</li>
+<li style="margin:9px 0;"><strong>Coming back:</strong> their sharing is as it was, unless they have turned it off everywhere meanwhile. After more than 30 days it is off until they turn it on.</li>
+<li style="margin:9px 0;"><strong>When it is deleted:</strong> when they come back or give up the place, when the person who started the group takes it away, when the group ends, or when they delete their data. There is no other time limit.</li>
+<li style="margin:9px 0;"><strong>The buyer's choice</strong> of who stays is kept until the smaller plan starts, for 400 days at most.</li>
+</ul>
 <p><strong>Bought in the App Store:</strong> Apple handles the payment and tells us about renewals, failed payments and refunds. If a subscription is shared through Apple's Family Sharing,
 which only some older plans allow, each family member's app sends us a purchase record of its own. We store it in the same way. Apple doesn't tell us who is in your family, but the numbers in the
 records can show us that they belong to one purchase.</p>
+
+
 <p><strong>Bought in the Galaxy Store:</strong> Samsung handles the payment and gets a code made from your random identifier, so that the purchase can be matched to you. We store Samsung's purchase and
 order numbers, the plan, its dates and refunds, and which devices use it as their own. Samsung also tells our server the price, country and payment method, but we don't store those.</p>
 {on_sale("""<p><strong>Bought in the Android app from our website:</strong> this opens the payment page of Freemius in your browser. Freemius asks for your name, email address and payment details, and shows us the
@@ -1199,9 +1299,11 @@ addresses too, normally for 30 days. {fg_link("https://firebase.google.com/suppo
 notification can contain the name of the person who asks or joins.</li>
 <li style="margin:9px 0;"><strong>Google Play services</strong> help an Android phone find its location.</li>
 <li style="margin:9px 0;"><strong>Maps</strong>: Apple Maps on iPhone, Google Maps on Android. To draw the map and turn a pin into an address, your app
-sends them the area you look at and the positions of the people you see. They see your phone's internet address too. If you open directions, your maps app gets the place you want to go to.
+sends them the area you look at and the positions of the people you see. {fg_link("familyguard/privacy#widgets", "Widgets")} do the same when they update: on an iPhone to draw their map, and on both to find the name of a place. The Android widgets have no map. They see your phone's internet address too. If you open directions, your maps app gets the place you want to go to.
 {fg_link("https://www.apple.com/legal/privacy/", "Apple privacy")} · {fg_link("https://policies.google.com/privacy", "Google privacy")}</li>
-<li style="margin:9px 0;"><strong>Apple App Attest and Google Play Integrity</strong> help our server tell the real app from a fake one.</li>
+<li style="margin:9px 0;"><strong>Apple App Attest and Google Play Integrity</strong> confirm that the app is the real FamilyGuard and not a fake one. On an iPhone, the app asks Apple. On Android, it asks Google, which checks the app and the phone. The answer goes to
+Google's Firebase App Check, which gives the app a pass for 7 days at most. The app shows the pass to our server and database. This doesn't include your name or location. Google says that Firebase App Check doesn't keep the answer.
+Our server notes for each request whether the pass was good, but not whose it was, normally for 30 days. Without a good pass, a request can be refused.</li>
 <li style="margin:9px 0;"><strong>The store you buy from</strong> takes the payment and confirms Plus: Apple's App Store, or Samsung's Galaxy Store if you buy there.{on_sale(" In the Android app from our website it is Freemius, Inc. in the United States.", "")}
 They see your internet address and what their own policies say. {fg_link("https://www.apple.com/legal/privacy/", "Apple privacy")} · {fg_link("https://www.samsung.com/us/account/privacy-policy/", "Samsung privacy")}{on_sale(" · " + fg_link("https://freemius.com/privacy/", "Freemius privacy"), "")}</li>
 <li style="margin:9px 0;"><strong>GitHub</strong> hosts this website and the Android app's download and updates, so it sees the internet
@@ -1221,13 +1323,13 @@ taken out of the group, when the group ends, or when your data is deleted. The p
 you from it. In a group of two, it also goes when the other person leaves.</p>
 <p>The Activity Log on your phone keeps the last 7 days at most, and less if it gets too big. You can clear it in the app at any time, and it goes
 when you delete your data in the app or remove the app. A copy that you shared stays with whoever you sent it to.</p>
-<p>Live positions and session notes go soon after Live ends: see {fg_link("familyguard/privacy#live", "Live")}. The counters of a Plus go about 3 days after the end of the month.</p>
+<p>Live positions and session notes go soon after Live ends: see {fg_link("familyguard/privacy#live", "Live")}. The counters of a Plus go about 3 days after the end of the month. A place {fg_link("familyguard/privacy#hold", "on hold")} has no time limit.</p>
 <p>Everything else, such as your name, your groups and the record of a purchase, is kept until you delete your data.</p>
 
 {sec("delete")}
 <p><strong>In the app:</strong> open the settings from your picture or initials on the map and choose <strong>Delete My Data</strong>. This takes you
-out of every group and deletes your name, pins and live positions with their battery levels, push tokens, phone setup, counters and sign-in identifier from our database
-straight away. It also clears the Activity Log on that phone. Do this before you remove the app. A subscription is separate: cancel it in the store where you bought it{on_sale(", or if you bought it in the Android app from our website, at " + fg_link("https://customers.freemius.com", "customers.freemius.com") + " with the email address you bought it with", "")}.</p>
+out of every group and deletes your name, pins and live positions with their battery levels, push tokens, phone setup, places on hold, counters and sign-in identifier from our database
+straight away. It also clears the Activity Log and the copy for widgets on that phone. Do this before you remove the app. A subscription is separate: cancel it in the store where you bought it{on_sale(", or if you bought it in the Android app from our website, at " + fg_link("https://customers.freemius.com", "customers.freemius.com") + " with the email address you bought it with", "")}.</p>
 <p><strong>Without the app:</strong> write to {fg_link("mailto:" + FG_MAIL + "?subject=Delete%20my%20FamilyGuard%20data", FG_MAIL)} and ask us to delete your
 FamilyGuard data. As there is no account, tell us the name you used and the names of the people in your groups, so that we can find
 you. We may ask a question to make sure that it is you. You can also ask the person who started the group to remove you, which deletes
@@ -1238,8 +1340,9 @@ your pin there. Installing the app again may not bring your old entry back, so w
 <li style="margin:9px 0;"><strong>Until about 3 days after the end of the month:</strong> the counters of your Plus, and if nobody else used the purchase as their own, a code made from the store's number together with
 the random code of your Plus. So a new start doesn't bring new Live time. Whoever knows the store's number could find this entry.</li>
 <li style="margin:9px 0;"><strong>As long as others use it:</strong> the record of a purchase that is also in use on someone else's device, without your identifier.</li>
-<li style="margin:9px 0;"><strong>For 426 days, about 14 months, after we last heard about it:</strong> the record of a refunded purchase, without your identifier but with the store's numbers, the plan and its dates, so that it can't
-be used again. If the store sends us more news about it, the time starts again. The store can still link these numbers to you.</li>
+<li style="margin:9px 0;"><strong>For 426 days, about 14 months, after you delete your data or the store last tells us about it:</strong> the record of a purchase that was refunded, or in the App Store replaced by a larger plan, without your identifier but with the store's numbers, the plan and its dates, so that it can't
+be used again. The store can still link these numbers to you.</li>
+
 <li style="margin:9px 0;"><strong>With people who asked for your location:</strong> a code in their own counters that was made from your identifier. It shows no name or place.</li>
 <li style="margin:9px 0;"><strong>With Google:</strong> it says that deleted sign-in data is gone from its backups within 180 days.</li>
 </ul>
@@ -1247,13 +1350,13 @@ be used again. If the store sends us more news about it, the time starts again. 
 {sec("choices")}
 <p>You choose which groups to be in, and you can stop Live at any time.</p>
 <p><strong>One agreement.</strong> Before you join or start a group, the app tells you what its people can see and do, and asks you to agree: they see
-your location and your phone's battery level, they can ping you, and in a group with Plus they can follow you live, and your phone may keep sending its
+your location and your phone's battery level, they can ping you, and in a group with Plus they can see you live, and your phone may keep sending its
 location while someone has the app open. Your yes counts for all your groups. If you were in a group before the app told you about the battery level and
 about sending while someone has the app open, neither happens until you agree.</p>
 <p><strong>To take it back</strong>, use the app at any time:</p>
 <ul style="color:{INK_SOFT};padding-left:22px;">
 <li style="margin:9px 0;"><strong>Turn off sharing with a group.</strong> Its people then no longer see your location or battery level, and can't ping you
-or follow you live. If you turn sharing on again, your agreement applies again.</li>
+or see you live. If you turn sharing on again, your agreement applies again.</li>
 <li style="margin:9px 0;"><strong>Leave the group.</strong></li>
 <li style="margin:9px 0;"><strong>Delete your data</strong>, which takes you out of every group: see {fg_link("familyguard/privacy#delete", "Deleting your data")}.</li>
 </ul>
@@ -1270,7 +1373,8 @@ sharing or delete the data in the app on the child's phone, or write to us to se
 {sec("changes")}
 <p>The newest version is always on this page, with its date and what changed. If your groups would see more about you, or could do more, than you agreed to, the app asks
 you first, and it doesn't happen until you agree.</p>
-<p><strong>What changed on {FG_PRIVACY_DATE}:</strong> the private list of users and groups that we can open, and where we keep it; and that we can block
+<p><strong>What changed on {FG_PRIVACY_DATE}:</strong> widgets; the plans Max and Ultra, and people on hold;
+how Apple and Google confirm that the app is genuine; and that your groups see whether your phone has answered. Also the private list of users and groups that we can open, and where we keep it; and that we can block
 someone who uses far more than the app's limits. See {fg_link("familyguard/privacy#our-list", "Who sees it")}.</p>
 <p><strong>What changed on 29 December 2026:</strong> what we store about Plus, its counters and refunds, and about purchases in the Galaxy Store; what happens without notifications, on iPhone and on
 Android; who sees internet addresses; the rules for children; and what stays after deletion.</p>
