@@ -1095,10 +1095,11 @@ def page_fg_plus():
 <h1 style="font-size:38px;line-height:1.2;margin-bottom:12px;">{when(FG_41_OUT, "Plus, Max and Ultra", "FamilyGuard Plus")}</h1>
 <p style="font-size:19px;margin:0 0 22px;">FamilyGuard shows your family and friends on one map. Everyone agrees first, and it is free to use.
 {when(FG_41_OUT, 'Plus, Max and Ultra are subscriptions', 'Plus is a subscription')} for people who want more from it.</p>
-<div class="card" style="background:#F4F7FE;border-color:#D9E2F5;padding:18px 22px;"><p style="margin:0;color:{INK};">{on_sale("<strong>On Android you buy Plus in the app.</strong>", "<strong>Plus isn't on sale yet in the Android app from this website.</strong> Below is the price it will have.")}
-On iPhone and iPad you buy in the app, where the App Store shows the price.{when(GALAXY_OUT, " In the app from the Galaxy Store you buy in the app too, and the Galaxy Store shows the price.")}</p></div>
 {h2(when(FG_41_OUT, 'Compare the plans', 'What you get'), "what")}
 {fg_compare()}
+<div class="card" style="background:#F4F7FE;border-color:#D9E2F5;padding:18px 22px;margin-top:22px;"><p style="margin:0;color:{INK};"><strong>You buy in the app.</strong>
+On iPhone and iPad the App Store shows the price{when(GALAXY_OUT, ", in the app from the Galaxy Store that store does")}.
+{on_sale("The Android app from this website sells Plus too.", "Plus isn't on sale yet in the Android app from this website. Below is the price it will have.")}</p></div>
 <p style="margin-top:22px;">Good to know:</p>
 <ul style="margin:0;padding-left:22px;color:{INK_SOFT};">{details}</ul>
 <p>A group with Plus that had more than 6 devices before this limit keeps them all, but nobody new can join until fewer than 6 are left.</p>
