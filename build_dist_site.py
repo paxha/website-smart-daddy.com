@@ -525,6 +525,9 @@ FG_41_DATE = "1 January 2027"
 FG_41_OUT = os.environ.get("FG_41") == "1"
 # FamilyGuard is public in the Galaxy Store, and its plans can be bought there.
 GALAXY_OUT = os.environ.get("GALAXY") == "1"
+# The server counts the free ping for each person pinged, as both apps say. Until then it allows one an hour in all.
+FG_PING_EACH = os.environ.get("PING_EACH") == "1"
+FG_FREE_PING = "one answered ping an hour to each person" if FG_PING_EACH else "one answered ping an hour"
 FG_GALAXY = "https://galaxystore.samsung.com/detail/com.smart_daddy.familyguard"
 
 
@@ -605,7 +608,7 @@ within 14 days of buying. See <a href="pricing.html#refunds" style="color:{BLUE}
 Work we do to order is agreed with each customer in writing.</p>
 <h2 id="familyguard" style="font-size:24px;margin:34px 0 10px;scroll-margin-top:90px;">FamilyGuard</h2>
 <p>FamilyGuard is for people who agree to share their location. Don't put it on someone's phone without their knowledge. For a child, a parent or guardian agrees and decides.</p>
-<p>Without a plan you can invite one person, be in 3 groups that no plan covers, and have one answered ping an hour. {when(FG_41_OUT, 'The paid plans are', 'The paid plan is')}:</p>
+<p>Without a plan you can invite one person, be in 3 groups that no plan covers, and have {FG_FREE_PING}. {when(FG_41_OUT, 'The paid plans are', 'The paid plan is')}:</p>
 <ul style="color:{INK_SOFT};padding-left:22px;">
 <li style="margin:9px 0;"><strong>Plus:</strong> up to 6 devices in up to 10 groups, 8 hours of Live a day, with up to 3 people at once.</li>
 {when(FG_41_OUT, """<li style="margin:9px 0;"><strong>Max:</strong> up to 12 devices in up to 15 groups, 12 hours of Live a day, with up to 5 people at once.</li>
@@ -1087,7 +1090,7 @@ def page_fg_plus():
         "Live: see someone move on the map while they are on their way, once they have agreed. Their phone shows it, and they can stop it in the app.",
         "All devices share the Live time. Live with 2 people for an hour uses 2 hours. When the day's time is used up, you can ping until Live is back the next day. Days begin at midnight UTC.",
         "With very heavy use, Live updates less often, and can pause until next month. The app then says when Live is back.",
-        "Without a plan you have one answered ping an hour. With one you don't wait for the next hour. A fair limit protects everyone's battery.",
+        f"Without a plan you have {FG_FREE_PING}. With one you don't wait for the next hour. A fair limit protects everyone's battery.",
         "Map that keeps up: while you have the app open, phones that move can send their new place by themselves, if their owner agreed."])
     return head(when(FG_41_OUT, "FamilyGuard Plus, Max and Ultra", "FamilyGuard Plus: prices and refunds"), "What you get with a FamilyGuard plan, how to pay and cancel, and how to get your money back.",
                 '<base href="/">\n<link rel="canonical" href="https://smart-daddy.com/familyguard/plus">\n') + header("") + f"""
