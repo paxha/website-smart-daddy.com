@@ -931,6 +931,44 @@ def fg_link(href, text):
 FG_MAIL = "support@smart-daddy.com"
 
 
+# Free and the plans as the app's Compare Plans page has them: PlusDetails.swift and PlusLimits.swift, PlusDetails.kt for Android.
+# True and False are its check mark and its dash. The numbers are also those of backend/functions/src/limits.js.
+FG_PLANS = ("Free", "Plus", "Max", "Ultra")
+FG_DIFFERENCES = [
+    ("Devices, yours included", ("2", "6", "12", "25")),
+    ("Live a day", (False, "8 h", "12 h", "16 h")),
+    ("Live at once", (False, "3", "5", "8")),
+    ("Ping", (True, True, True, True)),
+    ("Ping without an hour's wait", (False, True, True, True)),
+    ("Map that keeps up", (False, True, True, True)),
+    ("One shared map", (True, True, True, True)),
+    ("Groups you can be in", ("3", "10", "15", "25")),
+]
+
+
+def fg_compare():
+    """Free and the plans side by side, as in the app. The names stay in view under the site's header."""
+    shown = len(FG_PLANS) if FG_41_OUT else 2
+    sign = lambda v: ('<svg viewBox="0 0 24 24" role="img" aria-label="Yes"><path d="M5 13l4.5 4.5L19 7"/></svg>' if v is True
+                      else '<svg class="no" viewBox="0 0 24 24" role="img" aria-label="No"><path d="M7 12h10"/></svg>' if v is False else v)
+    kind = lambda n: ' class="free"' if n == 0 else ' class="plus"' if n == 1 else ""
+    top = "".join(f'<th scope="col"{kind(n)}>{name}</th>' for n, name in enumerate(FG_PLANS[:shown]))
+    rows = "".join(f'<tr><th scope="row">{title}</th>' + "".join(f"<td{kind(n)}>{sign(v)}</td>" for n, v in enumerate(values[:shown])) + "</tr>\n"
+                   for title, values in FG_DIFFERENCES)
+    return f"""<style>
+.compare{{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid {LINE};border-radius:22px;font-size:16px;line-height:1.3;color:{INK};}}
+.compare th,.compare td{{padding:9px 2px;height:50px;text-align:center;font-weight:700;border-top:1px solid {LINE};overflow-wrap:normal;}}
+.compare [scope=row]{{width:{"40%" if shown > 2 else "50%"};padding-left:16px;text-align:left;font-weight:600;}}
+.compare thead th,.compare thead td{{position:sticky;top:var(--under,72px);z-index:2;background:#fff;border-top:0;border-bottom:1px solid {LINE};}}
+.compare tbody tr:first-child>*{{border-top:0;}}
+.compare thead :first-child{{border-top-left-radius:21px;width:{"40%" if shown > 2 else "50%"};}}.compare thead :last-child{{border-top-right-radius:21px;}}
+.compare .free{{color:{INK_SOFT};font-weight:600;}}.compare td.plus{{background:#F1F5FE;}}.compare thead .plus{{background:#F1F5FE;color:#1F57C8;}}
+.compare svg{{width:22px;height:22px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;}}.compare svg.no{{stroke:#8A93A5;}}
+</style>
+<table class="compare"><thead><tr><td></td>{top}</tr></thead><tbody>
+{rows}</tbody></table>"""
+
+
 def page_fg_home():
     """The app's own page, and its marketing and support address on the App Store."""
     img = "familyguard/img"
@@ -941,10 +979,6 @@ def page_fg_home():
     card = lambda t, d: (f'<div class="card reveal"><h3 style="font-size:19px;margin-bottom:8px;">{t}</h3>'
                          f'<p style="margin:0;font-size:16px;">{d}</p></div>')
     cards = lambda items: '<div class="grid">' + "".join(card(t, d) for t, d in items) + '</div>'
-    plan = lambda t, items: (
-        f'<div class="card reveal"><h3 style="font-size:22px;margin-bottom:10px;">{t}</h3>'
-        f'<ul style="margin:0;padding-left:20px;color:{INK_SOFT};font-size:16px;">'
-        + "".join(f'<li style="margin:7px 0;">{i}</li>' for i in items) + '</ul></div>')
     button = "display:inline-block;font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;padding:15px 28px;border-radius:16px;"
 
     does = cards([
@@ -976,13 +1010,8 @@ def page_fg_home():
         ("When a location is late", "A phone that is off, offline or saving battery may not answer. You then see its last "
                                     "known place and how old it is. Don't rely on FamilyGuard in an emergency."),
     ])
-    plans = f"""<div class="grid" style="max-width:900px;margin:0 auto;">
-{plan("Free", ["Invite one person with your own link", "Be in 3 groups, and in more if someone's plan covers them", "One answered ping an hour",
-               "The map, phone check and directions"])}
-{plan("Plus", ["Up to 6 devices in all, yours included, in up to 10 groups", "Live with people who agreed: up to 8 hours a day, shared by those devices, with 3 people at once",
-               "Pings without the hour's wait, within a fair limit", "Nobody else has to pay"])}
-{when(FG_41_OUT, plan("Max", ["Everything in Plus, for a larger family", "Up to 12 devices, in up to 15 groups", "Up to 12 hours of Live a day, with 5 people at once"])
- + plan("Ultra", ["Everything in Plus, for the whole family", "Up to 25 devices, in up to 25 groups", "Up to 16 hours of Live a day, with 8 people at once"]))}
+    plans = f"""<div style="max-width:720px;margin:0 auto;">{fg_compare()}
+<p style="text-align:center;margin:18px 0 0;">Nobody else has to pay: one plan covers everyone in its groups. {fg_link("familyguard/plus", "More about the plans" if FG_41_OUT else "More about Plus")}</p>
 </div><p style="text-align:center;max-width:60ch;margin:26px auto 0;">{when(FG_41_OUT, "The plans are monthly or yearly subscriptions", "Plus is a monthly or yearly subscription")}, bought in the {when(GALAXY_OUT, "app: on iPhone and iPad from the App Store, on Android from the Galaxy Store", "iPhone and iPad app")}.
 The price is shown there before you buy. A yearly plan can start with a free trial. It renews until you cancel in the store. The people in your
 groups on Android are covered too{when(GALAXY_OUT, ". The Android app from this website can't sell a plan yet: for one, take the app from the Galaxy Store", ", but Plus can't be bought yet in the Android app from this website: see the " + fg_link("familyguard/plus", "planned prices"))}.</p>"""
@@ -1052,18 +1081,14 @@ def page_fg_plus():
     """Prices and the refund policy for Plus on Android, which a payment service asks a seller to show."""
     h2 = lambda text, anchor: f'<h2 id="{anchor}" style="font-size:25px;margin:40px 0 10px;scroll-margin-top:90px;">{text}</h2>'
     year, month = FG_ANDROID_PRICE
-    points = "".join(f'<li style="margin:7px 0;">{t}</li>' for t in [
-        "<strong>Plus:</strong> up to 6 devices, in up to 10 groups. Up to 8 hours of Live a day, with 3 people at once.",
-        *when(FG_41_OUT, [
-            "<strong>Max:</strong> up to 12 devices, in up to 15 groups. Up to 12 hours of Live a day, with 5 people at once.",
-            "<strong>Ultra:</strong> up to 25 devices, in up to 25 groups. Up to 16 hours of Live a day, with 8 people at once."], [])])
     details = "".join(f'<li style="margin:7px 0;">{t}</li>' for t in [
-        "Your own devices count too. Each phone or tablet counts once, however many groups it is in.",
+        "Your own devices count too. Each phone or tablet counts once, over all your groups together. You can be in up to 10 groups in all without a plan, if someone's plan covers the others.",
         "Nobody else has to pay: a group with room in your plan is covered as a whole, on iPhone and on Android, also if someone else started it.",
         "Live: see someone move on the map while they are on their way, once they have agreed. Their phone shows it, and they can stop it in the app.",
         "All devices share the Live time. Live with 2 people for an hour uses 2 hours. When the day's time is used up, you can ping until Live is back the next day. Days begin at midnight UTC.",
         "With very heavy use, Live updates less often, and can pause until next month. The app then says when Live is back.",
-        "Ping without waiting an hour in between. A fair limit protects everyone's battery."])
+        "Without a plan you have one answered ping an hour. With one you don't wait for the next hour. A fair limit protects everyone's battery.",
+        "Map that keeps up: while you have the app open, phones that move can send their new place by themselves, if their owner agreed."])
     return head(when(FG_41_OUT, "FamilyGuard Plus, Max and Ultra", "FamilyGuard Plus: prices and refunds"), "What you get with a FamilyGuard plan, how to pay and cancel, and how to get your money back.",
                 '<base href="/">\n<link rel="canonical" href="https://smart-daddy.com/familyguard/plus">\n') + header("") + f"""
 <section><div style="max-width:760px;margin:0 auto;padding:56px 24px 64px;font-size:17px;overflow-wrap:break-word;">
@@ -1072,11 +1097,10 @@ def page_fg_plus():
 {when(FG_41_OUT, 'Plus, Max and Ultra are subscriptions', 'Plus is a subscription')} for people who want more from it.</p>
 <div class="card" style="background:#F4F7FE;border-color:#D9E2F5;padding:18px 22px;"><p style="margin:0;color:{INK};">{on_sale("<strong>On Android you buy Plus in the app.</strong>", "<strong>Plus isn't on sale yet in the Android app from this website.</strong> Below is the price it will have.")}
 On iPhone and iPad you buy in the app, where the App Store shows the price.{when(GALAXY_OUT, " In the app from the Galaxy Store you buy in the app too, and the Galaxy Store shows the price.")}</p></div>
-{h2("What you get", "what")}
-<ul style="margin:0;padding-left:22px;color:{INK_SOFT};">{points}</ul>
-<p>Every plan has this:</p>
+{h2(when(FG_41_OUT, 'Compare the plans', 'What you get'), "what")}
+{fg_compare()}
+<p style="margin-top:22px;">Good to know:</p>
 <ul style="margin:0;padding-left:22px;color:{INK_SOFT};">{details}</ul>
-<p><strong style="color:{INK};">Without a plan</strong> you can invite one person, be in 3 groups, and in more if someone's plan covers them. You have one answered ping an hour, and no Live.</p>
 <p>A group with Plus that had more than 6 devices before this limit keeps them all, but nobody new can join until fewer than 6 are left.</p>
 {h2("Price of Plus in the Android app from this website", "prices")}
 <div class="card" style="padding:20px 24px;"><p style="margin:0;color:{INK};font-size:19px;"><strong>{year} a year</strong>, or <strong>{month} a month</strong></p></div>
