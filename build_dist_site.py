@@ -662,7 +662,7 @@ FG_APP_ID = "7H4C752A95.com.familyaura.carer"
 FG_STORE = "https://apps.apple.com/app/id6450408337"
 FG_BLUE = "#2E6BE6"
 # When the policy as written here starts to apply: set it to the day it goes live.
-FG_PRIVACY_DATE = "29 December 2026"
+FG_PRIVACY_DATE = "1 January 2027"
 
 
 def aasa():
@@ -1063,7 +1063,7 @@ less, and may show Live in another way.</p>
 <div class="card"><p style="margin:0;"><strong>The short version.</strong> FamilyGuard shows your
 location only to the people in the groups you join or start, and only while you share with them. If you agree, they also see your phone's
 battery level. In a group with Plus they can also follow you live, and your phone shows it when they do. Turning off notifications
-doesn't stop sharing. There is no account, no advertising, no analytics and no
+doesn't stop sharing. There is no account, no advertising, no outside analytics service and no
 tracking for ads. We never sell your data. You can delete it in the app at any time. Removing the app does not
 delete it: your groups keep seeing your last location.</p></div>
 <p style="font-size:15px;margin-top:22px;">{contents}</p>
@@ -1097,12 +1097,16 @@ people. It leaves your phone only if you share it yourself.</p>
 <p>The app doesn't collect your contacts, photos, messages or an advertising identifier.</p>
 
 {sec("who")}
-<p>The people in a group see your name and your pin. If you agreed to it, they also see your phone's battery level and whether it is charging. People who aren't in a group with you don't. Before joining,
+<p>The people in a group see your name and your pin. If you agreed to it, they also see your phone's battery level and whether it is charging. Other users who aren't in a group with you don't. Before joining,
 anyone who has a group's invite link can see the names of the people in it, and can then join, for as long as the link works. So send it
 only to people you trust.</p>
 <p>The people in a group also see your phone's setup, so they know why your location may be late, and whether FamilyGuard is still on your
 phone. When Apple or Google tells us that the app was removed, your groups see that until you install it again and it reaches
 us.</p>
+<p id="our-list" style="scroll-margin-top:90px;">To run FamilyGuard and answer people who write to us, we, its developer, can open a private list of users and groups. It shows the names
+people typed, who is in which group, the kind of device, when the app was last used, and the plan. It never shows locations, pictures or phone numbers. Only we can
+open this list. We keep the latest copy in our private workspace on Claude, a service of Anthropic, and each new copy replaces the one before. We also count
+users, groups and subscriptions in total. We use no outside analytics service and no tracking for ads.</p>
 
 {sec("asking")}
 <p><strong>Pings.</strong> Someone in your group can ping you: your phone then sends a fresh location, even if the app is closed. You get
@@ -1264,7 +1268,8 @@ sharing or delete the data in the app on the child's phone, or write to us to se
 {sec("changes")}
 <p>The newest version is always on this page, with its date and what changed. If your groups would see more about you, or could do more, than you agreed to, the app asks
 you first, and it doesn't happen until you agree.</p>
-<p><strong>What changed on {FG_PRIVACY_DATE}:</strong> what we store about Plus, its counters and refunds, and about purchases in the Galaxy Store; what happens without notifications, on iPhone and on
+<p><strong>What changed on {FG_PRIVACY_DATE}:</strong> the private list of users and groups that we can open, and where we keep it. See {fg_link("familyguard/privacy#our-list", "Who sees it")}.</p>
+<p><strong>What changed on 29 December 2026:</strong> what we store about Plus, its counters and refunds, and about purchases in the Galaxy Store; what happens without notifications, on iPhone and on
 Android; who sees internet addresses; the rules for children; and what stays after deletion.</p>
 
 {sec("contact")}
